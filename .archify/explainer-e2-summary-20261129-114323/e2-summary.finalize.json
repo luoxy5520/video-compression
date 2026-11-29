@@ -1,0 +1,374 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "explainer",
+  "quality": "showcase",
+  "startedAt": "2026-11-29T03:44:20.193Z",
+  "specification": {
+    "path": "/Users/a1/Documents/note/doc/多模态/直接对latent压缩/video-compression-e2/.archify/explainer-e2-summary-20261129-114323/candidate.archify.md",
+    "sha256": "58cc80d8315427d75122c515c0101a26c2ad17aa0345dfc25dc36e42961b2bdc",
+    "bytes": 8622
+  },
+  "artifact": {
+    "path": "/Users/a1/Documents/note/doc/多模态/直接对latent压缩/video-compression-e2/.archify/explainer-e2-summary-20261129-114323/e2-summary.html",
+    "sha256": "904da11f85f1cf630f7d52cd5d28a1a54ccfd41e67af7ff1e4586ed8b804d629",
+    "bytes": 7383058
+  },
+  "stages": {
+    "browser-check": {
+      "status": "not-run",
+      "execution": "not-requested"
+    },
+    "validate": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": null,
+      "execution": "embedded-in-deliver",
+      "command": [
+        "/Applications/ChatGPT.app/Contents/Resources/cua_node/bin/node",
+        "/Users/a1/.agents/skills/archify/bin/archify.mjs",
+        "deliver",
+        "explainer",
+        "/Users/a1/Documents/note/doc/多模态/直接对latent压缩/video-compression-e2/.archify/explainer-e2-summary-20261129-114323/candidate.archify.md",
+        "/Users/a1/Documents/note/doc/多模态/直接对latent压缩/video-compression-e2/.archify/explainer-e2-summary-20261129-114323/e2-summary.html",
+        "--quality",
+        "showcase",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "validate",
+        "specification": {
+          "sha256": "58cc80d8315427d75122c515c0101a26c2ad17aa0345dfc25dc36e42961b2bdc",
+          "bytes": 8622
+        },
+        "validation": {
+          "checksPassed": 4,
+          "checkCount": 4,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        }
+      }
+    },
+    "deliver": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 598,
+      "command": [
+        "/Applications/ChatGPT.app/Contents/Resources/cua_node/bin/node",
+        "/Users/a1/.agents/skills/archify/bin/archify.mjs",
+        "deliver",
+        "explainer",
+        "/Users/a1/Documents/note/doc/多模态/直接对latent压缩/video-compression-e2/.archify/explainer-e2-summary-20261129-114323/candidate.archify.md",
+        "/Users/a1/Documents/note/doc/多模态/直接对latent压缩/video-compression-e2/.archify/explainer-e2-summary-20261129-114323/e2-summary.html",
+        "--quality",
+        "showcase",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "receiptId": "a8389e78-d28b-4048-ba11-590698b64f67",
+        "ok": true,
+        "command": "deliver",
+        "type": "explainer",
+        "input": "/Users/a1/Documents/note/doc/多模态/直接对latent压缩/video-compression-e2/.archify/explainer-e2-summary-20261129-114323/candidate.archify.md",
+        "output": "/Users/a1/Documents/note/doc/多模态/直接对latent压缩/video-compression-e2/.archify/explainer-e2-summary-20261129-114323/e2-summary.html",
+        "explainer": {
+          "preparedSha256": "3349ac2d413d761d6245c3a6602c2cd2679eb94c0f8913944c906021280e876e",
+          "dependencies": [
+            {
+              "kind": "image",
+              "id": "image-95e87f8fb892",
+              "path": "/Users/a1/Documents/note/doc/多模态/直接对latent压缩/video-compression-e2/.archify/explainer-e2-summary-20261129-114323/assets/01_rate_distortion.png",
+              "sha256": "490cc225faffb36c8d663adeb9d419ca75f82234c97273908972ed9cb0fe8221",
+              "bytes": 327230
+            },
+            {
+              "kind": "image",
+              "id": "image-671fe631e455",
+              "path": "/Users/a1/Documents/note/doc/多模态/直接对latent压缩/video-compression-e2/.archify/explainer-e2-summary-20261129-114323/assets/02_training.png",
+              "sha256": "c6a9a22220499ce633fe0788cfbdc6f4524e845234887206e2f2a277f66ac3ca",
+              "bytes": 321426
+            },
+            {
+              "kind": "image",
+              "id": "image-fc57464d96ac",
+              "path": "/Users/a1/Documents/note/doc/多模态/直接对latent压缩/video-compression-e2/.archify/explainer-e2-summary-20261129-114323/assets/03_paired_comparison.png",
+              "sha256": "2fdf6a360f5d5d190d8066740931ccc75b4521bea1bf8cb2872b65248b7ecbbd",
+              "bytes": 341982
+            },
+            {
+              "kind": "image",
+              "id": "image-1afa7ae69cb9",
+              "path": "/Users/a1/Documents/note/doc/多模态/直接对latent压缩/video-compression-e2/.archify/explainer-e2-summary-20261129-114323/assets/04_entropy_precision.png",
+              "sha256": "c9144ed7a4be1c1a5283dd16a80545bf347bcd7322e869cd9e7babf7f5fbd85e",
+              "bytes": 282464
+            },
+            {
+              "kind": "diagram-spec",
+              "id": "latent-codec-path",
+              "inline": true,
+              "sha256": "bd2e64ffeaff1855475bec1a92b6d33790aed395b91b2de6d07bb88b7a3a31ee",
+              "bytes": 1043
+            }
+          ]
+        },
+        "specification": {
+          "sha256": "58cc80d8315427d75122c515c0101a26c2ad17aa0345dfc25dc36e42961b2bdc",
+          "bytes": 8622
+        },
+        "artifact": {
+          "sha256": "904da11f85f1cf630f7d52cd5d28a1a54ccfd41e67af7ff1e4586ed8b804d629",
+          "bytes": 7383058
+        },
+        "validation": {
+          "checksPassed": 4,
+          "checkCount": 4,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        },
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      }
+    },
+    "check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 212,
+      "command": [
+        "/Applications/ChatGPT.app/Contents/Resources/cua_node/bin/node",
+        "/Users/a1/.agents/skills/archify/bin/archify.mjs",
+        "check",
+        "/Users/a1/Documents/note/doc/多模态/直接对latent压缩/video-compression-e2/.archify/explainer-e2-summary-20261129-114323/e2-summary.html",
+        "--require-provenance"
+      ],
+      "receipt": {
+        "ok": true,
+        "file": "/Users/a1/Documents/note/doc/多模态/直接对latent压缩/video-compression-e2/.archify/explainer-e2-summary-20261129-114323/e2-summary.html",
+        "family": "explainer",
+        "artifact": {
+          "sha256": "904da11f85f1cf630f7d52cd5d28a1a54ccfd41e67af7ff1e4586ed8b804d629",
+          "bytes": 7383058
+        },
+        "checks": [
+          {
+            "name": "explainer_structure",
+            "ok": true,
+            "details": [
+              "78 unique DOM IDs"
+            ]
+          },
+          {
+            "name": "explainer_payload_identity",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "explainer_dependencies",
+            "ok": true,
+            "details": [
+              "5 frozen dependencies"
+            ]
+          },
+          {
+            "name": "explainer_native_diagrams",
+            "ok": true,
+            "details": [
+              "latent-codec-path: pass"
+            ]
+          }
+        ],
+        "composition": {
+          "schemaVersion": 1,
+          "profile": "showcase",
+          "status": "pass",
+          "summary": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "issues": [],
+          "nativeDiagrams": [
+            {
+              "id": "latent-codec-path",
+              "receipt": {
+                "ok": true,
+                "file": "/var/folders/0x/3rctkbmd0g7cymh12d0xr3x80000gn/T/archify-explainer-check-ALxgzm/child.html",
+                "artifact": {
+                  "sha256": "9332992fa7edcb0228d8f0f75294b9d2c08a8f869a9b6a8bbfe9c4f1e0e83d61",
+                  "bytes": 832279
+                },
+                "checks": [
+                  {
+                    "name": "single_svg",
+                    "ok": true,
+                    "details": [
+                      "found 1 <svg> block(s)"
+                    ]
+                  },
+                  {
+                    "name": "finite_svg",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "orthogonal_arrows",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "label_route_clearance",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "relationship_crossings",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "relationship_corridors",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "container_border_runs",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "route_rhythm",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "legend_clearance",
+                    "ok": true,
+                    "details": []
+                  }
+                ],
+                "composition": {
+                  "schemaVersion": 1,
+                  "profile": "showcase",
+                  "status": "pass",
+                  "summary": {
+                    "errors": 0,
+                    "warnings": 0
+                  },
+                  "metrics": {
+                    "properCrossings": 0,
+                    "resolvedCrossovers": 0,
+                    "ambiguousCorridors": 0,
+                    "arrowheadCollisions": 0,
+                    "containerBorderRuns": 0,
+                    "labelRouteClearanceIssues": 0,
+                    "labelCanvasOverflowIssues": 0,
+                    "minLabelRouteClearance": 166.7,
+                    "desktopReadabilityIssues": 0,
+                    "viewportHeightIssues": 0,
+                    "minProjectedNodeTextPx": 6.815189873417721,
+                    "maxBends": 0,
+                    "routesOverSuggestedBends": 0,
+                    "maxStretch": 1,
+                    "routesOverSuggestedStretch": 0,
+                    "minSegmentPx": 156,
+                    "minInteriorSegmentPx": null,
+                    "shortSegmentCount": 0,
+                    "shortEndpointSegmentCount": 0,
+                    "shortInteriorSegmentCount": 0,
+                    "microSegmentCount": 0
+                  },
+                  "suggestedLimits": {
+                    "bendsPerRelationship": 2,
+                    "stretch": 1.35,
+                    "segmentPx": 16,
+                    "microSegmentPx": 8
+                  },
+                  "routeReview": {
+                    "crossings": [],
+                    "detours": []
+                  },
+                  "leadingSpace": {
+                    "measured": true,
+                    "emptyTopPx": 80,
+                    "emptyTopRatio": 0.385,
+                    "occupiedTop": 80,
+                    "viewBoxTop": 0,
+                    "canvasHeight": 208,
+                    "typicalNodeHeight": 60,
+                    "reviewSuggested": false
+                  },
+                  "desktopReadability": {
+                    "budgetBasis": "recognized-declared-wide",
+                    "readerContract": "declared-wide-v1",
+                    "availableDiagramWidth": 1346,
+                    "actualBudgetPx": 1346,
+                    "actualReaderWidth": 1376,
+                    "desiredReaderWidth": 1511.25,
+                    "viewportCap": 1376,
+                    "limit": "viewport-cap",
+                    "requestedTargetPx": 7.5,
+                    "requestedTargetMet": false,
+                    "hardFloorPx": 6,
+                    "hardFloorMet": true,
+                    "minimumOwner": {
+                      "kind": "edge",
+                      "id": "encoder-to-stream-1",
+                      "from": "encoder",
+                      "to": "stream"
+                    },
+                    "minimumSourceTextPx": 8,
+                    "minimumProjectedTextPx": 6.815189873417721,
+                    "semanticTextCount": 8
+                  },
+                  "issues": []
+                }
+              }
+            }
+          ]
+        },
+        "diagnostics": [],
+        "provenance": "current",
+        "deliveryReceiptId": "a8389e78-d28b-4048-ba11-590698b64f67"
+      }
+    }
+  },
+  "browserCheck": {
+    "requested": false,
+    "ran": false
+  },
+  "diagnostics": [],
+  "evidence": {
+    "receipt": "/Users/a1/Documents/note/doc/多模态/直接对latent压缩/video-compression-e2/.archify/explainer-e2-summary-20261129-114323/e2-summary.finalize.json",
+    "summaryReceipt": "/Users/a1/Documents/note/doc/多模态/直接对latent压缩/video-compression-e2/.archify/explainer-e2-summary-20261129-114323/e2-summary.finalize-summary.json"
+  },
+  "visualReview": "not-requested",
+  "finishedAt": "2026-11-29T03:44:21.212Z",
+  "durationMs": 1018,
+  "update": {
+    "status": "unavailable",
+    "installedVersion": null,
+    "availableVersion": null,
+    "releaseNotes": null,
+    "checkedAt": null,
+    "source": null,
+    "noticeRequired": false,
+    "noticeText": null,
+    "reason": "cache-unavailable"
+  }
+}
