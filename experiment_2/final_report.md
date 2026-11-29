@@ -1,5 +1,7 @@
 # E2 resumed experiment report
 
+新增：[实验2中文最终图表报告](training_diagnosis/scientific_summary/REPORT_zh.md)（PSNR–码率、训练与机制消融、完整数据及矢量图）。
+
 2026-11-29后续实验已完成1026组实测，当前结果与明确限制见 [本轮完成报告](training_diagnosis/completed_report.md)。下文保留最初短训练的历史结果。
 
 此页保留最初1000步短训练的历史结果。后续训练诊断、Temporal Prior、42视频联合训练、VAE-aware训练的846组阶段汇总见 [已复核扩展报告](training_diagnosis/reviewed_extension_report.md)；完整历史与最终状态见 [实验说明](training_diagnosis/README.md)。下文的NOT RUN仅描述当时阶段。

@@ -1,5 +1,7 @@
 # Experiment 2.1 completed results /1026 evaluations
 
+2026-11-29 新增：[中文最终总结与科研图表](scientific_summary/REPORT_zh.md)，含 PSNR–实际码率关系、训练对比、逐视频收益、机制对照及 PNG/PDF/SVG 导出。
+
 本轮中断任务现已全部完成：57配置、18条历史开发视频，共1026组真实码流评价。低码率与中码率2000步相对Uniform等质量平均节省21.20%和17.35%；进一步训练到3000步的收益有限。所有结论仍属于历史开发集，独立泛化尚未验证。
 
 Reviewed2026-11-29 Asia/Shanghai.57 configurations x18 historical development videos. All planned queues completed; no queued results counted as measured. Source DiT/VAE frozen,sealed test not opened,independent generalization NOT VERIFIED.

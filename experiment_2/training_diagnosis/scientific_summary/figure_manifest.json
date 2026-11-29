@@ -1,0 +1,196 @@
+{
+  "status": "FIGURES_REVIEWED",
+  "source_rows": 1026,
+  "methods": 57,
+  "videos": 18,
+  "inputs": [
+    {
+      "path": "results/precision_comparison/rows.json",
+      "sha256": "5c71d4828e109978ec9f056b5643e206b80bc2d90614993012022c3f2fa99b46"
+    },
+    {
+      "path": "results/precision_comparison/summary.json",
+      "sha256": "d0d81bb2a93ab0ddff3a928d95134995a096bd81b2b5e981102faf23f68f062e"
+    },
+    {
+      "path": "results/precision_comparison/matched_quality_comparison.csv",
+      "sha256": "1703b08cfa895f910454c438dce53c8338c19a4c06e3f5781a11e841481f3b14"
+    },
+    {
+      "path": "results/precision_comparison/h264_matched_quality_comparison.csv",
+      "sha256": "45912f4ffdbafe0d1a1c5d3e5f02bbfb420dbaddd07b967df5b093b75dd21ebc"
+    }
+  ],
+  "source_script_sha256": "0b1796b32b21f478f1386f746b03fbe8672bdd7489c8faf5e73fe7aae09eda37",
+  "software": {
+    "python": "3.12.3",
+    "numpy": "1.26.4",
+    "matplotlib": "3.9.4"
+  },
+  "semantics": {
+    "rate": "8*complete_bytes*16/17/1000 kb/s;17frames,16fps;main+hyper+metadata",
+    "quality": "arithmetic mean of per-video PSNR-Y dB;not PSNR of pooled MSE",
+    "aggregation": "same18 historical development videos for each method;macro means;not independent validation",
+    "lines": "straight guides between measured settings only;dashed line indicates frozen precision controls;not a fitted curve or BD-rate",
+    "uncertainty": "descriptive observations;no CI,p-values or independent population inference;paired scatter retains all supported videos",
+    "interpolation": "existing per-video Pareto-support log(Bytes) interpolation only;no extrapolation",
+    "exclusions": "overview selects declared families for legibility;all57 methods in method_summary.csv;all18 videos in appendix;no adverse per-video exclusions",
+    "journal": "not specified;general report figures,not verified submission compliance",
+    "normalized_decoder": "requires updated reference_step-aware decoder"
+  },
+  "figures": [
+    {
+      "path": "figures/01_rate_distortion.png",
+      "sha256": "490cc225faffb36c8d663adeb9d419ca75f82234c97273908972ed9cb0fe8221",
+      "bytes": 327230,
+      "width_inches": 12.0,
+      "height_inches": 4.8,
+      "png_dpi": 300,
+      "alt": "Two PSNR-Y versus actual bitrate panels: full log-scale range and a labelled detail. Means over18 historical videos; no independent validation. The high pixel-loss point remains visible despite inferior mean tradeoff."
+    },
+    {
+      "path": "figures/01_rate_distortion.pdf",
+      "sha256": "db182482eee5b676a8734dc8874ad9d605ac35e4039817fbc259d1376fc1fe0c",
+      "bytes": 20529,
+      "width_inches": 12.0,
+      "height_inches": 4.8,
+      "png_dpi": null,
+      "alt": "Two PSNR-Y versus actual bitrate panels: full log-scale range and a labelled detail. Means over18 historical videos; no independent validation. The high pixel-loss point remains visible despite inferior mean tradeoff."
+    },
+    {
+      "path": "figures/01_rate_distortion.svg",
+      "sha256": "8ea754b4316f47a3b709195a79846968830164d28c194e12975eb200cfa70f2c",
+      "bytes": 33811,
+      "width_inches": 12.0,
+      "height_inches": 4.8,
+      "png_dpi": null,
+      "alt": "Two PSNR-Y versus actual bitrate panels: full log-scale range and a labelled detail. Means over18 historical videos; no independent validation. The high pixel-loss point remains visible despite inferior mean tradeoff."
+    },
+    {
+      "path": "figures/02_training.png",
+      "sha256": "c6a9a22220499ce633fe0788cfbdc6f4524e845234887206e2f2a277f66ac3ca",
+      "bytes": 321426,
+      "width_inches": 12.0,
+      "height_inches": 4.3,
+      "png_dpi": 300,
+      "alt": "Separate aligned panels show mean quality and actual bitrate at0,1000,2000,3000 extra pixel-loss updates. A third panel shows all18 paired video quality changes for low, middle and high1k endpoints, with arithmetic means. No confidence intervals or significance tests."
+    },
+    {
+      "path": "figures/02_training.pdf",
+      "sha256": "8af2fb44f8c36759c60306b61d4533ff3c56c22fe55af5169e11094973ddbf1d",
+      "bytes": 19094,
+      "width_inches": 12.0,
+      "height_inches": 4.3,
+      "png_dpi": null,
+      "alt": "Separate aligned panels show mean quality and actual bitrate at0,1000,2000,3000 extra pixel-loss updates. A third panel shows all18 paired video quality changes for low, middle and high1k endpoints, with arithmetic means. No confidence intervals or significance tests."
+    },
+    {
+      "path": "figures/02_training.svg",
+      "sha256": "411e78bdc5645e5a24e5ffc92b5d491c7297e45a0495af141222e2747d15e866",
+      "bytes": 32505,
+      "width_inches": 12.0,
+      "height_inches": 4.3,
+      "png_dpi": null,
+      "alt": "Separate aligned panels show mean quality and actual bitrate at0,1000,2000,3000 extra pixel-loss updates. A third panel shows all18 paired video quality changes for low, middle and high1k endpoints, with arithmetic means. No confidence intervals or significance tests."
+    },
+    {
+      "path": "figures/03_paired_comparison.png",
+      "sha256": "2fdf6a360f5d5d190d8066740931ccc75b4521bea1bf8cb2872b65248b7ecbbd",
+      "bytes": 341982,
+      "width_inches": 12.0,
+      "height_inches": 5.0,
+      "png_dpi": 300,
+      "alt": "All supported per-video matched-quality results. Uniform savings include negative fine-step outcomes. H264 byte ratios use a log scale and retain large adverse outliers. Support counts18,18,18,15,7 differ across H264 rows. Means and medians are distinct markers; no extrapolation."
+    },
+    {
+      "path": "figures/03_paired_comparison.pdf",
+      "sha256": "cf0ab13800997fe591d2ebeb54e17f93ea5d11dcb32ac20791931398eb40c359",
+      "bytes": 21684,
+      "width_inches": 12.0,
+      "height_inches": 5.0,
+      "png_dpi": null,
+      "alt": "All supported per-video matched-quality results. Uniform savings include negative fine-step outcomes. H264 byte ratios use a log scale and retain large adverse outliers. Support counts18,18,18,15,7 differ across H264 rows. Means and medians are distinct markers; no extrapolation."
+    },
+    {
+      "path": "figures/03_paired_comparison.svg",
+      "sha256": "1a9b094808d4380c4873d8bac101053ca918c44c70ad6651e7e4db23d82edc06",
+      "bytes": 45389,
+      "width_inches": 12.0,
+      "height_inches": 5.0,
+      "png_dpi": null,
+      "alt": "All supported per-video matched-quality results. Uniform savings include negative fine-step outcomes. H264 byte ratios use a log scale and retain large adverse outliers. Support counts18,18,18,15,7 differ across H264 rows. Means and medians are distinct markers; no extrapolation."
+    },
+    {
+      "path": "figures/04_entropy_precision.png",
+      "sha256": "c9144ed7a4be1c1a5283dd16a80545bf347bcd7322e869cd9e7babf7f5fbd85e",
+      "bytes": 282464,
+      "width_inches": 12.0,
+      "height_inches": 4.5,
+      "png_dpi": 300,
+      "alt": "Left:all18 D42 fixed-symbol temporal-prior savings against no history and same-capacity zero history, exactly equal latent MSE and PSNR. Right:plain and normalized prior-unit byte sizes at three frozen quantization steps; each pair has exactly equal reconstruction and quality. Bar baseline is zero. Normalization requires the updated decoder."
+    },
+    {
+      "path": "figures/04_entropy_precision.pdf",
+      "sha256": "beba3e6e6e5df88c198544a36ec83ed88e018a67afd55705291d7e067f2770e4",
+      "bytes": 17526,
+      "width_inches": 12.0,
+      "height_inches": 4.5,
+      "png_dpi": null,
+      "alt": "Left:all18 D42 fixed-symbol temporal-prior savings against no history and same-capacity zero history, exactly equal latent MSE and PSNR. Right:plain and normalized prior-unit byte sizes at three frozen quantization steps; each pair has exactly equal reconstruction and quality. Bar baseline is zero. Normalization requires the updated decoder."
+    },
+    {
+      "path": "figures/04_entropy_precision.svg",
+      "sha256": "1ae199ef0ec8d1125456f6445aad881a646933aec394f233e748590efb77f474",
+      "bytes": 23415,
+      "width_inches": 12.0,
+      "height_inches": 4.5,
+      "png_dpi": null,
+      "alt": "Left:all18 D42 fixed-symbol temporal-prior savings against no history and same-capacity zero history, exactly equal latent MSE and PSNR. Right:plain and normalized prior-unit byte sizes at three frozen quantization steps; each pair has exactly equal reconstruction and quality. Bar baseline is zero. Normalization requires the updated decoder."
+    },
+    {
+      "path": "figures/05_per_video_rd.pdf",
+      "sha256": "c0ea76df4b4a9f62c3e9c1a500e92a0d91c902e2d6ffb419553f394d648c037c",
+      "bytes": 61616,
+      "pages": 6,
+      "alt": "Clean per-video RD curves for all18 historical development videos with common scales, no omissions. Six pages, three videos per page."
+    }
+  ],
+  "skill_source": "K-Dense-AI/scientific-agent-skills@c21d13b3cc2894680229ba9959a53281acb9200e",
+  "applied_skills": [
+    "scientific-visualization",
+    "matplotlib",
+    "scientific-writing"
+  ],
+  "human_scientific_review": "PENDING;engineering summary,not submission-ready manuscript",
+  "review": {
+    "four_main_figures": "visually inspected;overlapping annotations corrected",
+    "png_pixels": {
+      "01_rate_distortion": [
+        3600,
+        1440
+      ],
+      "02_training": [
+        3600,
+        1290
+      ],
+      "03_paired_comparison": [
+        3600,
+        1500
+      ],
+      "04_entropy_precision": [
+        3600,
+        1350
+      ]
+    },
+    "png_actual_dpi": 299.9994,
+    "pdf_fonts": "01_rate_distortion:CID TrueType embedded/subset/Unicode",
+    "appendix_pdf_pages": 6,
+    "appendix_visual": "first/last pages visually inspected",
+    "svg_text": "editable text present in all4 SVGs",
+    "source_measurements": "all four inputs unchanged from Git HEAD",
+    "main_report_table": "8 rows rate and PSNR agree with derived CSV rounding",
+    "palette": "all5 series colors contrast>=3 against white;grayscale separation weak,distinct markers/line styles and labels retained;not accessibility certification",
+    "human_scientific_review": "PENDING",
+    "appendix_limits": "25..20000 kb/s and12..58dB;all360 selected method-video points within range;updated first page visually checked"
+  }
+}

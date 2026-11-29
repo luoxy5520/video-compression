@@ -1,0 +1,1078 @@
+{
+  "repo": "K-Dense-AI/scientific-agent-skills",
+  "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
+  "paths": [
+    "skills/13c-metabolic-flux",
+    "skills/adaptyv",
+    "skills/aeon",
+    "skills/alphagenome",
+    "skills/analytical-method-validation",
+    "skills/anndata",
+    "skills/arbor",
+    "skills/arboreto",
+    "skills/astropy",
+    "skills/autoskill",
+    "skills/benchling-integration",
+    "skills/bgpt-paper-search",
+    "skills/bids",
+    "skills/biopython",
+    "skills/bioservices",
+    "skills/bulk-rnaseq",
+    "skills/cantera",
+    "skills/cellprofiler",
+    "skills/cellxgene-census",
+    "skills/cirq",
+    "skills/citation-management",
+    "skills/clinical-decision-support",
+    "skills/clinical-reports",
+    "skills/cobrapy",
+    "skills/consciousness-council",
+    "skills/dask",
+    "skills/database-lookup",
+    "skills/datalad",
+    "skills/datamol",
+    "skills/deepchem",
+    "skills/deepspot-m",
+    "skills/deeptools",
+    "skills/depmap",
+    "skills/dhdna-profiler",
+    "skills/diffdock",
+    "skills/dnanexus-integration",
+    "skills/esm",
+    "skills/etetoolkit",
+    "skills/exa-search",
+    "skills/experimental-design",
+    "skills/exploratory-data-analysis",
+    "skills/fictiv",
+    "skills/flowio",
+    "skills/flowkit",
+    "skills/fluidsim",
+    "skills/folklore-variant-evidence",
+    "skills/generate-image",
+    "skills/geniml",
+    "skills/genomic-coordinates",
+    "skills/genomic-intelligence",
+    "skills/geomaster",
+    "skills/geopandas",
+    "skills/get-available-resources",
+    "skills/gget",
+    "skills/ginkgo-cloud-lab",
+    "skills/glycoengineering",
+    "skills/gtars",
+    "skills/histolab",
+    "skills/hugging-science",
+    "skills/hypogenic",
+    "skills/hypothesis-generation",
+    "skills/imaging-data-commons",
+    "skills/infographics",
+    "skills/iso-standards-readiness",
+    "skills/lab-hardware-cad",
+    "skills/labarchive-integration",
+    "skills/lamindb",
+    "skills/latchbio-integration",
+    "skills/latex-posters",
+    "skills/liteparse",
+    "skills/literature-review",
+    "skills/mageck",
+    "skills/marine-carbonate-chemistry",
+    "skills/markdown-mermaid-writing",
+    "skills/market-research-reports",
+    "skills/markitdown",
+    "skills/matchms",
+    "skills/matlab",
+    "skills/matplotlib",
+    "skills/medchem",
+    "skills/modal",
+    "skills/molecular-dynamics",
+    "skills/molfeat",
+    "skills/ncats-arax",
+    "skills/networkx",
+    "skills/neurokit2",
+    "skills/neuropixels-analysis",
+    "skills/nextflow",
+    "skills/nmrglue",
+    "skills/nwb-conversion",
+    "skills/omero-integration",
+    "skills/onekgpd",
+    "skills/ontology-term-resolution",
+    "skills/open-notebook",
+    "skills/openpiv",
+    "skills/opentrons-integration",
+    "skills/optimize-for-gpu",
+    "skills/pacsomatic",
+    "skills/paper-lookup",
+    "skills/paperclip",
+    "skills/paperzilla",
+    "skills/parallel-web",
+    "skills/pathml",
+    "skills/pathogen-variant-surveillance",
+    "skills/pathway-enrichment",
+    "skills/peer-review",
+    "skills/pennylane",
+    "skills/phylogenetics",
+    "skills/pi-agent",
+    "skills/pkpd-modeling",
+    "skills/polars-bio",
+    "skills/polars",
+    "skills/pptx-posters",
+    "skills/primekg",
+    "skills/primer-design",
+    "skills/protocolsio-integration",
+    "skills/pufferlib",
+    "skills/pybamm",
+    "skills/pycalphad",
+    "skills/pydeseq2",
+    "skills/pydicom",
+    "skills/pyhealth",
+    "skills/pylabrobot",
+    "skills/pymatgen",
+    "skills/pymc",
+    "skills/pymoo",
+    "skills/pyopenms",
+    "skills/pysam",
+    "skills/pytdc",
+    "skills/pytorch-lightning",
+    "skills/pyzotero",
+    "skills/qiime2-amplicon",
+    "skills/qiskit",
+    "skills/qutip",
+    "skills/rdkit",
+    "skills/relion",
+    "skills/relsa-severity-assessment",
+    "skills/research-grants",
+    "skills/research-lookup",
+    "skills/rowan",
+    "skills/scanpy",
+    "skills/scholar-evaluation",
+    "skills/scientific-brainstorming",
+    "skills/scientific-critical-thinking",
+    "skills/scientific-schematics",
+    "skills/scientific-slides",
+    "skills/scientific-visualization",
+    "skills/scientific-writing",
+    "skills/scikit-bio",
+    "skills/scikit-learn",
+    "skills/scikit-survival",
+    "skills/scvelo",
+    "skills/scvi-tools",
+    "skills/seaborn",
+    "skills/shap",
+    "skills/simpy",
+    "skills/stable-baselines3",
+    "skills/statistical-analysis",
+    "skills/statistical-power",
+    "skills/statsmodels",
+    "skills/sympy",
+    "skills/tamarind",
+    "skills/tellurium",
+    "skills/tiledbvcf",
+    "skills/timesfm-forecasting",
+    "skills/torch-geometric",
+    "skills/torchdrug",
+    "skills/transformers",
+    "skills/treatment-plans",
+    "skills/umap-learn",
+    "skills/uncertainty-and-units",
+    "skills/usfiscaldata",
+    "skills/vaex",
+    "skills/venue-templates",
+    "skills/waypoint-bio",
+    "skills/what-if-oracle",
+    "skills/zarr-python"
+  ],
+  "installed_skills": [
+    {
+      "name": "13c-metabolic-flux",
+      "source_path": "skills/13c-metabolic-flux",
+      "skill_sha256": "8318b1c785cc80bf095b8667a96061cd5f4b0b9c4e5fa77fd7f57fd8403f2c0f"
+    },
+    {
+      "name": "adaptyv",
+      "source_path": "skills/adaptyv",
+      "skill_sha256": "5de115067c118609dc096f9d582c687fdf331150e3f21c54eedb2ade24d12846"
+    },
+    {
+      "name": "aeon",
+      "source_path": "skills/aeon",
+      "skill_sha256": "e1d25cbe0ba5f849299e9e02bd339773bb41529dcece5a6ee68bb080855b97a6"
+    },
+    {
+      "name": "alphagenome",
+      "source_path": "skills/alphagenome",
+      "skill_sha256": "b133d2a9ff99652b439e0a6f00f93bad49f388be207f7e0241837e001a964947"
+    },
+    {
+      "name": "analytical-method-validation",
+      "source_path": "skills/analytical-method-validation",
+      "skill_sha256": "7c2cd278bd397f0f85f4fc790b236a61190cff8799c8ece8da923342f4dc0032"
+    },
+    {
+      "name": "anndata",
+      "source_path": "skills/anndata",
+      "skill_sha256": "a619c4088e1be6f6feaa5838c63ff8c4381fa21b4adee2a9276aa61464f3a034"
+    },
+    {
+      "name": "arbor",
+      "source_path": "skills/arbor",
+      "skill_sha256": "aae219831d92984eb6584831f77509cb8650a3986e8c42474aaa4d118ce080a6"
+    },
+    {
+      "name": "arboreto",
+      "source_path": "skills/arboreto",
+      "skill_sha256": "38ff6f24b8fd4a86e2a57ae7bb7669fe4ce401f7375efcc82a6c004f4c51d344"
+    },
+    {
+      "name": "astropy",
+      "source_path": "skills/astropy",
+      "skill_sha256": "2f9d43ae65766a9715112e3b56cb83fb9c12e4e8b6356c0c4c22131c6cfa536f"
+    },
+    {
+      "name": "autoskill",
+      "source_path": "skills/autoskill",
+      "skill_sha256": "d7fc7db094649f5cd1ee6349110d78197166011e929aecd2d468e251b0542ecc"
+    },
+    {
+      "name": "benchling-integration",
+      "source_path": "skills/benchling-integration",
+      "skill_sha256": "115b5418f7c42748918eed922b78010c795920b276063b8b759802eb0172d5de"
+    },
+    {
+      "name": "bgpt-paper-search",
+      "source_path": "skills/bgpt-paper-search",
+      "skill_sha256": "3b7db6956c13ccf24df151f0905ae579ed58230708a4ba19e6d6fb3bf9d4d6b7"
+    },
+    {
+      "name": "bids",
+      "source_path": "skills/bids",
+      "skill_sha256": "e1ae63105ccc2e4da7c40e8a2f40d031dd8f2a77270be626df780f0c39eb0b1b"
+    },
+    {
+      "name": "biopython",
+      "source_path": "skills/biopython",
+      "skill_sha256": "b617561b38a2e3ecc8f8cf3dd8bb0307ac1aaf4d67e6e0432b0c248bc4382245"
+    },
+    {
+      "name": "bioservices",
+      "source_path": "skills/bioservices",
+      "skill_sha256": "9edc884f0fe216d510417d565ae74cc61608824b52eeb53ed0cdea3dcda5bda3"
+    },
+    {
+      "name": "bulk-rnaseq",
+      "source_path": "skills/bulk-rnaseq",
+      "skill_sha256": "e945e970268505368e20d9ddc0c135de469e86626d67565ae9047fb05f70cdbf"
+    },
+    {
+      "name": "cantera",
+      "source_path": "skills/cantera",
+      "skill_sha256": "1dcb22bba51475a69dc93bbefa7d2581f3dfdb6a03a6fc55f8637e398f733a51"
+    },
+    {
+      "name": "cellprofiler",
+      "source_path": "skills/cellprofiler",
+      "skill_sha256": "b822ed64acb189d900f59ba69418e5e41261d539fd2fd847e402cded2fc1bb38"
+    },
+    {
+      "name": "cellxgene-census",
+      "source_path": "skills/cellxgene-census",
+      "skill_sha256": "123b66d6701c7c0587d0a615a2394caee52e62745b3fd31176381ea64aaa794a"
+    },
+    {
+      "name": "cirq",
+      "source_path": "skills/cirq",
+      "skill_sha256": "6ab4c57fd133d21013ac0a8cfdbb2235dcc461d6fc82445693ea475c3d5d6bc1"
+    },
+    {
+      "name": "citation-management",
+      "source_path": "skills/citation-management",
+      "skill_sha256": "dc79fe1e8438dcf598040615d5323360c6a7ed0b868fc3ffc82512c871a1e3ff"
+    },
+    {
+      "name": "clinical-decision-support",
+      "source_path": "skills/clinical-decision-support",
+      "skill_sha256": "05645e4bc5c73a613ddaeba5bea616739cc0cd71c789c869d97cdfcd8994e072"
+    },
+    {
+      "name": "clinical-reports",
+      "source_path": "skills/clinical-reports",
+      "skill_sha256": "0d7c821b7857a4a761805e1a8263920a37f181658f77f1397755df0e14125022"
+    },
+    {
+      "name": "cobrapy",
+      "source_path": "skills/cobrapy",
+      "skill_sha256": "b11365507e183d8e153dd415df3a85a00f34b068bcf8edbad28c0580253564db"
+    },
+    {
+      "name": "consciousness-council",
+      "source_path": "skills/consciousness-council",
+      "skill_sha256": "84b5eb07e5459cc110d7d6f63be48a7a01d374ec618da8e293a88b1d037c0c8c"
+    },
+    {
+      "name": "dask",
+      "source_path": "skills/dask",
+      "skill_sha256": "3b563a98f4cb42858bb1cc49832a3fa1ff9483d929af57ebe629473538e5a041"
+    },
+    {
+      "name": "database-lookup",
+      "source_path": "skills/database-lookup",
+      "skill_sha256": "ead247f623212ca1560486d863a2d0a8c0555d8d20b975d55053eeb4ed043d37"
+    },
+    {
+      "name": "datalad",
+      "source_path": "skills/datalad",
+      "skill_sha256": "bb902427db0c501db4187aafd3433eea67fa1071348cf07adcea2558ed49debb"
+    },
+    {
+      "name": "datamol",
+      "source_path": "skills/datamol",
+      "skill_sha256": "3a0d725456f37c650595a1bdf0cd104936acc5e2bf4146be6829d3fcd4ea6c59"
+    },
+    {
+      "name": "deepchem",
+      "source_path": "skills/deepchem",
+      "skill_sha256": "2965735ee473cf70d63c6170f1c8867bd533539809d4535c162acacc07d0b17d"
+    },
+    {
+      "name": "deepspot-m",
+      "source_path": "skills/deepspot-m",
+      "skill_sha256": "a917434c523e136ddc1ce45b54acbef8c28398dd293314f72faa278431e67418"
+    },
+    {
+      "name": "deeptools",
+      "source_path": "skills/deeptools",
+      "skill_sha256": "f09f32bad2d0c54f4a422cb7bcca7703466e653544b2b6e77a7492e6f29ccf8b"
+    },
+    {
+      "name": "depmap",
+      "source_path": "skills/depmap",
+      "skill_sha256": "893eb02a2dc8a77e61260dfb74b2acdf6c85e08f33028329d73657a23d398586"
+    },
+    {
+      "name": "dhdna-profiler",
+      "source_path": "skills/dhdna-profiler",
+      "skill_sha256": "55cbc0e142ec3e6e6427c601391aeb38b8de6a83897082f46154f5c8273ccf50"
+    },
+    {
+      "name": "diffdock",
+      "source_path": "skills/diffdock",
+      "skill_sha256": "5fafc5d9f53fa35a47c498f1cf3bad20fbee7404f248226e76e62bb327749912"
+    },
+    {
+      "name": "dnanexus-integration",
+      "source_path": "skills/dnanexus-integration",
+      "skill_sha256": "e8fcca26f5558e04256a2253c002cc8c8c024c06614fbd7d6e0161e53c5aa519"
+    },
+    {
+      "name": "esm",
+      "source_path": "skills/esm",
+      "skill_sha256": "49da3c6f5c81359d48b7c0b4416a212e7106f777b4c7174b2b42ce0c02bd95f6"
+    },
+    {
+      "name": "etetoolkit",
+      "source_path": "skills/etetoolkit",
+      "skill_sha256": "da2e57c0e3677a4219d0629a2c1392470f20bc3ade2809c1f0334fd84441da08"
+    },
+    {
+      "name": "exa-search",
+      "source_path": "skills/exa-search",
+      "skill_sha256": "8cdedf5648783a209593ff91024f43bd8d8e066b03f0a72a6cf36d90e1650204"
+    },
+    {
+      "name": "experimental-design",
+      "source_path": "skills/experimental-design",
+      "skill_sha256": "db2de0f3d29b7729776a91e923c9c83801298f5ad8e88fe44570045fbefcc248"
+    },
+    {
+      "name": "exploratory-data-analysis",
+      "source_path": "skills/exploratory-data-analysis",
+      "skill_sha256": "955c4cefa49106dd03b55cbd62603bab2d2fb678e627dd452ba62040c7128484"
+    },
+    {
+      "name": "fictiv",
+      "source_path": "skills/fictiv",
+      "skill_sha256": "c4f9b182d2f4664fe4b729832fff7fe98112b6823eaea3601633fa17112a6164"
+    },
+    {
+      "name": "flowio",
+      "source_path": "skills/flowio",
+      "skill_sha256": "24247696d4e9455f4b5509b7bee1856c251fa59181d80aa8de22d54ecd685b62"
+    },
+    {
+      "name": "flowkit",
+      "source_path": "skills/flowkit",
+      "skill_sha256": "47c4dcb907dc6ec15daa4bdf1855e9c96860ef1a558507bef0084d79c2d1c57c"
+    },
+    {
+      "name": "fluidsim",
+      "source_path": "skills/fluidsim",
+      "skill_sha256": "7784bbf33615014f5965ff1db3d11bcc42e1bc4bb1f18f26208c62892b66df28"
+    },
+    {
+      "name": "folklore-variant-evidence",
+      "source_path": "skills/folklore-variant-evidence",
+      "skill_sha256": "134b5ea684815b99c56fadf92a1cb42d37eaca4245515278e404b8876b7acfe0"
+    },
+    {
+      "name": "generate-image",
+      "source_path": "skills/generate-image",
+      "skill_sha256": "42438be890c5ba875ddee1bbbf505e623433886a2b180f21b2012f72d038f92a"
+    },
+    {
+      "name": "geniml",
+      "source_path": "skills/geniml",
+      "skill_sha256": "7fb9ad57657b2fda7dbc3f234af5dab47915953c6678fbc066c9086c83eadd21"
+    },
+    {
+      "name": "genomic-coordinates",
+      "source_path": "skills/genomic-coordinates",
+      "skill_sha256": "da3eee43dfee06ee632388ddda0c38bb0bc57ec33420cbf26b14ce86be3c28a0"
+    },
+    {
+      "name": "genomic-intelligence",
+      "source_path": "skills/genomic-intelligence",
+      "skill_sha256": "cdb027004996d313d31b55f6b93306de45306a89b8a4a792e94c36cf2d1dea20"
+    },
+    {
+      "name": "geomaster",
+      "source_path": "skills/geomaster",
+      "skill_sha256": "7b3b88f13f0094285372dfcc25a000fb7e74e5fc4b67c1b6999543fff3cadde8"
+    },
+    {
+      "name": "geopandas",
+      "source_path": "skills/geopandas",
+      "skill_sha256": "c03a46f911535326802af476208a1e04de13ea385f4d5309b022ad931826b222"
+    },
+    {
+      "name": "get-available-resources",
+      "source_path": "skills/get-available-resources",
+      "skill_sha256": "54044d598fce28fca2ce50e7895f44423b070493db2f9c96ff0445bee4d3689d"
+    },
+    {
+      "name": "gget",
+      "source_path": "skills/gget",
+      "skill_sha256": "55027a94be8dde013fd17e563ba20ccba92b7131c29c21e9c83e54fbce2b348a"
+    },
+    {
+      "name": "ginkgo-cloud-lab",
+      "source_path": "skills/ginkgo-cloud-lab",
+      "skill_sha256": "b3675d3ad36070fd598642fd2b58c36d3cfd09a08eef3f52d77629856e2e845b"
+    },
+    {
+      "name": "glycoengineering",
+      "source_path": "skills/glycoengineering",
+      "skill_sha256": "b529bde5367cd84175f07db473361c9713a69af8f641cd740a10c0b660b32bc7"
+    },
+    {
+      "name": "gtars",
+      "source_path": "skills/gtars",
+      "skill_sha256": "c3586bcfa1e8d89a2abb23d74496d41e68daec5e7a8af6cefb9080a0ed469161"
+    },
+    {
+      "name": "histolab",
+      "source_path": "skills/histolab",
+      "skill_sha256": "af0c6c98951d02cab64e904504a8ab97b815a461e99744134da0e7dd57189331"
+    },
+    {
+      "name": "hugging-science",
+      "source_path": "skills/hugging-science",
+      "skill_sha256": "cff6c7e67d7f1925f008e11f5d0428f08391c35f4294d2c4c70350667b2decb2"
+    },
+    {
+      "name": "hypogenic",
+      "source_path": "skills/hypogenic",
+      "skill_sha256": "8ad3f55669b7c5e8bbf1c70111259f2782fc26ec39826b011d51799de08b9da5"
+    },
+    {
+      "name": "hypothesis-generation",
+      "source_path": "skills/hypothesis-generation",
+      "skill_sha256": "5bccec0437d96d61821ec2095e7e32b61e8634cd8c02f11f42da953121e92719"
+    },
+    {
+      "name": "imaging-data-commons",
+      "source_path": "skills/imaging-data-commons",
+      "skill_sha256": "8dd250a80dc6959fcebc9cbae8049b25a83be31647c597f17a9e674c4f2e3685"
+    },
+    {
+      "name": "infographics",
+      "source_path": "skills/infographics",
+      "skill_sha256": "dcd4ac5b46ac7f88ce8bd4ddf3efc8aa99a3f4bc6cc9ce2067c7d469758f0a8f"
+    },
+    {
+      "name": "iso-standards-readiness",
+      "source_path": "skills/iso-standards-readiness",
+      "skill_sha256": "0ffd95e86924a698fcd0c806e51f24e2fc500847697d8ff99b255af817e15259"
+    },
+    {
+      "name": "lab-hardware-cad",
+      "source_path": "skills/lab-hardware-cad",
+      "skill_sha256": "d3e9c67c3f08bfd7c6bb6c91d6ccc6621a72d2f47248965b4db4e1e296426b18"
+    },
+    {
+      "name": "labarchive-integration",
+      "source_path": "skills/labarchive-integration",
+      "skill_sha256": "dcc452099ec0c4db3bf7aa0417bfeb70b14d249650be316b67f4f495461d1c0a"
+    },
+    {
+      "name": "lamindb",
+      "source_path": "skills/lamindb",
+      "skill_sha256": "00f1246a7f59b6ec11ca119687ccc3ff384547f40d44f2140f557ac3ddd01b35"
+    },
+    {
+      "name": "latchbio-integration",
+      "source_path": "skills/latchbio-integration",
+      "skill_sha256": "0f01df45ed4aecb81d672a5576820aee37c32864b4fe84bb4d049471a14d3e5c"
+    },
+    {
+      "name": "latex-posters",
+      "source_path": "skills/latex-posters",
+      "skill_sha256": "4350dc80280fea210f9682991103445e97c58504ddd14e7a26f3d84e2fee5837"
+    },
+    {
+      "name": "liteparse",
+      "source_path": "skills/liteparse",
+      "skill_sha256": "02a789c7959670cb8898e329588a41d43fa7b270c768a70c22aed05031d042a4"
+    },
+    {
+      "name": "literature-review",
+      "source_path": "skills/literature-review",
+      "skill_sha256": "16a9e85bcdcb9bb859e1646bf836e51b22900445ba2e367d8d75be05b5a5cba8"
+    },
+    {
+      "name": "mageck",
+      "source_path": "skills/mageck",
+      "skill_sha256": "562d7e2cb2febef14ab722bc29cd33983b523da287fb02b64eadf18702d4a9d1"
+    },
+    {
+      "name": "marine-carbonate-chemistry",
+      "source_path": "skills/marine-carbonate-chemistry",
+      "skill_sha256": "03e58c7f9d7df75a323a6a8cf29ec18ae524cc308e5002c27fb5c65e1230f174"
+    },
+    {
+      "name": "markdown-mermaid-writing",
+      "source_path": "skills/markdown-mermaid-writing",
+      "skill_sha256": "c28a9d602fc5b55e9fa80cff493b045bb70d3cec47e2288e38051744337214c4"
+    },
+    {
+      "name": "market-research-reports",
+      "source_path": "skills/market-research-reports",
+      "skill_sha256": "8fba27d8509bb95caade7ef856d83ddbd7e51303590f5f2db149b0270cf6fd40"
+    },
+    {
+      "name": "markitdown",
+      "source_path": "skills/markitdown",
+      "skill_sha256": "8c165c18ceaddc9367dd74f65fd60e42c1c3de9d180828ae1ff09a001af42339"
+    },
+    {
+      "name": "matchms",
+      "source_path": "skills/matchms",
+      "skill_sha256": "1bde0e20f69f99dfa44800b9e908b0f90aa1256cfdb1d88a36ed0b8064c447ec"
+    },
+    {
+      "name": "matlab",
+      "source_path": "skills/matlab",
+      "skill_sha256": "91afa6ec0f0b3797f51da62b79d44d00a32fcdf3690b9505e5987982a8e6d0e2"
+    },
+    {
+      "name": "matplotlib",
+      "source_path": "skills/matplotlib",
+      "skill_sha256": "60b80aaa802e1a88db30729611789bf5ee92b3f2a7bb695502bac10dd255ee86"
+    },
+    {
+      "name": "medchem",
+      "source_path": "skills/medchem",
+      "skill_sha256": "07e44d0dc965278ab8e4fe9a325e89198bccd7e3ee26c1c454e788e1f4df9c2f"
+    },
+    {
+      "name": "modal",
+      "source_path": "skills/modal",
+      "skill_sha256": "5da5d0a39db4ea5f429ffc40772bbce87e26f778fac363c42873ca6bb84fecd9"
+    },
+    {
+      "name": "molecular-dynamics",
+      "source_path": "skills/molecular-dynamics",
+      "skill_sha256": "1efb31165ec1477b37c31394ba04b5fb280d44db8907afdf2a956e48487f1136"
+    },
+    {
+      "name": "molfeat",
+      "source_path": "skills/molfeat",
+      "skill_sha256": "6bc3c336b58c8c7214042c5679cd793e655c15e703fa5d5ac34e09250d11df5e"
+    },
+    {
+      "name": "ncats-arax",
+      "source_path": "skills/ncats-arax",
+      "skill_sha256": "f15f9f9a149a942ab1eaed0115879afa399249e261d7118a6d19e3da834ba74c"
+    },
+    {
+      "name": "networkx",
+      "source_path": "skills/networkx",
+      "skill_sha256": "981a213f33ddca21ec327ecee13e8ef8b85b7986274b84a10268ee73310df5be"
+    },
+    {
+      "name": "neurokit2",
+      "source_path": "skills/neurokit2",
+      "skill_sha256": "6f73a726bdea37723aa68bf7aaf896eb10322e875cbf3bc5ee96707643f1be35"
+    },
+    {
+      "name": "neuropixels-analysis",
+      "source_path": "skills/neuropixels-analysis",
+      "skill_sha256": "65985e85e9ac2206c92291446f543505b2b568bf1d622448e162ae6255e154dc"
+    },
+    {
+      "name": "nextflow",
+      "source_path": "skills/nextflow",
+      "skill_sha256": "daa37795b3fe13ebf1c980acafb8401c4d1d7749dae013acc948f76c50c7379c"
+    },
+    {
+      "name": "nmrglue",
+      "source_path": "skills/nmrglue",
+      "skill_sha256": "358b5a5d64d20092e8631aeb8f4a06f11634a9fdeb8c594a93e6c1282b04b10b"
+    },
+    {
+      "name": "nwb-conversion",
+      "source_path": "skills/nwb-conversion",
+      "skill_sha256": "e2381f17db5e2b20354186a8a3c85b466afcf534cc1ae6181e87654ba5ed5fc6"
+    },
+    {
+      "name": "omero-integration",
+      "source_path": "skills/omero-integration",
+      "skill_sha256": "c75e73ba447bbf9530f6d3df4ba6224185f3c7728460b37938c8626dab664ad2"
+    },
+    {
+      "name": "onekgpd",
+      "source_path": "skills/onekgpd",
+      "skill_sha256": "6a7c0a90c42e899e818de866e843cf60d5434422fa69b910a7db9a06f25240e9"
+    },
+    {
+      "name": "ontology-term-resolution",
+      "source_path": "skills/ontology-term-resolution",
+      "skill_sha256": "db310515a230a47023169be207f654458789377c98b30fa593ee420738e4eefb"
+    },
+    {
+      "name": "open-notebook",
+      "source_path": "skills/open-notebook",
+      "skill_sha256": "39f3bb01946218b53c02e3aedde025e6f8b786307e5ba0c4698c5aed02f9fdd6"
+    },
+    {
+      "name": "openpiv",
+      "source_path": "skills/openpiv",
+      "skill_sha256": "dc9aeeb18ef4b4832b9405c342ce40abbb09bc8162e35f2c659dd5814b07369a"
+    },
+    {
+      "name": "opentrons-integration",
+      "source_path": "skills/opentrons-integration",
+      "skill_sha256": "3600fece96f89e7cedc23d13e48ce7eb25a90698d7ae3d8bae65035d89f392ff"
+    },
+    {
+      "name": "optimize-for-gpu",
+      "source_path": "skills/optimize-for-gpu",
+      "skill_sha256": "e31bdb10b8ea66e5ec438583755999b66b9afab90f2583e1d500b8457ef28054"
+    },
+    {
+      "name": "pacsomatic",
+      "source_path": "skills/pacsomatic",
+      "skill_sha256": "5425319387beb29684ae5148cba33bd3a6c4306651ba574d47c76a8dc390d45d"
+    },
+    {
+      "name": "paper-lookup",
+      "source_path": "skills/paper-lookup",
+      "skill_sha256": "fac99456ad404ff9a0d3043709b956b5d6383838ae8e8394f274a5693d8bd294"
+    },
+    {
+      "name": "paperclip",
+      "source_path": "skills/paperclip",
+      "skill_sha256": "4f6fc05346aefdf5685b11d6d34fbe5b9782fc5156d69702c00dd8c71bf63473"
+    },
+    {
+      "name": "paperzilla",
+      "source_path": "skills/paperzilla",
+      "skill_sha256": "f1b5feb3c76ce064803e5d44757f0fc468bf670499015b9c6a9d487fca699771"
+    },
+    {
+      "name": "parallel-web",
+      "source_path": "skills/parallel-web",
+      "skill_sha256": "04b4873674998c4fb47de017397e753d69049609135efed43a82572b9002f52c"
+    },
+    {
+      "name": "pathml",
+      "source_path": "skills/pathml",
+      "skill_sha256": "654cef910bd567689b854eab52176628f39184d7cca7a6bf405343f337e58538"
+    },
+    {
+      "name": "pathogen-variant-surveillance",
+      "source_path": "skills/pathogen-variant-surveillance",
+      "skill_sha256": "95510f890a47ab2e2275832fe60e725eca34e5318dcde88b0940d9362b3ab590"
+    },
+    {
+      "name": "pathway-enrichment",
+      "source_path": "skills/pathway-enrichment",
+      "skill_sha256": "82783d8ba63b6b03646492ee75afcdf591903a213decf7e7c9d844eb517acd78"
+    },
+    {
+      "name": "peer-review",
+      "source_path": "skills/peer-review",
+      "skill_sha256": "a042ccdc76d3399431b9a6c4cd4f98968eab964b1c14baeea4d9e73de82c7d19"
+    },
+    {
+      "name": "pennylane",
+      "source_path": "skills/pennylane",
+      "skill_sha256": "7908ee374ed9bef310bd7071a175d97e0428cec184cce3e36db9fe3ae8e77c52"
+    },
+    {
+      "name": "phylogenetics",
+      "source_path": "skills/phylogenetics",
+      "skill_sha256": "eef2354a8fe6c51c2ad8a506e512326553bda52c731952598adef677ae2d67d5"
+    },
+    {
+      "name": "pi-agent",
+      "source_path": "skills/pi-agent",
+      "skill_sha256": "ef84742b6e491b3f65941dbb19fdd508b0aada3b87d95aa28b0f66a111f7c748"
+    },
+    {
+      "name": "pkpd-modeling",
+      "source_path": "skills/pkpd-modeling",
+      "skill_sha256": "fc58aed600d0fe9de911176cb0f2a43e8df6bbae8c2260be6f8abade133a2837"
+    },
+    {
+      "name": "polars-bio",
+      "source_path": "skills/polars-bio",
+      "skill_sha256": "b9dbf93b5d8dbaa3de4541449b828cd6199625c54956e8598f7552eefc30116f"
+    },
+    {
+      "name": "polars",
+      "source_path": "skills/polars",
+      "skill_sha256": "05d64a001190b516bc922bac616483c3109a6d29c3e9950e3e2d6c31b9415e79"
+    },
+    {
+      "name": "pptx-posters",
+      "source_path": "skills/pptx-posters",
+      "skill_sha256": "bb4923ec520ac5175f837e75c8b600344cc1eb71490b1fa9c809ac65e64f1fb9"
+    },
+    {
+      "name": "primekg",
+      "source_path": "skills/primekg",
+      "skill_sha256": "b20698944fa51b287a13e7dc22ac033b83836b73614a21cff725ad7d6d807226"
+    },
+    {
+      "name": "primer-design",
+      "source_path": "skills/primer-design",
+      "skill_sha256": "ea8bed0aa340a5f6538c206bb3d9fe503da6759e68a944a2bce564fa115d25e4"
+    },
+    {
+      "name": "protocolsio-integration",
+      "source_path": "skills/protocolsio-integration",
+      "skill_sha256": "4439249ba8cd35a8507463f8be84db511abc23daa00be3f892c47d847d2aeda5"
+    },
+    {
+      "name": "pufferlib",
+      "source_path": "skills/pufferlib",
+      "skill_sha256": "031975c6abaabd8237c18b6472886f4a718c509da70fc6ebca06455f8a002fa7"
+    },
+    {
+      "name": "pybamm",
+      "source_path": "skills/pybamm",
+      "skill_sha256": "9d6f375f4d9def40072ea734f07e1a48c60a1cd906231cab1a4189a75499a1a4"
+    },
+    {
+      "name": "pycalphad",
+      "source_path": "skills/pycalphad",
+      "skill_sha256": "7748a9413e22566316893d882596b5c2a321e9e03de93e6097c59a003e899a24"
+    },
+    {
+      "name": "pydeseq2",
+      "source_path": "skills/pydeseq2",
+      "skill_sha256": "f06a9f5ece540c05bd8a8208bb3970d000b13cb1032abc9488cfbfe6106cd843"
+    },
+    {
+      "name": "pydicom",
+      "source_path": "skills/pydicom",
+      "skill_sha256": "e42c35688a3dc7e0faaf1d1e88c8883eabc60ad291d348bfe5aee89a64c95b01"
+    },
+    {
+      "name": "pyhealth",
+      "source_path": "skills/pyhealth",
+      "skill_sha256": "ec4de54618b71a4f8cfeb086d131c610127784a6839d842a67b3c1e87b66e161"
+    },
+    {
+      "name": "pylabrobot",
+      "source_path": "skills/pylabrobot",
+      "skill_sha256": "b2aab8871006d84e53621fc0f4886d0fd0c671007d112569e444e0a56a564d76"
+    },
+    {
+      "name": "pymatgen",
+      "source_path": "skills/pymatgen",
+      "skill_sha256": "4a106d7682cd9881765700d534cb419458ba407935a59168547da1ae6ea4b6b1"
+    },
+    {
+      "name": "pymc",
+      "source_path": "skills/pymc",
+      "skill_sha256": "77d29ba7adf73d822329eab576d15a748811633a60bca88f5e93954793b3ea8a"
+    },
+    {
+      "name": "pymoo",
+      "source_path": "skills/pymoo",
+      "skill_sha256": "942573e5b8099717487b45cf84798348fb2128516791dcafe2d76aa1bdfed117"
+    },
+    {
+      "name": "pyopenms",
+      "source_path": "skills/pyopenms",
+      "skill_sha256": "020e7392adbb000aaab4968ae9a803ca4bd97818ca35e9eebd3abc222766a48f"
+    },
+    {
+      "name": "pysam",
+      "source_path": "skills/pysam",
+      "skill_sha256": "afc275bbeb084553cd6507c4ffee848c46bef94dcd24c3b8a58d8b14d021ea09"
+    },
+    {
+      "name": "pytdc",
+      "source_path": "skills/pytdc",
+      "skill_sha256": "b7df3f50c1c618a47a81e994b2863ddd8adf695e795aa495c3a8fef5e78a0493"
+    },
+    {
+      "name": "pytorch-lightning",
+      "source_path": "skills/pytorch-lightning",
+      "skill_sha256": "d8829e74e8a1d908f923cf0c0a850ecfdd9edcb004d2fa90ec32fb1ed0006ce8"
+    },
+    {
+      "name": "pyzotero",
+      "source_path": "skills/pyzotero",
+      "skill_sha256": "82dec36c7294674f33d9b6003e523d1dc4da33ed1c7427dc4e53731119fc5f74"
+    },
+    {
+      "name": "qiime2-amplicon",
+      "source_path": "skills/qiime2-amplicon",
+      "skill_sha256": "605ae0581620f654ca9e12122a2bdb1d62a813841c5fea61b0eacb2031377cf7"
+    },
+    {
+      "name": "qiskit",
+      "source_path": "skills/qiskit",
+      "skill_sha256": "538e5db262e7c237cff2bac191480f81688b8679167740af7405fcda1340511e"
+    },
+    {
+      "name": "qutip",
+      "source_path": "skills/qutip",
+      "skill_sha256": "6b93a95eb586147b2f1639f7e669dece3182ab4ddd70b1200291073cfd533902"
+    },
+    {
+      "name": "rdkit",
+      "source_path": "skills/rdkit",
+      "skill_sha256": "9f32d5d229bc1a5bac3e57de5fb87895cdb85dcc99132c57373905db0e1a941e"
+    },
+    {
+      "name": "relion",
+      "source_path": "skills/relion",
+      "skill_sha256": "3f80369ef73ccb8c20e2e49ad2b9bd71da3ffa4a819c035691ca4a5b26cb8399"
+    },
+    {
+      "name": "relsa-severity-assessment",
+      "source_path": "skills/relsa-severity-assessment",
+      "skill_sha256": "10ee1a904565f5e9c9d432b3af136db42927d0811f07f646355600fec6633f8a"
+    },
+    {
+      "name": "research-grants",
+      "source_path": "skills/research-grants",
+      "skill_sha256": "3ca7ea8075bbe8008389660cc4a5769d66ac9ec638f3f61a955a5d7b20aeba85"
+    },
+    {
+      "name": "research-lookup",
+      "source_path": "skills/research-lookup",
+      "skill_sha256": "8da1618350bf3434e4569a180a15b7241a50118ee9b79bccc514fa1bf3b4a102"
+    },
+    {
+      "name": "rowan",
+      "source_path": "skills/rowan",
+      "skill_sha256": "d631f00ae0f9325aa58912bb571b7eb43bc42c553498e4c97f4d65a1683c8599"
+    },
+    {
+      "name": "scanpy",
+      "source_path": "skills/scanpy",
+      "skill_sha256": "4a59f87933a1e9ed49eac603719af1b0c606dd99050fe59ffa1c1bf807900cb8"
+    },
+    {
+      "name": "scholar-evaluation",
+      "source_path": "skills/scholar-evaluation",
+      "skill_sha256": "9abc66a9ba13f6cf0f61614ddfff17822b5be2cc7118f52ef2631323dac8c94e"
+    },
+    {
+      "name": "scientific-brainstorming",
+      "source_path": "skills/scientific-brainstorming",
+      "skill_sha256": "06f73b71556356a7f488c369b9445d7943543a3f14d159b2168fd3f621d6f8a9"
+    },
+    {
+      "name": "scientific-critical-thinking",
+      "source_path": "skills/scientific-critical-thinking",
+      "skill_sha256": "563af70571b7dcd6a96bf2e303bedfdcba623b4e9f082d58f04aacbc961fdae4"
+    },
+    {
+      "name": "scientific-schematics",
+      "source_path": "skills/scientific-schematics",
+      "skill_sha256": "e15d761ef88013c98fd5b19cc144aba7336e20dbadf340db17bd1ba2227d1d69"
+    },
+    {
+      "name": "scientific-slides",
+      "source_path": "skills/scientific-slides",
+      "skill_sha256": "b1d34b81d30789f561bd4ee3ddb373c9fb84bed25086794bebd842af46afbad6"
+    },
+    {
+      "name": "scientific-visualization",
+      "source_path": "skills/scientific-visualization",
+      "skill_sha256": "8cbde7cdc10d959cf72cfd08335cc8ce996247eee6ebdb900eb64a4cb0ff34a3"
+    },
+    {
+      "name": "scientific-writing",
+      "source_path": "skills/scientific-writing",
+      "skill_sha256": "511a2096bebecd8cf0f8212b9d262d37154ae1ba566eb385d93ac968682edbd1"
+    },
+    {
+      "name": "scikit-bio",
+      "source_path": "skills/scikit-bio",
+      "skill_sha256": "4a7a5760adadf32782dc4694028371df13b25472ff8ffe4cef2b2fc564226f6c"
+    },
+    {
+      "name": "scikit-learn",
+      "source_path": "skills/scikit-learn",
+      "skill_sha256": "a1765797d072ab40094522abe68fb04505d0881f66b7dfceeb8582422dbe488d"
+    },
+    {
+      "name": "scikit-survival",
+      "source_path": "skills/scikit-survival",
+      "skill_sha256": "8f99860440f23312d9803d3ac65ae9eb65274597d59499f1021d59378adef2fb"
+    },
+    {
+      "name": "scvelo",
+      "source_path": "skills/scvelo",
+      "skill_sha256": "c43258bccdbaa5772fd1aeac8d12d6107dd9c9b19c6a3a81fde7d421c0d2609e"
+    },
+    {
+      "name": "scvi-tools",
+      "source_path": "skills/scvi-tools",
+      "skill_sha256": "b22633470d40ddaf31451fbbf811941fc89c3174c404ca359f25378691267e73"
+    },
+    {
+      "name": "seaborn",
+      "source_path": "skills/seaborn",
+      "skill_sha256": "d1500d1e3d9db1db4c72cd272861378d1b98b0b5a5a98e8a3fca5a45bc0c6b2e"
+    },
+    {
+      "name": "shap",
+      "source_path": "skills/shap",
+      "skill_sha256": "9c395662e608accd60acb62158f1d25299b12ec0e40f9f94b70a46ec527d52c1"
+    },
+    {
+      "name": "simpy",
+      "source_path": "skills/simpy",
+      "skill_sha256": "027244a3587e70c3e2f1aed4bfb5d737cb24fdc6b2ad276302ed81c02e38a7fc"
+    },
+    {
+      "name": "stable-baselines3",
+      "source_path": "skills/stable-baselines3",
+      "skill_sha256": "8383ae480e27163b9dbe1d9af822e05f0e85dd05b5bab1f6444588d57f569837"
+    },
+    {
+      "name": "statistical-analysis",
+      "source_path": "skills/statistical-analysis",
+      "skill_sha256": "e112848726b3713267cac65e4e2c15491a0a26ee1ed628db01195f7e43f97997"
+    },
+    {
+      "name": "statistical-power",
+      "source_path": "skills/statistical-power",
+      "skill_sha256": "a969660eafdc3504ac36e49bd7ded00e18b00fe5cef5699940d5d8281e24dd3d"
+    },
+    {
+      "name": "statsmodels",
+      "source_path": "skills/statsmodels",
+      "skill_sha256": "9e6c034bb4acbf0972fda18892d2feea907885ac5ad7194d220182d8810295a3"
+    },
+    {
+      "name": "sympy",
+      "source_path": "skills/sympy",
+      "skill_sha256": "bb97087bdddccc845401737ddc7f7a8da1c14ced5e8d40da01271c991ac46e23"
+    },
+    {
+      "name": "tamarind",
+      "source_path": "skills/tamarind",
+      "skill_sha256": "aa9bb0aa10acefa52621acd9ba06604997ed2f3d20533359f47d4b24dfdc9494"
+    },
+    {
+      "name": "tellurium",
+      "source_path": "skills/tellurium",
+      "skill_sha256": "69faa97aa45e7ad46515acd3e6497b044b7b44624ffd28c74fb40d97c74513a7"
+    },
+    {
+      "name": "tiledbvcf",
+      "source_path": "skills/tiledbvcf",
+      "skill_sha256": "38e55a6962e14637e82f60be8e53e6d87c78f1a7874b9f832f442a038942f7d5"
+    },
+    {
+      "name": "timesfm-forecasting",
+      "source_path": "skills/timesfm-forecasting",
+      "skill_sha256": "6f785fe73b133e9af7720fa46cf9013645198950155624889ef611b7b0dc74b8"
+    },
+    {
+      "name": "torch-geometric",
+      "source_path": "skills/torch-geometric",
+      "skill_sha256": "89805e17cdbc64ed01426548442b3aa1bda8bcfdd4f9528f5c8dd6e0ea813c96"
+    },
+    {
+      "name": "torchdrug",
+      "source_path": "skills/torchdrug",
+      "skill_sha256": "03538274e00aad262d159ca5ebed55fe6519d605171569feff44afeb781088fd"
+    },
+    {
+      "name": "transformers",
+      "source_path": "skills/transformers",
+      "skill_sha256": "584d1c35d513f87616df9bcf7ddc8c48ab38cfbfad18d55c8481578d1c0d6f1a"
+    },
+    {
+      "name": "treatment-plans",
+      "source_path": "skills/treatment-plans",
+      "skill_sha256": "ebb509854e12d016475ee6d45834a2a72c16815d1b9d940a9d156e7f024cbed6"
+    },
+    {
+      "name": "umap-learn",
+      "source_path": "skills/umap-learn",
+      "skill_sha256": "0cfef32ae0e1d52eec6513bafc0ab4387cf38e43121fba715762b2b2c11b6930"
+    },
+    {
+      "name": "uncertainty-and-units",
+      "source_path": "skills/uncertainty-and-units",
+      "skill_sha256": "caaafa079a4eaac6012717bcf705dec0417b5434f5dbd1af934a3a36ad375722"
+    },
+    {
+      "name": "usfiscaldata",
+      "source_path": "skills/usfiscaldata",
+      "skill_sha256": "7cdcb756489ae8e94a73df1eebfb9abef554e912af6559ebd28dffa021ab63d5"
+    },
+    {
+      "name": "vaex",
+      "source_path": "skills/vaex",
+      "skill_sha256": "a8ab5bcb0ab9c8d372b987e584b5c589a15b1e2b2f73457546d2888988d40b4f"
+    },
+    {
+      "name": "venue-templates",
+      "source_path": "skills/venue-templates",
+      "skill_sha256": "8607993327f451cc6b9d7ca7502c0e7d5f5060954fec12e2ea779d96841e78b5"
+    },
+    {
+      "name": "waypoint-bio",
+      "source_path": "skills/waypoint-bio",
+      "skill_sha256": "132d1f33d5d99bd6288a4cb432b277fcbc0f8bc4315e333dcecb840e7adc87a5"
+    },
+    {
+      "name": "what-if-oracle",
+      "source_path": "skills/what-if-oracle",
+      "skill_sha256": "509af149c8cfc8f17dd15608d6337eb8a7ff3f4056fcadeda573c5e527c68a97"
+    },
+    {
+      "name": "zarr-python",
+      "source_path": "skills/zarr-python",
+      "skill_sha256": "1edaabfc3fc618d4c3a16bd70c589c039a3cb3a26683f02bca0ccc140d3c9c4d"
+    }
+  ],
+  "installation_status": "COMPLETE",
+  "installed_count": 177,
+  "scope": "Codex user skill directory;skill instructions and bundled resources installed;optional third-party runtime dependencies not bulk-installed",
+  "applied_skills": [
+    "scientific-visualization",
+    "matplotlib",
+    "scientific-writing"
+  ]
+}

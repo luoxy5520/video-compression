@@ -71,3 +71,9 @@
 - Both strengthen queues and precision evaluations completed2026-11-28;57 configurations x18 historical development videos=1026 actual stream/nativeVAE rows. Nine regressions PASS. All recorded evaluation source snapshots recovered without unmatched hashes.
 - Low pixel1000 saves21.20% versus Uniform at matched quality;middle2000 saves17.35%. Middle3000 adds0.0146dB and592 Bytes on average. Fine025 has no supported Uniform same-rate comparison and costs17.35% more at matched quality. Adverse results retained.
 - No sealed test access or independent validation;original DiT/VAE weights remain frozen. Final report:completed_report.md.
+
+
+## Scientific figure summary2026-11-29
+- Installed177 user-level skills from K-Dense-AI/scientific-agent-skills at c21d13b3cc2894680229ba9959a53281acb9200e using Codex skill-installer;no bulk runtime dependency changes. Applied scientific-visualization,matplotlib,scientific-writing.
+- Added four descriptive multi-panel figures and all18 per-video six-page RD appendix from existing1026 measured rows. Source measurements unchanged;actual full-stream kb/s,explicit support counts,all adverse paired cases retained. General report exports,not journal-compliance certification.
+- Chinese final engineering report:scientific_summary/REPORT_zh.md;source tables and export provenance retained alongside it.
