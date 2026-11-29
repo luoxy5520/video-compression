@@ -1,0 +1,72 @@
+{
+  "summary": [
+    {
+      "method": "Q025_norm",
+      "videos": 18,
+      "step": 0.025,
+      "normalized": true,
+      "mean_actual_bytes": 506858.1666666667,
+      "mean_latent_mse": 8.889335738349382e-05,
+      "max_clip_fraction": 0.0,
+      "max_canonical_abs": 197.0,
+      "pixel_quality": "NOT RUN"
+    },
+    {
+      "method": "Q025_plain",
+      "videos": 18,
+      "step": 0.025,
+      "normalized": false,
+      "mean_actual_bytes": 1159023.2222222222,
+      "mean_latent_mse": 8.889335738349382e-05,
+      "max_clip_fraction": 0.0,
+      "max_canonical_abs": 197.0,
+      "pixel_quality": "NOT RUN"
+    },
+    {
+      "method": "Q050_norm",
+      "videos": 18,
+      "step": 0.05,
+      "normalized": true,
+      "mean_actual_bytes": 401168.6666666667,
+      "mean_latent_mse": 0.00018102479598378375,
+      "max_clip_fraction": 0.0,
+      "max_canonical_abs": 99.0,
+      "pixel_quality": "NOT RUN"
+    },
+    {
+      "method": "Q050_plain",
+      "videos": 18,
+      "step": 0.05,
+      "normalized": false,
+      "mean_actual_bytes": 573923.8888888889,
+      "mean_latent_mse": 0.00018102479598378375,
+      "max_clip_fraction": 0.0,
+      "max_canonical_abs": 99.0,
+      "pixel_quality": "NOT RUN"
+    },
+    {
+      "method": "Q075_norm",
+      "videos": 18,
+      "step": 0.075,
+      "normalized": true,
+      "mean_actual_bytes": 335330.8888888889,
+      "mean_latent_mse": 0.00033128437270257507,
+      "max_clip_fraction": 0.0,
+      "max_canonical_abs": 66.0,
+      "pixel_quality": "NOT RUN"
+    },
+    {
+      "method": "Q075_plain",
+      "videos": 18,
+      "step": 0.075,
+      "normalized": false,
+      "mean_actual_bytes": 345677,
+      "mean_latent_mse": 0.00033128437270257507,
+      "max_clip_fraction": 0.0,
+      "max_canonical_abs": 66.0,
+      "pixel_quality": "NOT RUN"
+    }
+  ],
+  "pixel_quality": "NOT RUN: CPU preflight only",
+  "all_neural_parameters_frozen": true
+}

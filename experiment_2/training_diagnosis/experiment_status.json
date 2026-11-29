@@ -1,5 +1,5 @@
 {
-  "execution": "REVIEWED_846_ROWS_NEW_TRAINING_RUNNING",
+  "execution": "COMPLETE_REVIEWED",
   "E2_1a": "PASS",
   "E2_1b": "COMPLETE",
   "E2_1c": "PASS",
@@ -7,15 +7,16 @@
   "E2_1e": "COMPLETE:three V2 points1000,middle3000,V1 middle1000",
   "E2_2": "COMPLETE:fixed-symbol controls,P2joint,P3small diagnosis",
   "historical_videos": 18,
-  "evaluation_rows": 846,
+  "evaluation_rows": 1026,
   "independent_validation": "NOT RUN",
   "sealed_test": "NOT OPENED",
-  "figure_review": "PENDING",
-  "optional_unrun": "see final_report.md",
-  "completed_configurations": 47,
-  "index_lookup": "PASS:18 CPU bitstreams identical,original independent decode;2 GPU bitstreams identical;full encoder latency savings3.02%/1.88%",
-  "regressions": "7 PASS",
-  "new_training": "RUNNING:middle1000-to3000 exact-state continuation;low/high pixel1000 each;42 legal train videos;new72 evaluations targeted,not complete",
-  "reviewed_report": "reviewed_extension_report.md",
-  "updated": "2026-11-28T19:54:02.395130+08:00"
+  "figure_review": "PASS:all18 precision RD figures visually reviewed via contact sheet;3 full-size spot checks",
+  "optional_unrun": "see completed_report.md",
+  "completed_configurations": 57,
+  "regressions": "9 PASS",
+  "strengthen": "COMPLETE:72 new measured rows",
+  "precision": "COMPLETE:108 new measured rows;all6 configs nativeVAE evaluated",
+  "new_training": "ALL PLANNED TRAINING AND EVALUATION COMPLETE",
+  "reviewed_report": "completed_report.md",
+  "updated": "2026-11-29T10:51:40.065194+08:00"
 }

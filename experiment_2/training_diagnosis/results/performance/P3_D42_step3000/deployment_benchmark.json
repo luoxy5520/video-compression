@@ -1,0 +1,471 @@
+[
+  {
+    "video": "/mnt/data_hdd/luoxiangyu/dit_pairs/exp_expand32_20261106/sample_0000/final_latent.pt",
+    "actual_bytes": 225807,
+    "bpp": 0.2660810237556561,
+    "kbps": 1700.193882352941,
+    "quality": {
+      "psnr_y": 44.933140710033186,
+      "psnr_rgb": 43.65916321032973,
+      "per_frame_psnr_y": [
+        44.24353039476713,
+        44.35131059316298,
+        44.3708673745178,
+        44.40691490834297,
+        44.2853950862734,
+        44.795956444902714,
+        44.613799830586636,
+        44.71742555645554,
+        44.65774783905203,
+        44.74078874980769,
+        44.5056930304839,
+        44.53105950739901,
+        44.37792374758725,
+        46.60689560746413,
+        46.785539323113426,
+        46.85434109804227,
+        46.64443631085788
+      ],
+      "last4_psnr_y": 46.722803084869426
+    },
+    "main_coding_symbols_changed_cpu_vs_gpu": 2,
+    "gpu_analysis_cpu_probability": true,
+    "independent_decode": true,
+    "codec_samples": [
+      {
+        "analysis_gpu_seconds": 0.0007931445725262165,
+        "hyper_analysis_gpu_seconds": 0.00022909604012966156,
+        "D2H_seconds": 0.0006122076883912086,
+        "main_quantization_cpu_seconds": 0.0002671550028026104,
+        "hyper_entropy_and_synthesis_cpu_seconds": 0.02471386594697833,
+        "context_probability_seconds": 0.014597414061427116,
+        "index_seconds": 0.03384073683992028,
+        "entropy_main_seconds": 0.09381540818139911,
+        "reference_update_seconds": 2.2500287741422653e-05,
+        "full_gpu_latent_to_bitstream_seconds": 0.3279325687326491,
+        "hyper_entropy_decode_seconds": 0.01022189762443304,
+        "probability_and_index_seconds": 0.055572877172380686,
+        "main_entropy_decode_seconds": 0.16520448587834835,
+        "synthesis_seconds": 0.0078041329979896545,
+        "entropy_and_synthesis_decode_cpu_seconds": 0.2409616531804204,
+        "receiver_vae_and_RGB_seconds": 1.216364311054349,
+        "receiver_RGB_to_YUV_seconds": 0.1409050840884447,
+        "post_dit_two_ends_seconds": 1.9261636170558631,
+        "peak_gpu_bytes": 9013414400
+      },
+      {
+        "analysis_gpu_seconds": 0.00076644541695714,
+        "hyper_analysis_gpu_seconds": 0.00028823409229516983,
+        "D2H_seconds": 0.003093642182648182,
+        "main_quantization_cpu_seconds": 0.0003618728369474411,
+        "hyper_entropy_and_synthesis_cpu_seconds": 0.02637810492888093,
+        "context_probability_seconds": 0.015123247634619474,
+        "index_seconds": 0.03474748693406582,
+        "entropy_main_seconds": 0.09859909769147635,
+        "reference_update_seconds": 2.3439526557922363e-05,
+        "full_gpu_latent_to_bitstream_seconds": 0.34194787684828043,
+        "hyper_entropy_decode_seconds": 0.009746536146849394,
+        "probability_and_index_seconds": 0.056169255170971155,
+        "main_entropy_decode_seconds": 0.16384222265332937,
+        "synthesis_seconds": 0.008078958373516798,
+        "entropy_and_synthesis_decode_cpu_seconds": 0.23993458272889256,
+        "receiver_vae_and_RGB_seconds": 1.2042130716145039,
+        "receiver_RGB_to_YUV_seconds": 0.1358214789070189,
+        "post_dit_two_ends_seconds": 1.9219170100986958,
+        "peak_gpu_bytes": 9013414400
+      },
+      {
+        "analysis_gpu_seconds": 0.000795725267380476,
+        "hyper_analysis_gpu_seconds": 0.00030893413349986076,
+        "D2H_seconds": 0.0006616166792809963,
+        "main_quantization_cpu_seconds": 0.002103941049426794,
+        "hyper_entropy_and_synthesis_cpu_seconds": 0.025205825921148062,
+        "context_probability_seconds": 0.01624205568805337,
+        "index_seconds": 0.03258299781009555,
+        "entropy_main_seconds": 0.09315246157348156,
+        "reference_update_seconds": 4.937918856739998e-05,
+        "full_gpu_latent_to_bitstream_seconds": 0.3334321780130267,
+        "hyper_entropy_decode_seconds": 0.01003645220771432,
+        "probability_and_index_seconds": 0.055848929565399885,
+        "main_entropy_decode_seconds": 0.1632947325706482,
+        "synthesis_seconds": 0.008281795773655176,
+        "entropy_and_synthesis_decode_cpu_seconds": 0.23956161085516214,
+        "receiver_vae_and_RGB_seconds": 1.2110301270149648,
+        "receiver_RGB_to_YUV_seconds": 0.1366531727835536,
+        "post_dit_two_ends_seconds": 1.9206770886667073,
+        "peak_gpu_bytes": 9013414400
+      },
+      {
+        "analysis_gpu_seconds": 0.0008319239132106304,
+        "hyper_analysis_gpu_seconds": 0.0002910536713898182,
+        "D2H_seconds": 0.0008239941671490669,
+        "main_quantization_cpu_seconds": 0.00045585213229060173,
+        "hyper_entropy_and_synthesis_cpu_seconds": 0.033132038079202175,
+        "context_probability_seconds": 0.014929089695215225,
+        "index_seconds": 0.033790936693549156,
+        "entropy_main_seconds": 0.09267308842390776,
+        "reference_update_seconds": 2.360902726650238e-05,
+        "full_gpu_latent_to_bitstream_seconds": 0.3359164819121361,
+        "hyper_entropy_decode_seconds": 0.010437031276524067,
+        "probability_and_index_seconds": 0.06235770042985678,
+        "main_entropy_decode_seconds": 0.16359015787020326,
+        "synthesis_seconds": 0.007976320572197437,
+        "entropy_and_synthesis_decode_cpu_seconds": 0.24655776983126998,
+        "receiver_vae_and_RGB_seconds": 1.1993979271501303,
+        "receiver_RGB_to_YUV_seconds": 0.12131794169545174,
+        "post_dit_two_ends_seconds": 1.903190120588988,
+        "peak_gpu_bytes": 9013414400
+      },
+      {
+        "analysis_gpu_seconds": 0.0009148321114480495,
+        "hyper_analysis_gpu_seconds": 0.00024377601221203804,
+        "D2H_seconds": 0.0007486152462661266,
+        "main_quantization_cpu_seconds": 0.0004237322136759758,
+        "hyper_entropy_and_synthesis_cpu_seconds": 0.02769606001675129,
+        "context_probability_seconds": 0.014895190019160509,
+        "index_seconds": 0.033754025120288134,
+        "entropy_main_seconds": 0.09820410702377558,
+        "reference_update_seconds": 2.607889473438263e-05,
+        "full_gpu_latent_to_bitstream_seconds": 0.34032891876995564,
+        "hyper_entropy_decode_seconds": 0.009934072848409414,
+        "probability_and_index_seconds": 0.05558103742077947,
+        "main_entropy_decode_seconds": 0.163961969781667,
+        "synthesis_seconds": 0.007995538879185915,
+        "entropy_and_synthesis_decode_cpu_seconds": 0.23961046105250716,
+        "receiver_vae_and_RGB_seconds": 1.2017127969302237,
+        "receiver_RGB_to_YUV_seconds": 0.13008493790403008,
+        "post_dit_two_ends_seconds": 1.9117371146567166,
+        "peak_gpu_bytes": 9013414400
+      }
+    ],
+    "h264_candidates": [
+      {
+        "qp": 18,
+        "psnr_y": 47.33260479133067,
+        "bytes": 155318
+      },
+      {
+        "qp": 22,
+        "psnr_y": 45.20520613874464,
+        "bytes": 88950
+      },
+      {
+        "qp": 26,
+        "psnr_y": 42.926606630669625,
+        "bytes": 51764
+      },
+      {
+        "qp": 28,
+        "psnr_y": 41.88930313858938,
+        "bytes": 39878
+      },
+      {
+        "qp": 32,
+        "psnr_y": 39.61361066048246,
+        "bytes": 23844
+      },
+      {
+        "qp": 37,
+        "psnr_y": 37.141401180626154,
+        "bytes": 12898
+      },
+      {
+        "qp": 42,
+        "psnr_y": 34.7783336741143,
+        "bytes": 7008
+      },
+      {
+        "qp": 20,
+        "psnr_y": 46.233758482978686,
+        "bytes": 115624
+      },
+      {
+        "qp": 21,
+        "psnr_y": 45.75040122237059,
+        "bytes": 102406
+      },
+      {
+        "qp": 23,
+        "psnr_y": 44.60719845884719,
+        "bytes": 77178
+      },
+      {
+        "qp": 24,
+        "psnr_y": 44.09396482472349,
+        "bytes": 67686
+      }
+    ],
+    "h264_selected": {
+      "qp": 22,
+      "psnr_y": 45.20520613874464,
+      "bytes": 88950
+    },
+    "h264_samples": [
+      {
+        "gpu_latent_to_h264_seconds": 1.5770492241717875,
+        "h264_decode_seconds": 0.10275942413136363,
+        "two_ends_seconds": 1.6798086483031511
+      },
+      {
+        "gpu_latent_to_h264_seconds": 1.5852410038933158,
+        "h264_decode_seconds": 0.10058322362601757,
+        "two_ends_seconds": 1.6858242275193334
+      },
+      {
+        "gpu_latent_to_h264_seconds": 1.5590737168677151,
+        "h264_decode_seconds": 0.10898309806361794,
+        "two_ends_seconds": 1.668056814931333
+      },
+      {
+        "gpu_latent_to_h264_seconds": 1.5855048238299787,
+        "h264_decode_seconds": 0.1045178510248661,
+        "two_ends_seconds": 1.6900226748548448
+      },
+      {
+        "gpu_latent_to_h264_seconds": 1.572518149856478,
+        "h264_decode_seconds": 0.09972579078748822,
+        "two_ends_seconds": 1.6722439406439662
+      }
+    ],
+    "quality_tolerance_db": 0.5,
+    "within_quality_tolerance": true,
+    "encoder_speed_ratio": 4.69134546394465,
+    "codec_to_h264_byte_ratio": 2.53858347386172,
+    "parameters": 118000,
+    "weight_bytes": 1287340,
+    "cpu_rss_highwater_bytes": 1795182592,
+    "scope": "1warmup+5formal, actual GPU-start encode; active other GPU services present; no Prompt/DiT timing; both receiver endpoints are rawYUV420; VAE receiver includes latentH2D, RGB transfer and RGB-to-YUV conversion"
+  },
+  {
+    "video": "/mnt/data_hdd/luoxiangyu/dit_pairs/exp_expand32_20261106/sample_0020/final_latent.pt",
+    "actual_bytes": 291251,
+    "bpp": 0.34319735105580695,
+    "kbps": 2192.948705882353,
+    "quality": {
+      "psnr_y": 35.32369035410313,
+      "psnr_rgb": 34.23267933495808,
+      "per_frame_psnr_y": [
+        34.272923422504995,
+        34.62521066963212,
+        34.53556416822101,
+        34.07768247064605,
+        33.86454339092698,
+        35.47691102447611,
+        35.68990227071778,
+        35.44988075606757,
+        35.26882983396347,
+        35.21637772893928,
+        35.088936127174506,
+        34.954704472975735,
+        34.55839716025792,
+        37.46541006585237,
+        37.70434932197532,
+        37.636570285122005,
+        37.43554418686696
+      ],
+      "last4_psnr_y": 37.56046846495417
+    },
+    "main_coding_symbols_changed_cpu_vs_gpu": 1,
+    "gpu_analysis_cpu_probability": true,
+    "independent_decode": true,
+    "codec_samples": [
+      {
+        "analysis_gpu_seconds": 0.000743586104363203,
+        "hyper_analysis_gpu_seconds": 0.0002589947544038296,
+        "D2H_seconds": 0.0005772886797785759,
+        "main_quantization_cpu_seconds": 0.00035319291055202484,
+        "hyper_entropy_and_synthesis_cpu_seconds": 0.02727970900014043,
+        "context_probability_seconds": 0.01554068922996521,
+        "index_seconds": 0.03386810701340437,
+        "entropy_main_seconds": 0.09400331787765026,
+        "reference_update_seconds": 2.435874193906784e-05,
+        "full_gpu_latent_to_bitstream_seconds": 0.33314329804852605,
+        "hyper_entropy_decode_seconds": 0.010407343041151762,
+        "probability_and_index_seconds": 0.0573892374522984,
+        "main_entropy_decode_seconds": 0.16825071489438415,
+        "synthesis_seconds": 0.008095929864794016,
+        "entropy_and_synthesis_decode_cpu_seconds": 0.24640628369525075,
+        "receiver_vae_and_RGB_seconds": 1.205675440840423,
+        "receiver_RGB_to_YUV_seconds": 0.13060240307822824,
+        "post_dit_two_ends_seconds": 1.9158274256624281,
+        "peak_gpu_bytes": 9013414400
+      },
+      {
+        "analysis_gpu_seconds": 0.0008022054098546505,
+        "hyper_analysis_gpu_seconds": 0.00028399471193552017,
+        "D2H_seconds": 0.0007968749850988388,
+        "main_quantization_cpu_seconds": 0.0003837929107248783,
+        "hyper_entropy_and_synthesis_cpu_seconds": 0.03202367993071675,
+        "context_probability_seconds": 0.015015728771686554,
+        "index_seconds": 0.03359245928004384,
+        "entropy_main_seconds": 0.09186301846057177,
+        "reference_update_seconds": 2.547912299633026e-05,
+        "full_gpu_latent_to_bitstream_seconds": 0.33541790628805757,
+        "hyper_entropy_decode_seconds": 0.010325455572456121,
+        "probability_and_index_seconds": 0.05643613310530782,
+        "main_entropy_decode_seconds": 0.15855780988931656,
+        "synthesis_seconds": 0.00828696507960558,
+        "entropy_and_synthesis_decode_cpu_seconds": 0.23574305418878794,
+        "receiver_vae_and_RGB_seconds": 1.2071137060411274,
+        "receiver_RGB_to_YUV_seconds": 0.12820662930607796,
+        "post_dit_two_ends_seconds": 1.906481295824051,
+        "peak_gpu_bytes": 9013414400
+      },
+      {
+        "analysis_gpu_seconds": 0.0007878351025283337,
+        "hyper_analysis_gpu_seconds": 0.0002826848067343235,
+        "D2H_seconds": 0.0008114143274724483,
+        "main_quantization_cpu_seconds": 0.00039724260568618774,
+        "hyper_entropy_and_synthesis_cpu_seconds": 0.03109220787882805,
+        "context_probability_seconds": 0.014643226750195026,
+        "index_seconds": 0.03359894920140505,
+        "entropy_main_seconds": 0.09896231722086668,
+        "reference_update_seconds": 2.0709354430437088e-05,
+        "full_gpu_latent_to_bitstream_seconds": 0.34018223779276013,
+        "hyper_entropy_decode_seconds": 0.01026349700987339,
+        "probability_and_index_seconds": 0.05539851216599345,
+        "main_entropy_decode_seconds": 0.1664769221097231,
+        "synthesis_seconds": 0.007791574113070965,
+        "entropy_and_synthesis_decode_cpu_seconds": 0.24213016405701637,
+        "receiver_vae_and_RGB_seconds": 1.2024156167171896,
+        "receiver_RGB_to_YUV_seconds": 0.12401969684287906,
+        "post_dit_two_ends_seconds": 1.9087477154098451,
+        "peak_gpu_bytes": 9013414400
+      },
+      {
+        "analysis_gpu_seconds": 0.0007382659241557121,
+        "hyper_analysis_gpu_seconds": 0.0002455352805554867,
+        "D2H_seconds": 0.0006988369859755039,
+        "main_quantization_cpu_seconds": 0.0003767530433833599,
+        "hyper_entropy_and_synthesis_cpu_seconds": 0.02597758313640952,
+        "context_probability_seconds": 0.014976158738136292,
+        "index_seconds": 0.03477598913013935,
+        "entropy_main_seconds": 0.09560273075476289,
+        "reference_update_seconds": 2.432987093925476e-05,
+        "full_gpu_latent_to_bitstream_seconds": 0.33366600004956126,
+        "hyper_entropy_decode_seconds": 0.010138920042663813,
+        "probability_and_index_seconds": 0.05710850143805146,
+        "main_entropy_decode_seconds": 0.16943432437255979,
+        "synthesis_seconds": 0.007895663380622864,
+        "entropy_and_synthesis_decode_cpu_seconds": 0.24687215592712164,
+        "receiver_vae_and_RGB_seconds": 1.210797742009163,
+        "receiver_RGB_to_YUV_seconds": 0.11892770230770111,
+        "post_dit_two_ends_seconds": 1.910263600293547,
+        "peak_gpu_bytes": 9013414400
+      },
+      {
+        "analysis_gpu_seconds": 0.000743555836379528,
+        "hyper_analysis_gpu_seconds": 0.0002357056364417076,
+        "D2H_seconds": 0.0006287484429776669,
+        "main_quantization_cpu_seconds": 0.000390093307942152,
+        "hyper_entropy_and_synthesis_cpu_seconds": 0.02517107781022787,
+        "context_probability_seconds": 0.01504697697237134,
+        "index_seconds": 0.034526343923062086,
+        "entropy_main_seconds": 0.09685667604207993,
+        "reference_update_seconds": 2.659996971487999e-05,
+        "full_gpu_latent_to_bitstream_seconds": 0.33597000828012824,
+        "hyper_entropy_decode_seconds": 0.010448376182466745,
+        "probability_and_index_seconds": 0.05613274732604623,
+        "main_entropy_decode_seconds": 0.16941654589027166,
+        "synthesis_seconds": 0.007932502776384354,
+        "entropy_and_synthesis_decode_cpu_seconds": 0.24624000815674663,
+        "receiver_vae_and_RGB_seconds": 1.2020959872752428,
+        "receiver_RGB_to_YUV_seconds": 0.12216314161196351,
+        "post_dit_two_ends_seconds": 1.9064691453240812,
+        "peak_gpu_bytes": 9013414400
+      }
+    ],
+    "h264_candidates": [
+      {
+        "qp": 18,
+        "psnr_y": 43.23589248665562,
+        "bytes": 1486120
+      },
+      {
+        "qp": 22,
+        "psnr_y": 39.74779442489116,
+        "bytes": 957755
+      },
+      {
+        "qp": 26,
+        "psnr_y": 36.544813449332146,
+        "bytes": 577733
+      },
+      {
+        "qp": 28,
+        "psnr_y": 35.06464314377739,
+        "bytes": 440861
+      },
+      {
+        "qp": 32,
+        "psnr_y": 32.2918755497203,
+        "bytes": 250137
+      },
+      {
+        "qp": 37,
+        "psnr_y": 29.387559811652398,
+        "bytes": 125574
+      },
+      {
+        "qp": 42,
+        "psnr_y": 26.836064340209642,
+        "bytes": 65641
+      },
+      {
+        "qp": 27,
+        "psnr_y": 35.78568617658898,
+        "bytes": 506424
+      },
+      {
+        "qp": 29,
+        "psnr_y": 34.32279667487237,
+        "bytes": 382716
+      },
+      {
+        "qp": 30,
+        "psnr_y": 33.64096118914273,
+        "bytes": 334661
+      }
+    ],
+    "h264_selected": {
+      "qp": 28,
+      "psnr_y": 35.06464314377739,
+      "bytes": 440861
+    },
+    "h264_samples": [
+      {
+        "gpu_latent_to_h264_seconds": 1.66983678098768,
+        "h264_decode_seconds": 0.13006649678573012,
+        "two_ends_seconds": 1.79990327777341
+      },
+      {
+        "gpu_latent_to_h264_seconds": 1.6582890902645886,
+        "h264_decode_seconds": 0.13388381619006395,
+        "two_ends_seconds": 1.7921729064546525
+      },
+      {
+        "gpu_latent_to_h264_seconds": 1.6325520533137023,
+        "h264_decode_seconds": 0.13895047223195434,
+        "two_ends_seconds": 1.7715025255456567
+      },
+      {
+        "gpu_latent_to_h264_seconds": 1.6461107721552253,
+        "h264_decode_seconds": 0.1380566991865635,
+        "two_ends_seconds": 1.7841674713417888
+      },
+      {
+        "gpu_latent_to_h264_seconds": 1.6405163602903485,
+        "h264_decode_seconds": 0.13621552428230643,
+        "two_ends_seconds": 1.776731884572655
+      }
+    ],
+    "quality_tolerance_db": 0.5,
+    "within_quality_tolerance": true,
+    "encoder_speed_ratio": 4.913850115810178,
+    "codec_to_h264_byte_ratio": 0.6606413359312799,
+    "parameters": 118000,
+    "weight_bytes": 1287340,
+    "cpu_rss_highwater_bytes": 1836613632,
+    "scope": "1warmup+5formal, actual GPU-start encode; active other GPU services present; no Prompt/DiT timing; both receiver endpoints are rawYUV420; VAE receiver includes latentH2D, RGB transfer and RGB-to-YUV conversion"
+  }
+]

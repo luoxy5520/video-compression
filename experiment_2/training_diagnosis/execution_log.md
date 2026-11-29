@@ -65,3 +65,9 @@
 - Interrupted index-lookup audit nowPASS:18 exact-byte streams and original independent decoders;freshGPU paired profiles19:40-19:45 passed2 exact-byte streams. Full encoder latency savings3.02%/1.88%,two-end gain0.53%/-0.0054%. Microbenchmark is not end-to-end speedup. Seven regressionsPASS including boundaries,NaN/Inf,noncontiguous inputs and full-stream equality.
 - At19:45:43 started strengthen_gpu0/gpu1 after all formal index profiles ended. GPU1 resumesP3_D42_1000/latest intoisolatedP3_D42_3000,retains2000/3000 full checkpoints. GPU0 trainslow/high VAE-aware1000 eachfromcorresponding P2 models. Shared training locks allow twoGPUs;formal profiles exclusive after all training/evaluation. Target72new rows,total918,butnot counted complete.
 - Reviewed all18 latest RD layouts via contact sheet;numeric846 keysunique,finite,real-decode and byte accountingPASS;frozenVAE integrityPASS. Latest reportlinkedfromhistoricalE2 report to avoid mistaking old NOT RUN markers for current state.
+
+
+## Completed review2026-11-29 Asia/Shanghai
+- Both strengthen queues and precision evaluations completed2026-11-28;57 configurations x18 historical development videos=1026 actual stream/nativeVAE rows. Nine regressions PASS. All recorded evaluation source snapshots recovered without unmatched hashes.
+- Low pixel1000 saves21.20% versus Uniform at matched quality;middle2000 saves17.35%. Middle3000 adds0.0146dB and592 Bytes on average. Fine025 has no supported Uniform same-rate comparison and costs17.35% more at matched quality. Adverse results retained.
+- No sealed test access or independent validation;original DiT/VAE weights remain frozen. Final report:completed_report.md.

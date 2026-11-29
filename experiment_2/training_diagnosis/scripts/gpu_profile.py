@@ -17,7 +17,7 @@ def measured(fn):
     torch.cuda.synchronize();t=time.perf_counter();value=fn();torch.cuda.synchronize();return value,time.perf_counter()-t
 
 def encode_hybrid(original,path):
-    times={};t=time.perf_counter();ys,times['analysis_gpu_seconds']=measured(lambda:gpu.ga(original.permute(1,0,2,3).contiguous()));zs,times['hyper_analysis_gpu_seconds']=measured(lambda:gpu.ha(ys));(yc,zc),times['D2H_seconds']=measured(lambda:(ys.cpu(),zs.cpu()));tq=time.perf_counter();qs=yc.round();times['main_quantization_cpu_seconds']=time.perf_counter()-tq;fixed=[];th=time.perf_counter()
+    times={};t=time.perf_counter();ys,times['analysis_gpu_seconds']=measured(lambda:gpu.ga(original.permute(1,0,2,3).contiguous()));zs,times['hyper_analysis_gpu_seconds']=measured(lambda:gpu.ha(cpu.hyper_analysis_input(ys)));(yc,zc),times['D2H_seconds']=measured(lambda:(ys.cpu(),zs.cpu()));tq=time.perf_counter();qs=yc.round();times['main_quantization_cpu_seconds']=time.perf_counter()-tq;fixed=[];th=time.perf_counter()
     for i in range(len(qs)):
         zstream=cpu.base.eb.compress(zc[i:i+1]);zh=cpu.base.eb.decompress(zstream,zc.shape[-2:]);hs=cpu.base.hs(zh)[:,:,:qs.shape[-2],:qs.shape[-1]]+.11;fixed.append((qs[i:i+1],hs,zstream[0],list(zc.shape[-2:])))
     times['hyper_entropy_and_synthesis_cpu_seconds']=time.perf_counter()-th;stats=cpu.compress_fixed(fixed,list(qs.shape[-2:]),path,sha(ck));times.update(context_probability_seconds=sum(s['context_seconds'] for s in stats['slices']),index_seconds=sum(s['index_seconds'] for s in stats['slices']),entropy_main_seconds=sum(s['entropy_encode_seconds'] for s in stats['slices']),reference_update_seconds=sum(s['reference_update_seconds'] for s in stats['slices']));times['full_gpu_latent_to_bitstream_seconds']=time.perf_counter()-t
@@ -51,7 +51,19 @@ for idx,source in enumerate(base):
         for qp in range(max(1,best['qp']-2),min(51,best['qp']+2)+1):
             if qp in [r['qp'] for r in candidates]:continue
             raw=h264_encode(original,hpath,qp);decoded=h264_decode(hpath);candidates.append(dict(qp=qp,psnr_y=psnr_y_bytes(reference_yuv,decoded),bytes=hpath.stat().st_size))
-        best=min(candidates,key=lambda r:abs(r['psnr_y']-quality_row['psnr_y']));hsamples=[]
+        best=min(candidates,key=lambda r:abs(r['psnr_y']-quality_row['psnr_y']))
+        # Finer quantization probes can exceed the initial18..42 QP quality range.
+        for _ in range(26):
+            if abs(best['psnr_y']-quality_row['psnr_y'])<=.5:break
+            direction=-1 if best['psnr_y']<quality_row['psnr_y'] else 1
+            extra=[best['qp']+direction*k for k in range(1,5) if 1<=best['qp']+direction*k<=51 and best['qp']+direction*k not in {r['qp'] for r in candidates}]
+            if not extra:break
+            for qp in extra:
+                raw=h264_encode(original,hpath,qp);decoded=h264_decode(hpath);candidates.append(dict(qp=qp,psnr_y=psnr_y_bytes(reference_yuv,decoded),bytes=hpath.stat().st_size))
+            closer=min(candidates,key=lambda r:abs(r['psnr_y']-quality_row['psnr_y']))
+            if closer['qp']==best['qp']:break
+            best=closer
+        hsamples=[]
         for rep in range(6):
             _,enc_seconds=measured(lambda:h264_encode(original,hpath,best['qp']));t=time.perf_counter();decoded=h264_decode(hpath);dec_seconds=time.perf_counter()-t
             if rep:hsamples.append(dict(gpu_latent_to_h264_seconds=enc_seconds,h264_decode_seconds=dec_seconds,two_ends_seconds=enc_seconds+dec_seconds))

@@ -61,4 +61,20 @@ class IndexLookup(unittest.TestCase):
             baseline=Path(d)/'baseline';fast=Path(d)/'fast';m.compress_video(x,baseline,'same-model');q,z=m.decompress_video(baseline,'same-model');install_bucketize(m);m.compress_video(x,fast,'same-model');q2,z2=m.decompress_video(fast,'same-model')
             self.assertEqual(baseline.read_bytes(),fast.read_bytes());self.assertTrue(torch.equal(q,q2));self.assertTrue(torch.equal(z,z2))
 
+class QuantizationScale(unittest.TestCase):
+    def test_reference_step_one_preserves_old_stream(self):
+        import tempfile
+        from temporal_entropy_model import Temporal
+        torch.manual_seed(81);old=Temporal(dict(variant='R3',step=.1,limit=255),'TP2').eval();old.base.update();new=Temporal(dict(variant='R3',step=.1,limit=255,reference_step=.1),'TP2').eval();restore_state(new,old.state_dict());x=torch.randn(3,16,12,16)
+        with tempfile.TemporaryDirectory() as d:
+            a=Path(d)/'a';b=Path(d)/'b';old.compress_video(x,a,'same');new.compress_video(x,b,'same');self.assertEqual(a.read_bytes(),b.read_bytes())
+    def test_scaled_integer_means_preserve_symbols_and_reconstruction(self):
+        import tempfile
+        from temporal_entropy_model import Temporal
+        torch.manual_seed(82);plain=Temporal(dict(variant='R3',step=.025,limit=255),'TP2').eval();plain.base.update()
+        with torch.no_grad():plain.predictor[-1].bias[:32].fill_(400)
+        normalized=Temporal(dict(variant='R3',step=.025,limit=255,reference_step=.1),'TP2').eval();restore_state(normalized,plain.state_dict());x=torch.randn(3,16,12,16)
+        with tempfile.TemporaryDirectory() as d:
+            a=Path(d)/'a';b=Path(d)/'b';plain.compress_video(x,a,'same');normalized.compress_video(x,b,'same');q,z=plain.decompress_video(a,'same');q2,z2=normalized.decompress_video(b,'same');self.assertTrue(torch.equal(q,q2));self.assertTrue(torch.equal(z,z2));self.assertTrue(torch.equal(q,torch.cat([f[0] for f in normalized.fixed_sequence(x)])))
+
 if __name__=='__main__':unittest.main()

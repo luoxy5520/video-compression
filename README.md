@@ -1,5 +1,7 @@
 # E0 Direct Latent Compression
 
+最新：E2.1及扩展训练已完成57配置×18条历史开发视频共1026组真实码流评价，见 [完成报告](experiment_2/training_diagnosis/completed_report.md)。独立泛化尚未验证；历史实验与原模型权重保留。
+
 实际实验产物位于113Server `/home/luoxiangyu/E0_Direct_Latent_Compression`；本目录保存源码、日志、报告、指标和代表性展示。原始latent/YUV、全量码流和中间产物保留服务器，避免拉取大文件。
 
 先阅读 reports/final_report.md，运行方式与码流规范见 reports/codec_format.md。不能将未执行的Prompt级端到端性能当作局部codec测试结果。

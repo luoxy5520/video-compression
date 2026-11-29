@@ -40,6 +40,9 @@ for video in videos:
     fig,ax=plt.subplots(figsize=(8,5))
     groups=[('Uniform',[m for m in methods if m.startswith('Uniform_INT')]),('H.264 medium',[m for m in methods if m.startswith('H264_medium_QP')]),('Historical I3',[m for m in methods if m.startswith('historical_I3')]),('Trained I3',['trained_I3_f0.1','trained_I3_f1','trained_I3_f10']),('V2-1000',['V2_low_D16','V2','V2_high_D16'])]
     if any(m.startswith('P2_D42') for m in methods):groups.append(('D42 joint RD',[m for m in methods if m.startswith('P2_D42')]))
+    for kind in ('plain','norm'):
+        names=[f'Q{tag}_{kind}_P3' for tag in ('075','050','025')]
+        if any(name in methods for name in names):groups.append(('Frozen precision '+kind,['P3_D42_1000_P3']+names))
     for label,names in groups:
         ps=sorted([r for r in rows if r['video']==video and r['method'] in names],key=lambda r:r['actual_bytes'])
         ax.plot([r['actual_bytes']/1000 for r in ps],[r['psnr_y'] for r in ps],'o-',label=label)

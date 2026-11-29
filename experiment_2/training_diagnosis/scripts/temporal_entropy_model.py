@@ -1,29 +1,36 @@
-"""Fixed canonical integer symbols with learned temporal CDF translation.
+"""Canonical symbols for each configured precision, with temporal CDF translation.
 Integer predicted means shift CDF origins only: round(q-k)+k=q for integer q,k.
-No transformation or dequantization changes; all references are reconstructed.
+Reference-unit normalization changes probability/hyper inputs, not within-step q or gs(q).
+Changing the configured quantization step is a separate lossy operating point.
 """
 from common import *
 from diagnostic_codec import Codec
 from torch import nn
-import struct
+import struct,math
 class Temporal(nn.Module):
     def __init__(self,config,mode='TP1'):
         super().__init__();self.config=config;self.mode=mode
         if not config['variant'].startswith('R3'):raise ValueError('temporal prototype requires selected R3 spatial layout')
-        self.base=Codec(**config).eval().requires_grad_(False)
+        base_config=dict(config);reference_step=base_config.pop('reference_step',base_config['step']);self.code_scale=reference_step/base_config['step']
+        if not math.isfinite(self.code_scale) or self.code_scale<=0:raise ValueError('positive finite quantization scale required')
+        self.base=Codec(**base_config).eval().requires_grad_(False)
         if mode!='TP0':
             n=self.base.channels;self.predictor=nn.Sequential(nn.Conv2d(n+(16 if mode=='TP1' else n),32,3,padding=1),nn.GELU(),nn.Conv2d(32,2*n,3,padding=1));nn.init.zeros_(self.predictor[-1].weight);nn.init.zeros_(self.predictor[-1].bias)
     def params_for(self,hs,previous,training=False):
-        if previous is None or self.mode=='TP0':return torch.zeros_like(hs),hs
+        if previous is None or self.mode=='TP0':return torch.zeros_like(hs),hs if self.code_scale==1 else (hs*self.code_scale).clamp_min(.11)
         if self.mode=='TP2Z':previous=torch.zeros_like(previous)
-        raw=self.predictor(torch.cat([hs,previous],1));mean,logscale=raw.chunk(2,1);mean=mean.clamp(-255,255);integer=mean.round();mean=mean+(integer-mean).detach() if training else integer
-        return mean,(hs*logscale.clamp(-3,3).exp()).clamp_min(.11)
+        if self.code_scale!=1 and self.mode!='TP1':previous=previous/self.code_scale
+        raw=self.predictor(torch.cat([hs,previous],1));mean,logscale=raw.chunk(2,1);mean=mean.clamp(-255,255);scale=(hs*logscale.clamp(-3,3).exp()).clamp_min(.11)
+        if self.code_scale!=1:mean=mean*self.code_scale;scale=(scale*self.code_scale).clamp_min(.11)
+        integer=mean.round();mean=mean+(integer-mean).detach() if training else integer
+        return mean,scale
+    def hyper_analysis_input(self,y):return y if self.code_scale==1 else y/self.code_scale
     def previous(self,q):return self.base.gs(q) if self.mode=='TP1' else q
     @torch.no_grad()
     def fixed_sequence(self,x):
         frames=[]
         for frame in x:
-            y=self.base.ga(frame[None]);z=self.base.ha(y);zs=self.base.eb.compress(z);zh=self.base.eb.decompress(zs,z.shape[-2:]);hs=self.base.hs(zh)[:,:,:y.shape[-2],:y.shape[-1]]+.11;q=y.round();frames.append((q,hs,zs[0],list(z.shape[-2:])))
+            y=self.base.ga(frame[None]);z=self.base.ha(self.hyper_analysis_input(y));zs=self.base.eb.compress(z);zh=self.base.eb.decompress(zs,z.shape[-2:]);hs=self.base.hs(zh)[:,:,:y.shape[-2],:y.shape[-1]]+.11;q=y.round();frames.append((q,hs,zs[0],list(z.shape[-2:])))
         return frames
     @torch.no_grad()
     def compress_video(self,x,path,model_id):

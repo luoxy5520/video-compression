@@ -1,0 +1,62 @@
+{
+  "summary": [
+    {
+      "method": "P2_D42_high10000_P2",
+      "videos": 18,
+      "actual_bytes": 286055.27777777775,
+      "psnr_y_from_actual_stream": 38.96752432859838,
+      "hard_latent_mse": 0.0005220699751666251,
+      "continuous_transform_including_clipping_mse": 4.455162141855318e-05,
+      "quantization_propagation_mse": 0.000481049952221124,
+      "signed_cross_term": -3.5315984730521447e-06,
+      "unclipped_continuous_transform_mse": 4.455162141855318e-05,
+      "preclamp_saturation_fraction": 0.0,
+      "zero_canonical_symbol_fraction": 0.4651965366809117,
+      "max_preclamp_abs": 49.83174133300781
+    },
+    {
+      "method": "P2_D42_joint10000_P2",
+      "videos": 18,
+      "actual_bytes": 271570.22222222225,
+      "psnr_y_from_actual_stream": 38.89214576373927,
+      "hard_latent_mse": 0.0005242783394853352,
+      "continuous_transform_including_clipping_mse": 4.3331879502157594e-05,
+      "quantization_propagation_mse": 0.0004910058927964754,
+      "signed_cross_term": -1.0059432813297781e-05,
+      "unclipped_continuous_transform_mse": 4.3331879502157594e-05,
+      "preclamp_saturation_fraction": 0.0,
+      "zero_canonical_symbol_fraction": 0.4927240251068376,
+      "max_preclamp_abs": 49.09213638305664
+    },
+    {
+      "method": "P2_D42_low10000_P2",
+      "videos": 18,
+      "actual_bytes": 248807.77777777778,
+      "psnr_y_from_actual_stream": 38.04975472846792,
+      "hard_latent_mse": 0.0006408656488767394,
+      "continuous_transform_including_clipping_mse": 7.057402947479499e-05,
+      "quantization_propagation_mse": 0.000619769319430507,
+      "signed_cross_term": -4.9477700028562746e-05,
+      "unclipped_continuous_transform_mse": 7.057402947479499e-05,
+      "preclamp_saturation_fraction": 0.0,
+      "zero_canonical_symbol_fraction": 0.5149251580306268,
+      "max_preclamp_abs": 42.648921966552734
+    },
+    {
+      "method": "P3_D42_1000_P3",
+      "videos": 18,
+      "actual_bytes": 271028.44444444444,
+      "psnr_y_from_actual_stream": 39.083681600271255,
+      "hard_latent_mse": 0.0005406993541871277,
+      "continuous_transform_including_clipping_mse": 5.849796858961245e-05,
+      "quantization_propagation_mse": 0.0004895987065344447,
+      "signed_cross_term": -7.397320936929441e-06,
+      "unclipped_continuous_transform_mse": 5.849796858961245e-05,
+      "preclamp_saturation_fraction": 0.0,
+      "zero_canonical_symbol_fraction": 0.4844356525997151,
+      "max_preclamp_abs": 49.270416259765625
+    }
+  ],
+  "identity": "D_hard = D_continuous + D_quant_propagation + signed_cross_term",
+  "scope": "72 exact-stream checks on18 historical development videos;cross term retained;no causal or independent validation claim"
+}
