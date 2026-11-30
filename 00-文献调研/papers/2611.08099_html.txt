@@ -1,0 +1,2144 @@
+GenRA: Ultra-Low-Bitrate Generative Video Compression via Representation Adaptation
+Skip to main content
+Report GitHub Issue
+×
+Title:
+Content selection saved. Describe the issue below:
+Description:
+Submit without GitHub
+Submit in GitHub
+Why HTML?
+Report Issue
+Back to Abstract
+Download PDF
+Contents
+Reading mode
+Colour theme
+Abstract
+1
+Introduction
+2
+Related Work
+Generative video compression.
+Generative representation coding.
+3
+GenRA
+3.1
+Generative Video Representation
+3.2
+Autoregressive Entropy Model
+Window-parallel grouped prediction.
+Local and global context.
+4
+Experiments
+4.1
+Perceptual Rate–Distortion Performance
+Quantitative comparisons.
+Qualitative comparison.
+4.2
+Effectiveness of Entropy Modeling
+Local and Global Context.
+Grouped Prediction.
+4.3
+Joint Rate–Distortion Optimization
+Rate surrogate ablation.
+Token distribution and predictability.
+4.4
+Temporal Reconstruction Quality
+4.5
+Prefix Transmission
+4.6
+Computational Complexity
+5
+Conclusion
+References
+License: arXiv.org perpetual non-exclusive license
+arXiv:2611.08099v2 [cs.CV] 18 Nov 2026
+GenRA: Ultra-Low-Bitrate
+Gen
+erative Video Compression via
+R
+epresentation
+A
+daptation
+Jiancheng Zhao
+Affiliation:
+Institute of Artificial Intelligence (TeleAI), China Telecom
+Jixiang Luo
+Affiliation:
+Institute of Artificial Intelligence (TeleAI), China Telecom
+Haibin Huang
+Affiliation:
+Institute of Artificial Intelligence (TeleAI), China Telecom
+Chi Zhang
+Affiliation:
+Institute of Artificial Intelligence (TeleAI), China Telecom
+Xuelong Li
+Affiliation:
+Institute of Artificial Intelligence (TeleAI), China Telecom
+Abstract
+Preserving fine visual details in ultra-low-bitrate video compression remains challenging due to the loss of critical information. Recent generative video compression methods exploit generative priors to improve perceptual quality.
+These pretrained generative representations are generally not optimized for compression. Some approaches therefore use an additional learned codec to map them into a separate latent space for compression. To this end, we propose GenRA, which adapts pretrained video representations for direct quantization and entropy coding without an additional learned codec. Specifically, we use vector quantization to adapt a pretrained video VAE into a discrete video tokenizer. A lightweight categorical autoregressive entropy model combines local and global context to model the probabilities of the resulting token indices.
+We jointly optimize the tokenizer and entropy model using a differentiable rate surrogate, allowing the encoder to adjust token assignments based on coding cost and reconstruction quality. Experiments on UVG, MCL-JCV, and HEVC Class B show average bitrate savings of 84.1% and 82.3% over GLC-Video in terms of LPIPS and DISTS, respectively.
+†
+†
+Keywords:
+generative video compression, AI Flow
+†
+†
+\textsuperscript{*}Correspondence to:
+Xuelong Li (
+xuelong_li@ieee.org
+)
+‡
+\ddagger
+Equal contribution. This work was conducted at TeleAI.
+Figure 1:
+Top: visual comparisons. Bottom: average BD-rate savings over GLC-Video
+[
+30
+]
+across UVG, MCL-JCV, and HEVC Class B; GenRA saves 84.1% (LPIPS) and 82.3% (DISTS).
+1
+Introduction
+Video compression at ultra-low bitrates remains challenging, as limited bit budgets often result in blurred textures and the loss of fine details.
+Generative Video Compression (GVC) addresses this challenge by exploiting pretrained generative models to reconstruct perceptually plausible details
+[
+6
+]
+.
+These large-scale pretrained generative models
+[
+28
+,
+34
+,
+14
+]
+provide rich visual priors that have shown promise in lots of areas such as video restoration
+[
+2
+,
+31
+,
+7
+]
+, editing
+[
+29
+,
+3
+,
+17
+]
+, and super-resolution
+[
+38
+,
+8
+,
+47
+]
+.
+Leveraging these generative models, recent GVC methods
+[
+39
+,
+12
+,
+36
+,
+22
+,
+43
+]
+achieve superior perceptual quality at ultra-low bitrates, outperforming traditional
+[
+32
+,
+4
+]
+and non-generative learned video compression methods
+[
+15
+,
+20
+]
+.
+Pretrained generative representations are generally not optimized for compression
+[
+41
+,
+42
+]
+.
+Many GVC methods therefore use an additional learned codec
+[
+15
+,
+21
+]
+to map these representations into a separate latent space for compression, followed by video reconstruction using their perceptual decoders
+[
+24
+,
+39
+]
+.
+Although these methods improve perceptual quality, the additional codec may also introduce another source of reconstruction loss.
+Recently, some approaches have begun to explore coding directly in generative latent spaces
+[
+46
+,
+19
+]
+.
+However, adapting the pretrained video representations themselves to balance bitrate and reconstruction quality has yet to be systematically explored.
+We propose GenRA, a novel framework for generative video compression via representation adaptation, which enables direct quantization and entropy coding of pretrained video representations
+[
+28
+]
+without an additional learned codec.
+To this end, GenRA is built around three key design choices.
+We first use vector quantization
+[
+33
+]
+to convert the continuous latents into token indices for entropy modeling.
+The entropy model then estimates the resulting token probabilities using both local and global context.
+To reduce sequential decoding steps, we divide the tokens into groups and predict the tokens within each group in parallel.
+When trained separately, the entropy model cannot guide the encoder toward token assignments with lower coding costs.
+Following RDVQ
+[
+16
+]
+, we use a differentiable rate surrogate that trains the entropy model on hard token assignments and propagates rate gradients to the encoder through soft assignments.
+As shown in Fig.
+1
+, GenRA achieves average bitrate savings of 84.1% and 82.3% over GLC-Video
+[
+30
+]
+in terms of LPIPS and DISTS, respectively, across three representative benchmarks UVG
+[
+27
+]
+, MCL-JCV
+[
+35
+]
+, and HEVC-B.
+Our contributions are summarized as follows:
+•
+We propose GenRA, which adapts pretrained video representations through vector quantization and joint rate–distortion optimization for direct compression in the generative latent space.
+•
+We develop an entropy model that combines local and global context to estimate token probabilities and uses window-parallel grouped prediction to reduce sequential decoding steps.
+•
+We demonstrate state-of-the-art perceptual rate–distortion performance on UVG
+[
+27
+]
+, MCL-JCV
+[
+35
+]
+, and HEVC Class B.
+2
+Related Work
+Generative video compression.
+GVC exploits learned generative priors to improve perceptual quality at low bitrates
+[
+6
+,
+1
+,
+5
+]
+.
+Early approaches use perceptual and adversarial training to reconstruct realistic details
+[
+40
+,
+25
+]
+, while more recent methods incorporate pretrained video generative models to improve perceptual quality and temporal coherence
+[
+24
+,
+9
+,
+12
+,
+22
+]
+.
+For example, GNVC-VD
+[
+24
+]
+uses a contextual latent codec based on DCVC-RT
+[
+15
+]
+to compress representations from the pretrained Wan2.1
+[
+34
+]
+VAE, then refines the decoded latents with a video diffusion model.
+In contrast, GenRA adapts the VAE representations of MiniMax-H3
+[
+28
+]
+for direct quantization and entropy coding without an additional learned codec.
+Generative representation coding.
+Compression in generative latent spaces has been widely explored.
+Beyond pretrained video generative models, GLC-Video
+[
+30
+]
+exploits the generative capabilities of a VQ-VAE
+[
+33
+]
+, while GVC1D
+[
+45
+]
+uses a pretrained TA-TiTok tokenizer
+[
+18
+]
+to represent each frame with a compact set of one-dimensional tokens.
+However, both use frame-wise conditional coding based on previously decoded representations, which can propagate reconstruction errors across frames.
+Earlier approaches exploit temporal redundancy using 3D convolutional autoencoders
+[
+13
+]
+or Transformer-based temporal entropy models
+[
+26
+]
+.
+Although these methods compress video in latent space, they do not use pretrained generative priors for perceptual reconstruction at ultra-low bitrates.
+Our approach combines these directions by adapting the joint spatiotemporal representations of a pretrained video VAE for quantization and entropy coding.
+Recent work explores pretrained video tokenizers for compression.
+TVC
+[
+46
+]
+combines discrete and continuous streams from frozen Cosmos tokenizers
+[
+11
+]
+to improve reconstruction quality.
+However, its continuous stream incurs a fixed cost of approximately 0.003 bpp in their reported configuration, limiting further bitrate reduction through discrete-token masking.
+ProGVC
+[
+19
+]
+adapts the coarse-to-fine generation framework of InfinityStar
+[
+23
+]
+for progressive coding, controlling bitrate by transmitting a subset of token scales and generating the remaining scales.
+GenRA adapts the continuous representations of the MiniMax-H3
+[
+28
+]
+video VAE into a single discrete spatiotemporal token stream, avoiding the auxiliary continuous-stream cost of TVC
+[
+46
+]
+.
+Our main rate–distortion operating points are obtained through joint tokenizer and entropy model optimization under different rate constraints, rather than by varying the number of transmitted scales as in ProGVC
+[
+19
+]
+.
+3
+GenRA
+GenRA adapts pretrained generative video representations for efficient compression.
+As illustrated in
+Figure
+2
+, the framework comprises a video encoder
+E
+θ
+E_{\theta}
+, a vector quantizer
+Q
+ℰ
+Q_{\mathcal{E}}
+with codebook
+ℰ
+\mathcal{E}
+, an entropy model
+q
+ψ
+q_{\psi}
+, and a video decoder
+D
+θ
+D_{\theta}
+.
+Given an input video
+𝐱
+∈
+ℝ
+3
+×
+T
+×
+H
+×
+W
+\mathbf{x}\in\mathbb{R}^{3\times T\times H\times W}
+, the encoder produces continuous spatiotemporal latents
+𝐲
+∈
+ℝ
+d
+×
+T
+y
+×
+H
+y
+×
+W
+y
+\mathbf{y}\in\mathbb{R}^{d\times T_{y}\times H_{y}\times W_{y}}
+.
+The vector quantizer maps these latents to token indices
+𝐳
+∈
+{
+0
+,
+…
+,
+N
+−
+1
+}
+T
+y
+×
+H
+y
+×
+W
+y
+\mathbf{z}\in\{0,\ldots,N-1\}^{T_{y}\times H_{y}\times W_{y}}
+and their corresponding codebook embeddings
+𝐲
+^
+\hat{\mathbf{y}}
+:
+𝐲
+=
+E
+θ
+​
+(
+𝐱
+)
+,
+(
+𝐳
+,
+𝐲
+^
+)
+=
+Q
+ℰ
+​
+(
+𝐲
+)
+.
+\mathbf{y}=E_{\theta}(\mathbf{x}),\qquad(\mathbf{z},\hat{\mathbf{y}})=Q_{\mathcal{E}}(\mathbf{y}).
+(1)
+Here,
+N
+N
+denotes the codebook size,
+d
+d
+is the number of latent channels, and
+T
+y
+T_{y}
+,
+H
+y
+H_{y}
+, and
+W
+y
+W_{y}
+denote the temporal length, height, and width of the latent representation, respectively.
+The entropy model
+q
+ψ
+q_{\psi}
+estimates conditional token probabilities from previously decoded context.
+These probabilities are used to encode
+𝐳
+\mathbf{z}
+into a bitstream via arithmetic coding.
+At the receiver, arithmetic decoding recovers
+𝐳
+\mathbf{z}
+, and codebook lookup retrieves the corresponding embeddings
+𝐲
+^
+\hat{\mathbf{y}}
+.
+The video decoder then reconstructs the video:
+𝐱
+^
+=
+D
+θ
+​
+(
+𝐲
+^
+)
+.
+\hat{\mathbf{x}}=D_{\theta}(\hat{\mathbf{y}}).
+(2)
+Figure 2:
+Overview of GenRA.
+Left:
+The encoder maps input video
+𝐱
+\mathbf{x}
+to continuous spatiotemporal latents
+𝐲
+\mathbf{y}
+, which are vector-quantized into token indices
+𝐳
+\mathbf{z}
+.
+The entropy model estimates the probabilities used to encode
+𝐳
+\mathbf{z}
+into a bitstream.
+During decoding, codebook lookup maps the recovered indices to quantized latents, and the decoder reconstructs
+𝐱
+^
+\hat{\mathbf{x}}
+.
+Right:
+A stronger rate constraint encourages the encoder to produce more concentrated token distributions that are easier to predict, resulting in lower bitrates.
+3.1
+Generative Video Representation
+Coding in a generative latent space allows us to exploit pretrained generative priors to recover perceptual details at ultra-low bitrates.
+We therefore build GenRA on the pretrained MiniMax-H3 video VAE
+[
+28
+]
+and adapt its continuous latents through vector quantization (VQ)
+[
+33
+]
+for subsequent entropy modeling.
+Specifically, the encoder in Eq.
+1
+uses causal 3D convolutions to map the input video
+𝐱
+\mathbf{x}
+to continuous latents
+𝐲
+\mathbf{y}
+, with downsampling factors of
+4
+4
+temporally and
+16
+16
+along each spatial dimension.
+The resulting continuous latents capture both spatial and temporal information.
+We process the video in 17-frame chunks, concatenate the resulting latent sequences, and discard the final three latent frames, yielding
+T
+y
+=
+5
+​
+⌈
+T
+17
+⌉
+−
+3
+.
+T_{y}=5\left\lceil\frac{T}{17}\right\rceil-3.
+(3)
+To obtain discrete representations, we assign each continuous latent
+𝐲
+i
+\mathbf{y}_{i}
+at spatiotemporal position
+i
+i
+to the nearest codeword in a codebook
+ℰ
+\mathcal{E}
+containing
+N
+N
+codewords of dimension
+d
+d
+:
+z
+i
+=
+arg
+⁡
+min
+v
+∈
+{
+0
+,
+…
+,
+N
+−
+1
+}
+⁡
+∥
+𝐲
+i
+−
+𝐞
+v
+∥
+2
+2
+.
+z_{i}=\arg\min_{v\in\{0,\ldots,N-1\}}\lVert\mathbf{y}_{i}-\mathbf{e}_{v}\rVert_{2}^{2}.
+(4)
+The resulting indices form a three-dimensional grid
+𝐳
+\mathbf{z}
+of size
+T
+y
+×
+H
+y
+×
+W
+y
+T_{y}\times H_{y}\times W_{y}
+, which is subsequently entropy-coded into a bitstream.
+Table
+1
+compares perceptual reconstruction quality before and after VQ adaptation, showing that the discrete tokenizer retains the original VAE’s perceptual reconstruction capability.
+Figure
+3
+compares initialization from pretrained weights with training the same architecture from scratch, showing a bitrate reduction of 66.96% with pretrained initialization.
+Tokenizer
+LPIPS
+↓
+\downarrow
+DISTS
+↓
+\downarrow
+H3 VAE
+0.1941
+0.0626
+GenRA (VQ)
+0.1870
+0.0474
+Table 1:
+Perceptual quality before and after VQ adaptation.
+Figure 3:
+Effect of H3 initialization on UVG.
+3.2
+Autoregressive Entropy Model
+Directly storing
+𝐳
+\mathbf{z}
+does not exploit its spatial and temporal dependencies.
+We therefore use an entropy model to estimate token probabilities for entropy coding.
+However, token-by-token prediction requires many sequential decoding steps.
+As illustrated in
+Figure
+4
+, GenRA combines window partitioning with grouped prediction to reduce the number of sequential prediction steps.
+Window-parallel grouped prediction.
+We process latent frames in temporal order and partition each frame into non-overlapping
+8
+×
+8
+8\times 8
+spatial windows.
+Within each window, a checkerboard pattern divides the tokens into four groups
+g
+∈
+{
+0
+,
+1
+,
+2
+,
+3
+}
+g\in\{0,1,2,3\}
+, which are predicted in the order
+0
+→
+1
+→
+2
+→
+3
+0\rightarrow 1\rightarrow 2\rightarrow 3
+.
+The prediction order of group
+g
+g
+in latent frame
+t
+t
+is therefore
+O
+⁡
+(
+t
+,
+g
+)
+=
+4
+​
+t
++
+g
+.
+O(t,g)=4t+g.
+(5)
+At each step, all tokens in the corresponding group are predicted in parallel across windows, requiring only four sequential prediction steps per latent frame.
+This order determines the attention mask within each spatial window:
+M
+i
+​
+j
+=
+{
+1
+,
+O
+⁡
+(
+t
+j
+,
+g
+j
+)
+<
+O
+⁡
+(
+t
+i
+,
+g
+i
+)
+,
+0
+,
+otherwise
+,
+M_{ij}=\begin{cases}1,&O(t_{j},g_{j})<O(t_{i},g_{i}),\\
+0,&\text{otherwise},\end{cases}
+(6)
+where
+i
+i
+and
+j
+j
+denote query and key token positions, respectively.
+Each token can therefore attend only to tokens with an earlier prediction order.
+Figure 4:
+Window-parallel autoregressive entropy modeling.
+Tokens follow the frame-major group order
+O
+⁡
+(
+t
+,
+g
+)
+=
+4
+​
+t
++
+g
+O(t,g)=4t+g
+, with corresponding groups predicted in parallel across windows.
+A masked Transformer uses local context and retrieves complementary global context from a memory bank through cross-attention.
+Local and global context.
+For each group, local context consists of previously decoded groups in the current window and decoded tokens at the same spatial window location in earlier latent frames.
+A masked Transformer uses this context to model local spatiotemporal dependencies.
+To complement this window-restricted context, we introduce a fixed-size global memory bank that summarizes previously decoded latent frames.
+Learnable queries retrieve global context from the memory through cross-attention, providing information from other windows in previous frames to support prediction of the current group.
+Together, the local and global context form the conditioning context
+C
+i
+C_{i}
+for token
+z
+i
+z_{i}
+.
+Under the grouped prediction order, the joint probability factorizes as
+q
+ψ
+​
+(
+𝐳
+)
+=
+∏
+r
+=
+0
+4
+​
+T
+y
+−
+1
+∏
+i
+∈
+𝒢
+r
+q
+ψ
+​
+(
+z
+i
+∣
+C
+i
+)
+,
+q_{\psi}(\mathbf{z})=\prod_{r=0}^{4T_{y}-1}\prod_{i\in\mathcal{G}_{r}}q_{\psi}(z_{i}\mid C_{i}),
+(7)
+where
+𝒢
+r
+\mathcal{G}_{r}
+denotes the token positions predicted across all windows at step
+r
+r
+.
+4
+Experiments
+4.1
+Perceptual Rate–Distortion Performance
+Figure 5:
+Perceptual rate–distortion comparison with state-of-the-art video codecs on HEVC-B, UVG, and MCL-JCV.
+Table 2:
+Perceptual rate–distortion comparison.
+BD-rate (%) vs. GLC-Video
+[
+30
+]
+; negative values indicate bitrate savings.
+Method
+HEVC-B
+UVG
+MCL-JCV
+LPIPS
+DISTS
+LPIPS
+DISTS
+LPIPS
+DISTS
+GLC-Video
+[
+30
+]
+0.0
+0.0
+0.0
+0.0
+0.0
+0.0
+0.0
+0.0
+0.0
+0.0
+0.0
+0.0
+GNVC-VD
+[
+24
+]
+−
+61.9
+-61.9
+−
+43.3
+-43.3
+−
+72.9
+-72.9
+−
+13.0
+-13.0
+−
+57.9
+-57.9
+−
+15.6
+-15.6
+GVC1D
+[
+45
+]
+−
+51.6
+-51.6
+−
+61.5
+-61.5
+−
+53.0
+-53.0
+6.0
+6.0
+−
+60.9
+-60.9
+−
+49.5
+-49.5
+VoRTeC+
+[
+37
+]
+−
+57.9
+-57.9
+−
+53.6
+-53.6
+−
+63.7
+-63.7
+−
+31.9
+-31.9
+−
+45.7
+-45.7
+−
+29.0
+-29.0
+GenRA (Ours)
+−
+82.6
+\mathbf{-82.6}
+−
+85.0
+\mathbf{-85.0}
+−
+87.5
+\mathbf{-87.5}
+−
+83.5
+\mathbf{-83.5}
+−
+82.2
+\mathbf{-82.2}
+−
+78.3
+\mathbf{-78.3}
+Quantitative comparisons.
+Figure
+5
+shows perceptual rate–distortion curves on UVG
+[
+27
+]
+, MCL-JCV
+[
+35
+]
+, and HEVC-B.
+GenRA achieves state-of-the-art perceptual rate–distortion performance.
+As summarized in
+Table
+2
+, GenRA achieves average bitrate savings of
+84.1
+%
+84.1\%
+and
+82.3
+%
+82.3\%
+over GLC-Video
+[
+30
+]
+across the three datasets, measured by BD-rate using LPIPS
+[
+44
+]
+and DISTS
+[
+10
+]
+, respectively.
+GenRA also outperforms GVC1D
+[
+45
+]
+, which uses compact one-dimensional tokens, as well as GNVC-VD
+[
+24
+]
+and VoRTeC+
+[
+37
+]
+, which use pretrained generative models for reconstruction.
+These results support our approach of quantizing pretrained video representations and modeling their token probabilities under joint rate–distortion optimization.
+Figure 6:
+Qualitative comparison on MCL-JCV.
+Labels report bpp / LPIPS. Best viewed when zoomed in.
+Qualitative comparison.
+Figure
+6
+compares reconstructed videos on MCL-JCV
+[
+35
+]
+.
+At bitrates below
+0.005
+0.005
+bpp, GenRA recovers facial details and clothing textures.
+In contrast, VVC
+[
+4
+]
+and DCVC-RT
+[
+15
+]
+produce blurred textures, while GLC-Video
+[
+30
+]
+and GVC1D
+[
+45
+]
+exhibit facial distortions.
+4.2
+Effectiveness of Entropy Modeling
+Our entropy model exploits dependencies among video token indices to reduce coding cost.
+It combines local and global context for accurate probability estimation and uses grouped prediction for parallel decoding.
+Local and Global Context.
+We compare variants without local or global context.
+Removing either context increases BD-rate measured using LPIPS and DISTS across all three datasets.
+Removing local context increases DISTS-based BD-rate by
+13.01
+%
+13.01\%
+–
+19.01
+%
+19.01\%
+, while removing global context increases it by
+11.02
+%
+11.02\%
+–
+17.76
+%
+17.76\%
+.
+These results support the complementary roles of local and global context: local context captures spatiotemporal dependencies within windows, while global memory provides cross-window information from previously decoded frames.
+Grouped Prediction.
+We compare coding cost and encoding and decoding latency for different group counts with the same frozen tokenizer.
+Relative to four groups, two groups reduce decoding latency by approximately
+15
+%
+15\%
+but increase bits/token by
+0.9
+%
+0.9\%
+–
+1.6
+%
+1.6\%
+.
+Eight groups reduce bits/token by only
+0.7
+%
+0.7\%
+–
+0.8
+%
+0.8\%
+but increase decoding latency by
+26
+%
+26\%
+–
+27
+%
+27\%
+.
+Although 64 groups achieve the lowest bits/token, decoding takes approximately three times as long as with eight groups.
+Thus, increasing the number of groups provides further coding savings at a substantial cost in decoding latency.
+We use four groups by default to balance coding efficiency and decoding latency.
+4.3
+Joint Rate–Distortion Optimization
+We examine the role of rate gradients in joint training and analyze the effects of rate constraints on token predictability and coding cost.
+Rate surrogate ablation.
+We initialize three variants from the same Stage II checkpoint.
+AE-Entropy freezes the tokenizer and trains only the entropy model.
+GenRA w/o Rate Surrogate jointly trains both modules but blocks rate gradients to the encoder.
+Full GenRA allows rate gradients to update the encoder.
+Figure
+10
+compares these variants on UVG using an evaluation loss of
+LPIPS
++
+20
+×
+bpp
+\mathrm{LPIPS}+20\times\mathrm{bpp}
+.
+After 20K steps, GenRA achieves evaluation losses
+11.9
+%
+11.9\%
+and
+11.7
+%
+11.7\%
+lower than those of AE-Entropy and GenRA w/o Rate Surrogate, respectively.
+This demonstrates the benefit of using coding costs to guide token assignments during joint training.
+Token distribution and predictability.
+Method
+Rate
+Temporal quality
+bpp
+↓
+\downarrow
+E
+warp
+↓
+E_{\mathrm{warp}}\,\downarrow
+CLIP-F
+↑
+\uparrow
+HEVC
+[
+32
+]
+0.00636
+27.29
+0.9907
+VVC
+[
+4
+]
+0.01017
+25.43
+0.9921
+DCVC-RT
+[
+15
+]
+0.00626
+24.74
+0.9915
+GLC-Video
+[
+30
+]
+0.00775
+128.98
+0.9884
+GVC1D
+[
+45
+]
+0.00821
+65.26
+0.9908
+GenRA (Ours)
+0.00568
+43.24
+0.9931
+Figure 7:
+Temporal reconstruction quality on HEVC-B.
+Bold values indicate the best result in each column.
+Figure 8:
+Token predictability under different rate constraints on UVG. Codebook utilization (
+∙
+\bullet
+) and top-1 prediction accuracy (
+▲
+\blacktriangle
+).
+Figures
+8
+and
+10
+show token statistics under different rate constraints.
+Stronger rate constraints reduce codebook utilization, which nevertheless remains above
+60
+%
+60\%
+.
+Tokens also become easier to predict, with lower conditional coding costs in Figure
+10
+and higher top-1 prediction accuracy in Figure
+8
+.
+These results show that joint rate–distortion optimization guides the encoder toward tokens that are more predictable under the entropy model.
+Figure 9:
+Effect of rate gradients on joint rate–distortion training. Percentages show GenRA’s evaluation-loss reductions relative to AE-Entropy and GenRA w/o Rate Surrogate at 20K steps.
+Figure 10:
+Coding cost per token on UVG.
+The entropy model assigns lower coding costs to tokens under stronger rate constraints.
+4.4
+Temporal Reconstruction Quality
+Following GNVC-VD
+[
+24
+]
+, we evaluate temporal consistency using motion-compensated warping error and adjacent-frame CLIP-F.
+Table
+8
+reports the results on HEVC-B.
+GenRA achieves the highest CLIP-F score of
+0.9931
+0.9931
+at the lowest bitrate of
+0.00568
+0.00568
+bpp.
+Its warping error is
+43.24
+43.24
+, compared with
+128.98
+128.98
+for GLC-Video
+[
+30
+]
+and
+65.26
+65.26
+for GVC1D
+[
+45
+]
+.
+These results show that GenRA achieves better temporal consistency than these generative codecs while using fewer bits.
+4.5
+Prefix Transmission
+We evaluate test-time rate adjustment by comparing full GenRA with predictive prefix completion, zero padding, and completion using a separately trained tokenizer and entropy model (AE-Entropy).
+The prefix and zero-padding variants use the same
+λ
+=
+7.2
+\lambda=7.2
+checkpoint and transmit the first
+k
+∈
+{
+1
+,
+2
+,
+3
+}
+k\in\{1,2,3\}
+spatial groups.
+Figure
+11
+shows that GenRA-Prefix achieves lower LPIPS and DISTS while using fewer bits than both controls at each partial-transmission level.
+Reconstruction quality decreases as fewer groups are transmitted.
+These results support the use of the entropy model as a completion prior for test-time bitrate adjustment without retraining.
+Figure 11:
+Test-time rate adjustment via prefix transmission.
+LPIPS, DISTS, and PSNR rate–distortion curves on UVG and visual comparisons on Bosphorus. Labels report bpp / LPIPS.
+4.6
+Computational Complexity
+Table
+3
+compares end-to-end encoding and decoding latency on UVG at three resolutions:
+1920
+×
+1080
+1920\times 1080
+,
+1280
+×
+720
+1280\times 720
+, and
+854
+×
+480
+854\times 480
+.
+At 1080p, GenRA requires
+252.91
+252.91
+ms/frame for encoding and
+159.03
+159.03
+ms/frame for decoding.
+Compared with GVC1D
+[
+45
+]
+, GenRA is slightly slower to encode at 1080p and 720p but faster to decode at all three resolutions.
+GLC-Video
+[
+30
+]
+and DCVC-FM
+[
+20
+]
+remain faster, while GenRA achieves much better perceptual reconstructions.
+Table 3:
+Model size and end-to-end coding latency on UVG.
+Enc./Dec. are measured in ms/frame on an NVIDIA H100 (FP16).
+Method
+Params
+1080p
+720p
+480p
+(B)
+Enc.
+↓
+\downarrow
+Dec.
+↓
+\downarrow
+Enc.
+↓
+\downarrow
+Dec.
+↓
+\downarrow
+Enc.
+↓
+\downarrow
+Dec.
+↓
+\downarrow
+DCVC-FM
+[
+20
+]
+0.045
+118.57
+97.14
+55.56
+46.10
+29.88
+24.85
+GLC-Video
+[
+30
+]
+0.226
+208.36
+130.18
+102.13
+63.74
+50.67
+31.71
+GVC1D
+[
+45
+]
+1.772
+242.74
+177.28
+109.83
+82.13
+81.10
+61.32
+GenRA (Ours)
+2.629
+252.91
+159.03
+117.63
+73.17
+62.44
+40.08
+\FloatBarrier
+5
+Conclusion
+We presented GenRA, a framework that adapts pretrained video generative representations for direct compression without an additional learned codec.
+Experiments on UVG
+[
+27
+]
+, MCL-JCV
+[
+35
+]
+, and HEVC-B show superior perceptual rate–distortion performance, demonstrating the effectiveness of representation adaptation for video compression.
+However, the large video VAE remains the main latency bottleneck.
+Future work could distill GenRA into a smaller model to reduce coding latency while retaining its rate–distortion performance.
+References
+[1]
+H. An, W. Hu, S. Huang, S. Huang, R. Li, Y. Liang, J. Shao, Y. Song, Z. Wang, C. Yuan, C. Zhang, H. Zhang, W. Zhuang, and X. Li
+(2026)
+AI Flow: perspectives, scenarios, and approaches
+.
+Vicinagearth
+3
+(
+1
+).
+External Links:
+ISSN 3005-060X
+,
+Link
+,
+Document
+Cited by:
+§2
+.
+[2]
+H. Bai, X. Chen, C. Yang, Z. He, S. Deng, and Y. Chen
+(2026)
+Vivid-vr: distilling concepts from text-to-video diffusion transformer for photorealistic video restoration
+.
+External Links:
+2508.14483
+,
+Link
+Cited by:
+§1
+.
+[3]
+Y. Bian, Z. Zhang, X. Ju, M. Cao, L. Xie, Y. Shan, and Q. Xu
+(2025)
+VideoPainter: any-length video inpainting and editing with plug-and-play context control
+.
+External Links:
+2503.05639
+,
+Link
+Cited by:
+§1
+.
+[4]
+B. Bross, Y. Wang, Y. Ye, S. Liu, J. Chen, G. J. Sullivan, and J. Ohm
+(2021)
+Overview of the versatile video coding (vvc) standard and its applications
+.
+IEEE Transactions on Circuits and Systems for Video Technology
+31
+(
+10
+),
+pp. 3736–3764
+.
+Cited by:
+§1
+,
+Figure 8
+,
+§4.1
+.
+[5]
+X. Chen, J. Luo, Y. Fan, H. Huang, C. Zhang, and X. Li
+(2026)
+Generative transmission: rethinking computation, bandwidth, and memory in communication
+.
+arXiv preprint arXiv:2607.17482
+.
+Cited by:
+§2
+.
+[6]
+X. Chen, J. Luo, J. Xu, F. Yi, C. Zhang, and X. Li
+(2026)
+Generative video compression: towards 0.01% compression rate for video transmission
+.
+Vicinagearth
+3
+(
+1
+).
+External Links:
+ISSN 3005-060X
+,
+Link
+,
+Document
+Cited by:
+§1
+,
+§2
+.
+[7]
+X. Chen, Q. Yang, H. Bai, S. Deng, and Y. Chen
+(2026)
+FastVR: efficient streaming video restoration with one-step diffusion
+.
+External Links:
+2609.36757
+,
+Link
+Cited by:
+§1
+.
+[8]
+Z. Chen, Z. Zou, K. Zhang, X. Su, X. Yuan, Y. Guo, and Y. Zhang
+(2025)
+DOVE: efficient one-step diffusion model for real-world video super-resolution
+.
+External Links:
+2505.16239
+,
+Link
+Cited by:
+§1
+.
+[9]
+D. Ding, D. Li, Y. Chen, Y. Gao, R. Dong, K. Li, and L. Li
+(2026)
+Controllable generative video compression
+.
+arXiv preprint arXiv:2604.06655
+.
+Cited by:
+§2
+.
+[10]
+K. Ding, K. Ma, S. Wang, and E. P. Simoncelli
+(2020)
+Image quality assessment: unifying structure and texture similarity
+.
+IEEE transactions on pattern analysis and machine intelligence
+44
+(
+5
+),
+pp. 2567–2581
+.
+Cited by:
+§4.1
+.
+[11]
+N. et. al.
+(2025)
+Cosmos world foundation model platform for physical ai
+.
+arXiv preprint arXiv:2501.03575
+.
+Cited by:
+§2
+.
+[12]
+Y. Gao, X. Pan, L. Liu, X. Li, Z. Chen, and Q. Tian
+(2026)
+ZeroGVC: zero-shot generative video compression with autoregressive diffusion priors
+.
+arXiv preprint arXiv:2606.22371
+.
+Cited by:
+§1
+,
+§2
+.
+[13]
+A. Habibian, T. v. Rozendaal, J. M. Tomczak, and T. S. Cohen
+(2019)
+Video compression with rate-distortion autoencoders
+.
+In
+Proceedings of the IEEE/CVF international conference on computer vision
+,
+pp. 7033–7042
+.
+Cited by:
+§2
+.
+[14]
+Y. HaCohen, N. Chiprut, B. Brazowski, D. Shalem, D. Moshe, E. Richardson, E. Levin, G. Shiran, N. Zabari, O. Gordon, P. Panet, S. Weissbuch, V. Kulikov, Y. Bitterman, Z. Melumian, and O. Bibi
+(2024)
+LTX-video: realtime video latent diffusion
+.
+External Links:
+2501.00103
+,
+Link
+Cited by:
+§1
+.
+[15]
+Z. Jia, B. Li, J. Li, W. Xie, L. Qi, H. Li, and Y. Lu
+(2025)
+Towards practical real-time neural video compression
+.
+In
+2025 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+,
+pp. 12543–12552
+.
+Cited by:
+§1
+,
+§1
+,
+§2
+,
+Figure 8
+,
+§4.1
+.
+[16]
+S. Jiang, W. Long, M. Han, Z. Chen, C. Zhu, and S. Gu
+(2026)
+Differentiable vector quantization for rate-distortion optimization of generative image compression
+.
+External Links:
+2604.10546
+,
+Link
+Cited by:
+§1
+.
+[17]
+Z. Jiang, Z. Han, C. Mao, J. Zhang, Y. Pan, and Y. Liu
+(2025)
+VACE: all-in-one video creation and editing
+.
+External Links:
+2503.07598
+,
+Link
+Cited by:
+§1
+.
+[18]
+D. Kim, J. He, Q. Yu, C. Yang, X. Shen, S. Kwak, and L. Chen
+(2025)
+Democratizing text-to-image masked generative models with compact text-aware one-dimensional tokens
+.
+arXiv preprint arXiv:2501.07730
+.
+Cited by:
+§2
+.
+[19]
+D. Li, R. Dong, Y. Chen, K. Li, D. Ding, and L. Li
+(2026)
+ProGVC: progressive-based generative video compression via auto-regressive context modeling
+.
+arXiv preprint arXiv:2603.17546
+.
+Cited by:
+§1
+,
+§2
+.
+[20]
+J. Li, B. Li, and Y. Lu
+(2024)
+Neural video compression with feature modulation
+.
+In
+2024 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+,
+pp. 26099–26108
+.
+Cited by:
+§1
+,
+§4.6
+,
+Table 3
+.
+[21]
+J. Li, W. Xie, Z. Jia, B. Li, Z. Guo, X. Zhang, and Y. Lu
+(2026)
+Ultra-fast neural video compression
+.
+External Links:
+2606.04410
+,
+Link
+Cited by:
+§1
+.
+[22]
+X. Ling, C. Zhou, C. Li, Y. Chen, Y. Tian, G. Lu, and W. Zhang
+(2026)
+Free-gvc: towards training-free extreme generative video compression with temporal coherence
+.
+arXiv preprint arXiv:2602.09868
+.
+Cited by:
+§1
+,
+§2
+.
+[23]
+J. Liu, J. Han, B. Yan, H. Wu, F. Zhu, X. Wang, Y. Jiang, B. Peng, and Z. Yuan
+(2026)
+InfinityStar: unified spacetime autoregressive modeling for visual generation
+.
+Advances in Neural Information Processing Systems
+38
+,
+pp. 170054–170072
+.
+Cited by:
+§2
+.
+[24]
+Q. Mao, H. Cheng, T. Yang, L. Jin, and S. Ma
+(2026)
+Generative neural video compression via video diffusion prior
+.
+In
+Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition
+,
+pp. 43239–43248
+.
+Cited by:
+§1
+,
+§2
+,
+§4.1
+,
+§4.4
+,
+Table 2
+.
+[25]
+F. Mentzer, E. Agustsson, J. Ballé, D. Minnen, N. Johnston, and G. Toderici
+(2022)
+Neural video compression using gans for detail synthesis and propagation
+.
+In
+European Conference on Computer Vision
+,
+pp. 562–578
+.
+Cited by:
+§2
+.
+[26]
+F. Mentzer, G. Toderici, D. Minnen, S. Hwang, S. Caelles, M. Lucic, and E. Agustsson
+(2022)
+VCT: a video compression transformer
+.
+arXiv preprint arXiv:2206.07307
+.
+Cited by:
+§2
+.
+[27]
+A. Mercat, M. Viitanen, and J. Vanne
+(2020)
+UVG dataset: 50/120fps 4k sequences for video codec analysis and development
+.
+In
+Proceedings of the 11th ACM multimedia systems conference
+,
+pp. 297–302
+.
+Cited by:
+3rd item
+,
+§1
+,
+§4.1
+,
+§5
+.
+[28]
+MiniMax
+(2026)
+MiniMax-H3
+.
+Note:
+https://github.com/MiniMax-AI/MiniMax-H3
+Accessed September 14, 2026
+Cited by:
+§1
+,
+§1
+,
+§2
+,
+§2
+,
+§3.1
+.
+[29]
+C. Mou, M. Cao, X. Wang, Z. Zhang, Y. Shan, and J. Zhang
+(2024)
+ReVideo: remake a video with motion and content control
+.
+External Links:
+2405.13865
+,
+Link
+Cited by:
+§1
+.
+[30]
+L. Qi, Z. Jia, J. Li, B. Li, H. Li, and Y. Lu
+(2025)
+Generative latent coding for ultra-low bitrate image and video compression
+.
+arXiv preprint arXiv:2505.16177
+.
+Cited by:
+Figure 1
+,
+§1
+,
+§2
+,
+Figure 8
+,
+§4.1
+,
+§4.1
+,
+§4.4
+,
+§4.6
+,
+Table 2
+,
+Table 2
+,
+Table 3
+.
+[31]
+S. Rajagopalan and V. M. Patel
+(2026)
+Your pre-trained diffusion model secretly knows restoration
+.
+External Links:
+2604.04924
+,
+Link
+Cited by:
+§1
+.
+[32]
+G. J. Sullivan, J. Ohm, W. Han, and T. Wiegand
+(2012)
+Overview of the high efficiency video coding (hevc) standard
+.
+IEEE Transactions on circuits and systems for video technology
+22
+(
+12
+),
+pp. 1649–1668
+.
+Cited by:
+§1
+,
+Figure 8
+.
+[33]
+A. van den Oord, O. Vinyals, and K. Kavukcuoglu
+(2017)
+Neural discrete representation learning
+.
+In
+Advances in Neural Information Processing Systems
+,
+Cited by:
+§1
+,
+§2
+,
+§3.1
+.
+[34]
+T. Wan, A. Wang, B. Ai, B. Wen, C. Mao, C. Xie, D. Chen, F. Yu, H. Zhao, J. Yang, J. Zeng, J. Wang, J. Zhang, J. Zhou, J. Wang, J. Chen, K. Zhu, K. Zhao, K. Yan, L. Huang, M. Feng, N. Zhang, P. Li, P. Wu, R. Chu, R. Feng, S. Zhang, S. Sun, T. Fang, T. Wang, T. Gui, T. Weng, T. Shen, W. Lin, W. Wang, W. Wang, W. Zhou, W. Wang, W. Shen, W. Yu, X. Shi, X. Huang, X. Xu, Y. Kou, Y. Lv, Y. Li, Y. Liu, Y. Wang, Y. Zhang, Y. Huang, Y. Li, Y. Wu, Y. Liu, Y. Pan, Y. Zheng, Y. Hong, Y. Shi, Y. Feng, Z. Jiang, Z. Han, Z. Wu, and Z. Liu
+(2025)
+Wan: open and advanced large-scale video generative models
+.
+External Links:
+2503.20314
+,
+Link
+Cited by:
+§1
+,
+§2
+.
+[35]
+H. Wang, W. Gan, S. Hu, J. Y. Lin, L. Jin, L. Song, P. Wang, I. Katsavounidis, A. Aaron, and C. J. Kuo
+(2016)
+MCL-jcv: a jnd-based h. 264/avc video quality assessment dataset
+.
+In
+2016 IEEE international conference on image processing (ICIP)
+,
+pp. 1509–1513
+.
+Cited by:
+3rd item
+,
+§1
+,
+§4.1
+,
+§4.1
+,
+§5
+.
+[36]
+S. Wang, J. Xu, P. Jia, Z. Hao, S. Qian, F. Zhao, R. Ma, X. Ju, J. Tang, X. Xie,
+et al.
+(2026)
+Group-of-latents: perceptual video compression at extreme bitrates via masked latent generative modeling
+.
+arXiv preprint arXiv:2607.19437
+.
+Cited by:
+§1
+.
+[37]
+Y. Xia, Q. Wu, B. Chen, J. Wang, Z. Chen, and H. Wang
+(2026)
+VoRTeC: taming foundation flow for one-step real time video compression
+.
+External Links:
+2609.02291
+,
+Link
+Cited by:
+§4.1
+,
+Table 2
+.
+[38]
+R. Xie, Y. Liu, P. Zhou, C. Zhao, J. Zhou, K. Zhang, Z. Zhang, J. Yang, Z. Yang, and Y. Tai
+(2025)
+STAR: spatial-temporal augmentation with text-to-video models for real-world video super-resolution
+.
+External Links:
+2501.02976
+,
+Link
+Cited by:
+§1
+.
+[39]
+N. Xue, Z. Jia, H. Li, Z. Zheng, J. Li, B. Li, X. Zhang, Q. Meng, Y. Zhang, and Y. Lu
+(2026)
+Generative video compression with adaptive score distillation
+.
+arXiv preprint arXiv:2607.22772
+.
+Cited by:
+§1
+,
+§1
+.
+[40]
+R. Yang, R. Timofte, and L. Van Gool
+(2022)
+Perceptual learned video compression with recurrent conditional gan.
+.
+In
+IJCAI
+,
+pp. 1537–1544
+.
+Cited by:
+§2
+.
+[41]
+J. Yao, B. Yang, and X. Wang
+(2025)
+Reconstruction vs. generation: taming optimization dilemma in latent diffusion models
+.
+In
+Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition
+,
+Cited by:
+§1
+.
+[42]
+H. Ye, Q. He, J. Han, P. Li, J. Fan, Z. Hao, F. Reda, Y. Balaji, H. Chen, S. Liu, A. Yao, J. Zou, S. Ermon, H. Wang, and M. Liu
+(2026)
+InfoTok: adaptive discrete video tokenizer via information-theoretic compression
+.
+In
+International Conference on Learning Representations (ICLR)
+,
+Cited by:
+§1
+.
+[43]
+Z. Zeng, X. Su, H. Liu, B. Lu, Y. Tatsumi, and H. Watanabe
+(2026)
+GVCC: zero-shot video compression via codebook-driven stochastic rectified flow
+.
+arXiv preprint arXiv:2603.26571
+.
+Cited by:
+§1
+.
+[44]
+R. Zhang, P. Isola, A. A. Efros, E. Shechtman, and O. Wang
+(2018)
+The unreasonable effectiveness of deep features as a perceptual metric
+.
+In
+2018 IEEE/CVF conference on computer vision and pattern recognition
+,
+pp. 586–595
+.
+Cited by:
+§4.1
+.
+[45]
+Z. Zheng, Z. Jia, N. Xue, J. Li, B. Li, Z. Guo, X. Zhang, Z. Chen, H. Li, and Y. Lu
+(2026)
+Generative video compression with one-dimensional latent representation
+.
+arXiv preprint arXiv:2603.15302
+.
+Cited by:
+§2
+,
+Figure 8
+,
+§4.1
+,
+§4.1
+,
+§4.4
+,
+§4.6
+,
+Table 2
+,
+Table 3
+.
+[46]
+L. Zhou, C. Ruan, N. Ling, Z. Chen, W. Wang, and W. Jiang
+(2025)
+TVC: tokenized video compression with ultra-low bit rate
+.
+Visual Intelligence
+3
+(
+1
+),
+pp. 25
+.
+Cited by:
+§1
+,
+§2
+.
+[47]
+J. Zhuang, S. Guo, X. Cai, X. Li, Y. Liu, C. Yuan, and T. Xue
+(2025)
+FlashVSR: towards real-time diffusion-based streaming video super-resolution
+.
+External Links:
+2510.12747
+,
+Link
+Cited by:
+§1
+.
+Experimental support, please
+view the build logs
+for errors. Generated by
+L
+A
+T
+E
+xml
+.
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+      support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+      methods listed below:
+Click the "Report Issue"
+(
+)
+button, located in the page header.
+Tip:
+You can select the relevant text first, to include it in your report.
+Our team has already identified
+the following issues
+. We appreciate your time reviewing and reporting rendering errors we
+      may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+      should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+      all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a
+list of packages that need conversion
+, and welcome
+developer contributions
+.
+We gratefully acknowledge support from our
+major funders
+,
+member institutions
+,
+,
+        and all contributors.
+About
+·
+Help
+·
+Contact
+·
+Subscribe
+·
+Copyright
+·
+Privacy
+·
+Accessibility
+·
+Operational Status
+(opens in new tab)

@@ -1,0 +1,115 @@
+Maxine NIM Overview | NVIDIA Maxine NIM Documentation
+For AI agents: a documentation index is available at the root level at /llms.txt. Append /llms.txt to any URL for a page-level index, or .md for the markdown version of any page.
+NIM
+NVIDIA Eye Contact NIM
+NVIDIA Eye Contact NIM
+1.5.0 (Latest)
+1.5.0 (Latest)
+Stable
+Search
+/
+Skip to navigation
+On this page
+Use Cases
+Video Enhancement
+Video Analysis
+Speech-Driven Animation
+Audio Enhancement
+Holoscan for Media
+Scroll to top
+Maxine NIM Overview
+Copy page
+|
+View as Markdown
+|
+Open in Claude
+|
+More actions
+NVIDIA Maxine NIMs are a collection of GPU-accelerated inference microservices that bring AI-powered video and audio effects behind consistent service interfaces. Each NIM packages a model as a self-hosted, easily deployable container, so you can add effects such as eye contact, relighting, lip sync, speech enhancement and noise removal to live and recorded media workflows. Holoscan for Media variants deploy the same capabilities into live production environments over SMPTE ST 2110.
+Use Cases
+Maxine NIMs span video enhancement, video analysis, speech-driven animation, audio enhancement and live production.
+Video Enhancement
+Use these NIMs when you need to improve or restyle video:
+Eye Contact
+Redirects a user’s eye position toward the camera to simulate natural eye contact.
+Relighting
+Applies lighting effects to videos using HDR environment maps.
+Video Super Resolution
+Upscales video to higher resolutions for ST 2110 and compressed-video workflows.
+Benefits
+: Self-hosted GPU-accelerated containers, gRPC service interfaces
+Video Analysis
+Use these NIMs when you need to understand what is in a video:
+3D Body Pose
+Estimates the 3D pose of every tracked person in a video.
+Synthetic Video Detector
+Estimates the likelihood that a video has been AI-generated.
+Active Speaker Detection
+Detects and identifies active speakers in a video stream from visual and diarized audio data.
+Benefits
+: Per-frame and per-stream analysis, self-hosted containers, gRPC service interfaces
+Speech-Driven Animation
+Use these NIMs when you need facial movement that follows speech:
+LipSync
+Synchronizes lip movements in videos with input speech.
+Audio2Face-2D
+Creates facial animations from a portrait photo and driving audio.
+Benefits
+: Speech audio combined with video or a portrait photo, self-hosted containers
+Audio Enhancement
+Use these NIMs when you need cleaner speech audio:
+Studio Voice
+Enhances speech recorded through low-quality microphones to studio-recorded quality.
+Background Noise Removal
+Removes unwanted background noise from audio.
+Benefits
+: Self-hosted GPU-accelerated containers, gRPC service interfaces
+Holoscan for Media
+Use these NIMs when you need Maxine effects in live production over SMPTE ST 2110:
+Studio Voice on Holoscan for Media
+Studio Voice speech enhancement for Holoscan for Media deployments.
+Background Noise Removal on Holoscan for Media
+Background noise removal for a single PCM audio stream over SMPTE ST 2110-30.
+LipSync on Holoscan for Media
+LipSync for Holoscan for Media deployments.
+Active Speaker Detection on Holoscan for Media
+Active speaker detection in live video streams.
+Benefits
+: Helm chart and Kubernetes operator deployment, SMPTE ST 2110 and NMOS integration
+NVIDIA Eye Contact NIM
+NVIDIA Studio Voice NIM
+NVIDIA Studio Voice on Holoscan for Media
+NVIDIA Audio2Face-2D NIM
+NVIDIA LipSync NIM
+NVIDIA LipSync on Holoscan for Media
+NVIDIA Synthetic Video Detector NIM
+NVIDIA Background Noise Removal NIM
+NVIDIA Background Noise Removal on Holoscan for Media
+NVIDIA Video Super Resolution NIM
+NVIDIA Active Speaker Detection NIM
+NVIDIA Active Speaker Detection on Holoscan for Media
+NVIDIA Relighting NIM
+NVIDIA 3D Body Pose NIM
+1.5.0 (Latest)
+1.4.0
+1.3.0
+1.2.0
+1.1.0
+1.0.0
+Developer-friendly docs for your API
+Privacy Policy
+|
+Your Privacy Choices
+|
+Terms of Service
+|
+Accessibility
+|
+Corporate Policies
+|
+Product Security
+|
+Contact
+Copyright ©
+2026
+, NVIDIA Corporation.

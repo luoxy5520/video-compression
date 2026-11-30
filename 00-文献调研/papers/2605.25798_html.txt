@@ -1,0 +1,2390 @@
+DiSC: Resolution-Scalable Acceleration of Diffusion Models by Exploiting Sparsity and Cached Token Reuse with Hash-based Distribution
+Skip to main content
+Report GitHub Issue
+×
+Title:
+Content selection saved. Describe the issue below:
+Description:
+Submit without GitHub
+Submit in GitHub
+Why HTML?
+Report Issue
+Back to Abstract
+Download PDF
+Contents
+Reading mode
+Colour theme
+Abstract
+I
+Introduction
+II
+Background and Motivation
+II-A
+Overview of the Diffusion Model
+II-B
+Transformer-based Diffusion Model
+II-C
+Motivation for Cached Token Reuse
+II-D
+Motivation for Softmax Thresholding with Sparsity Mask Reuse
+II-E
+Hardware Motivation under Moderate Sparsity
+III
+DiSC’s Algorithmic Optimizations
+III-A
+Cached Token Reuse (CTR)
+III-B
+Softmax Thresholding with Sparsity Mask Reuse (ST)
+IV
+Specialized Hardware Architecture
+IV-A
+Architecture Overview
+IV-B
+Sparse Operation Flow
+IV-C
+Executing Sparse Operations with Hash-based Distribution
+IV-D
+Additional Implementation Details
+V
+Evaluation
+V-A
+Methodology
+V-B
+Evaluation Results
+V-C
+Area and Power Breakdown
+V-D
+Comparison with Prior Diffusion Schemes at High Resolution
+VI
+Related Work
+VI-A
+Acceleration for Diffusion Models
+VI-B
+Hardware acceleration for sparse matrix-multiplication.
+VII
+Conclusion
+References
+License: arXiv.org perpetual non-exclusive license
+arXiv:2605.25798v1 [cs.AR] 25 May 2026
+DiSC: Resolution-Scalable Acceleration of Diffusion Models by Exploiting Sparsity and Cached Token Reuse with Hash-based Distribution
+Jieon Yoon
+Hangyeol Lee
+Jaehoon Heo
+Joo-Young Kim
+†
+†
+thanks:
+This work was supported in part by the Institute of Information & Communications Technology Planning & Evaluation (IITP) under the Graduate School of Artificial Intelligence Semiconductor Program, funded by the Korea government (MSIT), under Grant IITP-2026-RS-2023-00256472; and in part by the IITP-Information Technology Research Center (IITP-ITRC) Program, funded by the Korea government (MSIT), under Grant IITP-2026-RS-2020-II201847. The EDA tool was supported by the IC Design Education Center (IDEC), Korea.
+†
+†
+thanks:
+Jieon Yoon is with the Graduate School of AI Semiconductor, Korea
+Advanced Institute of Science and Technology (KAIST), Daejeon 34141,
+South Korea (e-mail: j9e8y@kaist.ac.kr).
+†
+†
+thanks:
+Hangyeol Lee, Jaehoon Heo, and Joo-Young Kim are with the Department of Electrical Engineering, Korea
+Advanced Institute of Science and Technology (KAIST), Daejeon 34141,
+South Korea (e-mail: lhg4294@kaist.ac.kr; kd01050@kaist.ac.kr; jooyoung1203@kaist.ac.kr).
+Abstract
+Transformer-based diffusion models offer superior scalability and performance but suffer from high computational overhead due to the iterative nature and quadratic complexity of self-attention at high resolutions.
+In this paper, we propose DiSC, a resolution-scalable, sparsity-aware hardware accelerator.
+At the software level, DiSC introduces two algorithms: Cached Token Reuse (CTR), and Softmax Thresholding with Sparsity Mask Reuse (ST).
+CTR introduces a mechanism that translates spatial variations in the input latent difference across steps into a token-level reuse decision, effectively eliminating redundant token computation.
+ST induces sparsity in attention operations by reusing a generated sparsity pattern, leveraging temporal similarity to bypass costly prediction overhead.
+Together, these algorithms provide resolution-scalable computational benefits and yield a moderate sparsity and hybrid dense-sparse workload.
+To exploit this efficiently, we design a specialized hardware architecture and unified dataflow.
+This architecture avoids dedicated sparsity-handling components; instead, a hash–based distribution over on-chip memory banks allows DiSC to reuse its existing compute engines for sparse operations, efficiently exploiting the induced sparsity with minimal hardware overhead.
+Evaluated on DiT and PixArt-
+Σ
+\Sigma
+, DiSC achieves 3.47–4.74
+×
+\times
+and 2.48–3.50
+×
+\times
+speedups over NVIDIA A100 and H100 GPUs, respectively, with energy savings ranging from 46.4% to 68.1%.
+Index Terms:
+Diffusion Model, Hardware Accelerator.
+I
+Introduction
+Recently, diffusion models have attracted significant attention for high-quality image generation capabilities. Based on the model architecture, diffusion models can be classified into models with U-Net backbone and models with transformer backbone. Earlier diffusion models, such as Stable Diffusion
+[
+1
+]
+and Guided Diffusion
+[
+2
+]
+, adopted a U-Net backbone. However, the introduction of DiT
+[
+3
+]
+demonstrated that transformer-based diffusion models can outperform U-Net-based models in terms of scalability and efficiency. Following this trend, many subsequent models, such as Stable Diffusion3
+[
+4
+]
+, PixArt-
+α
+\alpha
+[
+5
+]
+and PixArt-
+Σ
+\Sigma
+[
+6
+]
+have adopted transformer backbone.
+Due to their inherent iterative nature—requiring multiple denoising steps—diffusion models incur significantly higher computational cost relative their model size.
+This computational burden is further exacerbated by the growing demand for high-resolution generation.
+Consequently, recent transformer-based diffusion models have been designed to support increasingly larger resolutions: DiT can generate images up to 512
+×
+\times
+512, PixArt-
+α
+\alpha
+up to 1024
+×
+\times
+1024, and PixArt-
+Σ
+\Sigma
+targets resolutions up to 4K (with publicly released weights available up to 2K).
+Fig. 1:
+FLOPs Breakdown of PixArt-
+Σ
+\Sigma
+across different resolutions
+In contrast to U-Net-based models, which are composed of residual blocks, convolutional blocks, and transformer blocks, transformer-based diffusion models consist solely of transformer blocks. This architectural shift concentrates the computational workload in the attention layers, and the effect becomes particularly severe at high resolutions. As shown in Figure
+1
+, when generating a 2048
+×
+\times
+2048 image using PixArt-
+Σ
+\Sigma
+, self-attention operations account for over 75% of the total computation.
+Since self-attention has quadratic complexity,
+O
+⁡
+(
+N
+2
+)
+O(N^{2})
+, where the token length
+N
+N
+grows with image resolution, attention dominates the end-to-end computation as resolution increases.
+To mitigate the computational challenge of diffusion models, many training-free acceleration studies have been proposed.
+Most of them exploit the inherent temporal similarity of the diffusion models, often by reusing features from adjacent timesteps through caching-based schemes
+[
+7
+,
+8
+,
+9
+,
+10
+,
+11
+,
+12
+]
+.
+Recent works apply selective feature reuse to different components—DiTFastAttn
+[
+13
+]
+adopts a coarse-grained reuse strategy in the attention layers, whereas EXION
+[
+14
+]
+introduces a fine-grained reuse scheme in the FFN layers along with dedicated hardware support.
+Furthermore, Cambricon-D
+[
+15
+]
+and Ditto
+[
+16
+]
+leverage differential computation across adjacent timesteps, applying quantization to inter-step differences and introducing dedicated hardware to efficiently process them.
+From these prior works, two key observations can be made.
+First, there has been little research targeting high-resolution cases in transformer-based diffusion models.
+Methods such as
+[
+7
+,
+9
+,
+15
+]
+address only U-Net-based diffusion models, while
+[
+10
+,
+11
+,
+14
+,
+16
+]
+target transformer-based models but evaluate only at low resolution (e.g., 256
+×
+\times
+256).
+Second, in the domain of transformer-based diffusion models, unlike LLMs or vision transformers, where some tokens can be treated as low-importance and safely approximated or skipped
+[
+17
+,
+18
+,
+19
+,
+20
+]
+, image-generation diffusion models must generate all tokens, because each token corresponds to a specific spatial region in the output image. Aggressively skipping tokens often leads to visible local artifacts rather than small, distributed errors.
+These observations highlight the need for new acceleration methods that remain effective for high-resolution transformer-based diffusion models, and that specifically target the rapidly growing cost of attention while minimizing quality degradation.
+To this end, we propose DiSC, a resolution-scalable hardware accelerator for transformer-based diffusion models, effective across both low- and high-resolution settings.
+DiSC jointly leverages inherent temporal similarity of diffusion models and the input/output sparsity that emerges in attention operations, integrating software-level algorithms with a specialized hardware architecture that maximizes their effectiveness.
+On the software side, DiSC introduces two complementary training-free methods: Cached Token Reuse (CTR) and Softmax Thresholding with Sparsity Mask Reuse (ST).
+CTR exploits the temporal similarity across denoising steps to reduce redundant token computation in both the attention and feed-forward network (FFN) layers through a lightweight token-selection mechanism leveraging the one-to-one correspondence between latent patches and tokens.
+ST reduces attention computation by inducing input and output sparsity: it sparsifies the attention probability matrix by thresholding negligible probabilities and reuses the resulting mask across nearby denoising steps with minimal accuracy degradation.
+CTR and ST are complementary across resolutions. In our evaluations, CTR contributes more at lower resolutions, where a larger token pruning ratio is achievable with minimal impact on image quality, whereas at higher resolutions, where the
+O
+⁡
+(
+N
+2
+)
+O(N^{2})
+attention cost dominates, ST delivers larger FLOPs reductions. By combining the two, DiSC achieves resolution-scalable acceleration from low to high resolutions.
+However, existing hardware architectures become suboptimal for the specific workload induced by these algorithms.
+The primary reason is that the sparsity induced by ST is moderate (e.g., 56% in PixArt-
+Σ
+\Sigma
+), unlike the high sparsity (e.g.,
+>
+>
+99%) targeted by prior sparse accelerators.
+Furthermore, given that layers such as FFNs remain dense, applying traditional sparse accelerators to this moderate sparsity and hybrid dense-sparse workload results in an inefficient area trade-off, as their dedicated sparse units suffer from severe under-utilization during the dense operations.
+Therefore, a new architecture is required that can efficiently handle this specific workload.
+At the hardware level, we propose a specialized architecture and a unified dataflow that are purpose-built for this workload.
+Instead of adding dedicated sparse hardware, our architecture repurposes its existing compute units to handle the sparse operations.
+A hash–based distribution maps work across on-chip SRAM banks so that each compute unit accesses only its own bank, avoiding conflicts and costly inter-bank routing while fully exploiting independent bank access.
+With an appropriate choice of hash function, this mapping also balances non-zero work across units, which is crucial to actually converting sparsity into performance gains.
+The contributions of this paper are summarized as follows:
+•
+We present DiSC, a training-free, resolution-scalable HW–SW co-designed accelerator for transformer-based diffusion models.
+•
+We introduce two complementary training-free methods—Cached Token Reuse (CTR) and Softmax Thresholding with Sparsity Mask Reuse (ST)—that exploit temporal similarity and attention sparsity across timesteps. Applied jointly, they provide resolution-scalable acceleration from low to high resolutions.
+•
+We design a specialized hardware architecture and unified dataflow tailored to the moderate sparsity and hybrid dense–sparse workloads induced by CTR and ST. A hash–based distribution over on-chip memory banks allows DiSC to reuse its existing compute engines for sparse operations, eliminating the need for dedicated sparse hardware.
+•
+DiSC achieves 3.47-4.74
+×
+\times
+speedup and 61.3-68.1% energy reduction over an NVIDIA A100 GPU, and 2.48-3.5
+×
+\times
+speedup and 46.4-62.1% energy reduction over an NVIDIA H100.
+II
+Background and Motivation
+II-A
+Overview of the Diffusion Model
+Fig. 2:
+Overview of Diffusion Model
+Figure
+2
+illustrates the overview of the diffusion model, which consists of a forward process and a backward (denoising) process.
+As the term ”diffusion” implies, these processes involve the gradual addition and removal of noise, respectively, over multiple steps.
+During the forward process, noise is progressively added to
+z
+0
+z_{0}
+, a latent representation of original image
+x
+0
+x_{0}
+obtained through an encoder, eventually transforming it into the noise latent
+z
+T
+z_{T}
+.
+In the backward process, the denoising network iteratively removes the noise from
+z
+T
+z_{T}
+, under the guidance of a condition embedding derived from the given input (e.g., text) via a conditioning network.
+During training, the model alternates between the forward and backward processes to learn a denoising network.
+During inference, only the backward process is executed, starting from random noise
+z
+T
+z_{T}
+to generate an image. In this work, we focus on optimizing the inference process of diffusion models.
+II-B
+Transformer-based Diffusion Model
+Fig. 3:
+(a) Backbone Type of Denoising Network (b) Model Architecture of Transformer-based Denoising Network for Diffusion Models
+Figure
+3
+(a) illustrates two types of denoising networks.
+The first is a U-Net-based denoising network composed of transformer blocks and residual blocks, along with separate downsampling and upsampling blocks that reduce and then restore the spatial dimension. The second type is a transformer-based denoising network, which consists of a sequence of transformer blocks.
+In this work, we focus on the transformer-based architecture, whose detailed structure is illustrated in Figure
+3
+(b).
+A transformer block—the fundamental building block of the transformer-based denoising network—typically consists of a self-attention layer, a cross-attention layer, and a feed-forward network (FFN).
+Assuming the number of tokens is
+N
+N
+, the computational complexity of the cross-attention layer and FFN is
+O
+⁡
+(
+N
+)
+O(N)
+, while that of self-attention is
+O
+⁡
+(
+N
+2
+)
+O(N^{2})
+.
+Since
+N
+N
+is proportional to the image resolution, this quadratic complexity makes self-attention the dominant computational bottleneck, particularly for high-resolution generation where
+N
+N
+becomes large.
+II-C
+Motivation for Cached Token Reuse
+Fig. 4:
+Heatmap of cosine similarity between the outputs of attention and FFN layer
+The iterative denoising process of diffusion models inherently results in a high degree of temporal similarity in intermediate layer outputs across adjacent timesteps.
+This characteristic is well-established and has been leveraged by prior approaches
+[
+7
+,
+9
+,
+8
+,
+21
+]
+to reduce computation by reusing layer outputs.
+Figure
+4
+corroborates this behavior in the PixArt-
+Σ
+\Sigma
+model, demonstrating high cosine similarity among the outputs of both attention and FFN layers across adjacent steps.
+Fig. 5:
+Heatmap of input latent
+z
+t
+z_{t}
+(1st head shown from total 4 heads) at adjacent timesteps (12th and 13th timestep) and their difference in the PixArt-
+Σ
+\Sigma
+model
+However, Figure
+5
+reveals a critical observation: the temporal difference in input latent (
+z
+t
+z_{t}
+-
+z
+t
+−
+1
+z_{t-1}
+) is spatially non-uniform.
+While some spatial positions undergo substantial changes, others exhibit negligible differences.
+This implies that prior approaches relying on coarse-grained, layer-level caching are inefficient, as they process the entire input indiscriminately.
+In contrast, this spatial non-uniformity of input latent difference implies an opportunity to optimize caching methods by explicitly distinguishing between regions that require updates and those that can be reused.
+This motivates the need for a more granular, token-level reuse strategy.
+Fig. 6:
+The Process of Patch Embedding
+To translate this observation into an effective token-level reuse strategy, we leverage the diffusion model’s patch embedding process.
+Widely adopted in vision transformers (ViT) and diffusion transformers (DiT), patch embedding is the fundamental mechanism that enables transformers to process visual data.
+In the transformer-based denoising network, each timestep initiates with this patch embedding layer, followed by a sequence of transformer blocks.
+As illustrated in Figure
+6
+, the patch embedding process partitions the latent input into distinct patches and projects each patch into a corresponding token via linear embedding.
+Consequently, each spatial patch in the input latent translates to a single token, and these tokens are fed into the subsequent transformer blocks.
+Leveraging this structural characteristic, we propose a token selection mechanism aligned with the patch embedding process.
+This approach allows us to selectively determine which tokens require recomputation based on latent input variations and which can be reused.
+The detailed scheme is described in Section
+III-A
+.
+II-D
+Motivation for Softmax Thresholding with Sparsity Mask Reuse
+Fig. 7:
+Heatmap of Attention Probability on PixArt-
+Σ
+\Sigma
+at 1k
+×
+\times
+1k. Values beyond the color scale range are shown in the same color (black) as the maximum value in the range.
+While inducing sparsity in attention mechanisms has been explored in other domains
+[
+22
+,
+23
+,
+24
+,
+20
+]
+, applying it to diffusion models presents unique opportunities due to the temporal similarity inherent in the diffusion models.
+Figure
+7
+visualizes the attention probabilities in PixArt-
+Σ
+\Sigma
+, revealing two key observations: first, a significant portion of values are negligible (near-zero); second, the pattern of these near-zero values exhibits high temporal similarity across adjacent timesteps.
+Typically, leveraging input sparsity in the subsequent operation (
+P
+⋅
+V
+P\cdot V
+) is straightforward once the sparse attention probabilities
+P
+P
+is generated.
+However, exploiting sparsity in the preceding operation (
+Q
+⋅
+K
+T
+Q\cdot K^{T}
+) is challenging because the sparsity pattern is unknown prior to computation.
+To address this, prior works devised prediction mechanisms to induce output sparsity: ViTCoD
+[
+22
+]
+enforces fixed sparse patterns, while Sanger
+[
+23
+]
+, HAMMER
+[
+24
+]
+and FACT
+[
+20
+]
+perform precomputation using low-bit precision to estimate the sparsity mask.
+In contrast, the temporal similarity in diffusion models allows us to
+bypass these prediction steps by simply reusing the mask from
+the adjacent timestep, effectively enabling sparse computation for
+Q
+⋅
+K
+T
+Q\cdot K^{T}
+without additional predictive overhead.
+However, this approach introduces critical constraints for hardware acceleration.
+First, considering the trade-off between sparse attention and generation quality, the achievable sparsity remains moderate (50–60%) to preserve model accuracy.
+Second, this sparsity is limited to the attention layers, while other layers, such as FFNs, remain dense.
+This resulting moderate sparsity and hybrid sparse-dense workload presents a challenge not addressed by conventional sparse accelerators.
+II-E
+Hardware Motivation under Moderate Sparsity
+Fig. 8:
+Representative hardware suggestion for sparsity
+The unique workload characteristics—moderate sparsity and a hybrid sparse-dense workload—pose a significant challenge for existing hardware architectures.
+It is well-established that while commodity GPUs can handle structured or block sparsity, the irregularity inherent in fine-grained, unstructured patterns is ill-suited for parallel computing systems like GPUs, as it leads to severe load imbalance that significantly limits performance.
+To overcome these limitations, various specialized accelerators have been proposed. For instance, one line of research
+[
+25
+,
+26
+,
+27
+]
+focuses on SpGEMM (Sparse General Matrix-Matrix Multiplication) accelerators. However, these are typically designed for workloads with extremely high sparsity (
+>
+>
+99%) and are not optimized for our hybrid sparse-dense workload.
+A more relevant line of work
+[
+23
+,
+28
+,
+29
+,
+30
+,
+14
+]
+suggests accelerators capable of handling both dense and sparse operations. These accelerators have followed two architectural directions to exploit sparsity, as illustrated in Figure
+8
+. The first
+[
+28
+,
+29
+,
+30
+]
+employs flexible interconnection networks (e.g., crossbars or Benes networks) to dynamically map non-zero operands to PEs. The second direction
+[
+14
+,
+23
+]
+moves the flexibility inside each PE by wiring multiple input and weight lines and selecting the desired non-zero operand with multiplexers.
+While effective at high sparsity, these approaches incur non‑trivial overhead for our moderate sparsity workload.
+For example, SIGMA’s distribution and reduction networks add 37.7% chip area over an iso-PE systolic baseline
+[
+28
+]
+, and Trapezoid reports that its distribution network occupies more than half the area of the multipliers
+[
+30
+]
+.
+This heavy overhead is also entirely underutilized during the
+dense computations, making these designs inefficient for our
+moderate sparsity and hybrid sparse-dense workload.
+III
+DiSC’s Algorithmic Optimizations
+In this section, we present two training-free algorithmic optimizations for transformer-based diffusion models: Cached Token Reuse (CTR) and Softmax Thresholding with Sparsity Mask Reuse (ST).
+CTR introduces a selective, token-level pruning mechanism that moves beyond prior coarse-grained caching methods.
+It identifies redundant tokens by spatial variations in the input latent difference between adjacent steps.
+ST exploits the prevalence of near-zero values in attention probabilities and leverage the high temporal similarity of these sparsity pattern.
+By generating an attention sparsity mask and reusing it across subsequent steps, ST induces sparsity in both the
+Q
+⋅
+K
+T
+Q\cdot K^{T}
+and
+P
+⋅
+V
+P\cdot V
+operations, bypassing the prediction overhead required by other sparse attention techniques
+[
+23
+,
+20
+,
+24
+]
+to estimate the
+Q
+⋅
+K
+T
+Q\cdot K^{T}
+sparsity pattern ahead of time.
+III-A
+Cached Token Reuse (CTR)
+Fig. 9:
+Cached Token Reuse (CTR) Process in timestep
+t
+t
+and
+t
+−
+1
+t-1
+. (a) Token selection (b) Selective token computation in the attention layer (c) Selective token computation in the FFN layer
+Cached Token Reuse (CTR) is a selective computation algorithm that reuses cached token outputs in attention and FFN layers, based on changes in the input latent across timesteps. Tokens with small change reuse cached outputs from previous steps, while the remaining tokens are computed.
+The core of CTR is its token selection mechanism (Figure
+9
+(a)), which translates spatial changes in the input latent into a token-level pruning decision.
+At a given timestep
+t
+−
+1
+t-1
+, the algorithm first computes the absolute difference between the current input latent
+z
+t
+−
+1
+z_{t-1}
+and the previous step’s latent
+z
+t
+z_{t}
+.
+A binary mask is then generated by applying a predefined threshold, where positions with a difference below the threshold are set to 0, and the others are set to 1.
+To align this latent mask with the token structure, CTR adopts the patch-wise structure of the patch embedding process.
+This binary mask is partitioned into these patches, and a reduction-OR operation is applied within each patch.
+The resulting patch-wise values are flattened to produce the final token index mask, where 1 indicates tokens selected for computation and 0 indicates those to be pruned (allowing their cached values to be used).
+This conservative (reduction-OR) strategy, which computes a token if any corresponding latent position shows a notable change, ensures the preservation of generation quality.
+Figure
+9
+(b) and (c) illustrate how this generated token index mask is applied to the attention and FFN layers.
+For the self-attention layer, the mask is used to selectively compute the query tokens: only the input tokens with a mask value of 1 are multiplied by the weight
+W
+Q
+W_{Q}
+to generate the corresponding query tokens.
+In contrast, the key and values are computed for all tokens, regardless of the mask.
+This is essential because the unpruned query tokens must still attend to the full set of key tokens (including those corresponding to pruned positions) to accurately compute their attention scores in the
+Q
+​
+K
+T
+QK^{T}
+operation.
+Consequently, the computational savings begin at the query generation step. This reduction in the number of active query tokens propagates through all subsequent operations within the attention block. Specifically, the
+Q
+​
+K
+T
+QK^{T}
+matrix multiplication, the softmax computation, the
+P
+​
+V
+PV
+(attention-value) multiplication, and the final output projection all benefit from operating on this smaller set of query tokens.
+For the cross-attention layer, the mask is similarly applied to selectively compute the query tokens derived from the input latents. The key and value are derived from text embeddings and are thus independent of the pruning mask.
+For the FFN layer, the input tokens are pruned using the same token index mask, and only the non-pruned tokens are passed through the FFN computation.
+After the computation in each layer (self-attention, cross-attention, and FFN), the computed outputs are integrated with the cached outputs from the previous step to reconstruct the complete set of tokens for the next operation.
+This CTR strategy effectively reduces redundant computations by
+selectively pruning tokens based on input variations.
+III-B
+Softmax Thresholding with Sparsity Mask Reuse (ST)
+Fig. 10:
+Process of Softmax Thresholding with Sparsity Mask Reuse
+As discussed in
+II-D
+, our approach stems from two key observations regarding the attention probability in transformer-based diffusion models: a significant portion of the values are negligible, and their sparsity patterns remain highly similar across adjacent timesteps.
+These observations motivate our Softmax Thresholding with Sparsity Mask Reuse (ST) strategy.
+The prevalence of near-zero values allows us to apply a threshold to induce sparsity, while the temporal similarity of these patterns enables the reuse of this sparsity mask over several subsequent timesteps.
+The ST process, illustrated in Figure
+10
+, operates by alternating between dense step and sparse steps.
+In a dense step, the sparsity mask is generated.
+The attention probability matrix
+P
+P
+is computed and then apply a binary thresholding operation using a pre-determined threshold
+τ
+\tau
+to create a binary sparsity mask
+M
+M
+:
+Sparsity Mask
+=
+{
+1
+,
+if
+​
+S
+i
+​
+j
+≥
+τ
+0
+,
+otherwise
+\text{Sparsity Mask}=\begin{cases}1,&\text{if }S_{ij}\geq\tau\\
+0,&\text{otherwise}\end{cases}
+In the subsequent sparse steps, this mask
+M
+M
+is reused to optimize two operations.
+First, the dense
+Q
+​
+K
+T
+QK^{T}
+matrix multiplication is replaced with a Sampled Dense-Dense Matrix Multiplication (SDDMM).
+Using
+M
+M
+as a guide, this operation only computes the dot products corresponding to the non-zero entries in the mask.
+Second, after the sparse
+Q
+​
+K
+T
+QK^{T}
+and softmax, the resulting sparse attention probability matrix
+P
+sparse
+P_{\text{sparse}}
+is multiplied with the Value matrix
+V
+V
+.
+This step (
+P
+sparse
+⋅
+V
+P_{\text{sparse}}\cdot V
+) becomes a Sparse-Dense Matrix Multiplication (SpMM), which requires significantly fewer computations than the original dense-dense operation.
+Together, these transformations from dense to sparse formulations (SDDMM + SpMM) significantly reduce redundant operations in the attention layer while minimizing accuracy loss.
+IV
+Specialized Hardware Architecture
+IV-A
+Architecture Overview
+Fig. 11:
+Overview of DiSC Architecture
+Figure
+11
+illustrates the overall hardware architecture of DiSC, which is co-designed to execute CTR and ST.
+Each DiSC core comprises a Dot Product Unit (DPU) array for matrix multiplications, a Vector Processing Unit (VPU) for non-matrix operations, and specialized support unit including a Token Selector and Data Aligner.
+A top controller orchestrates the core’s operations, using sparsity masks and token indices (from Mask/Index Memory) to generate control signals.
+Outside the cores, a global scratchpad (GSC) acts as an intermediate data buffer between the cores and external HBM, connected via a Network-on-Chip (NoC).
+Dot Product Unit Array:
+The DPU array is designed to perform matrix multiplications.
+It is is composed of a set of DPUs, and each DPU contains multipliers, an adder tree, and an accumulation register, fetching inputs and weights from on-chip memories (Input/Weight Memory) and storing results in Output Memory.
+Vector Processing Unit:
+The VPU handles all vector and element-wise operations (e.g., softmax, GELU, LayerNorm) using multiple SIMD engines, each paired with an on-chip SRAM bank.
+It integrates an inter-SIMD reduction bus to support cross-bank accumulations, a feature essential for operations like the softmax denominator or LayerNorm’s mean/variance.
+As we will show, this existing bus is opportunistically reused for SpMM accumulation.
+Token Selector:
+The Token Selector is a lightweight hardware unit that implements the CTR token selection logic.
+After the VPU computes the latent differences, the Token Selector applies the threshold
+τ
+\tau
+via comparators and executes the patch-wise OR reduction using a reduction-OR tree to generate the final token index mask.
+IV-B
+Sparse Operation Flow
+DiSC’s datapath is designed to handle CTR and ST’s distinct patterns with minimal overhead.
+For CTR, which prunes at the token-level, operations are efficiently skipped without any hardware modifications.
+Both input memory and operand memory are mapped row-major, with the row dimension corresponding to tokens.
+The controller simply consults the token index mask and issues on-chip memory addresses only for non-pruned tokens, effectively gating computation for pruned tokens without cost.
+Fig. 12:
+Sparse Operation Flow
+For ST, which induces element-level sparsity, the flow is handled differently, as shown in Figure
+12
+.
+ST transforms dense attention operations into a sequence of sparse operations: (1)
+Q
+​
+K
+𝖳
+QK^{\mathsf{T}}
+becomes a Sampled Dense-Dense Matrix Multiplication (SDDMM), and (2)
+P
+⋅
+V
+P\cdot V
+becomes a Sparse-Dense Matrix Multiplication (SpMM).
+A key aspect of DiSC’s design is how it executes this sequence efficiently without dedicated sparse processing units.
+The SDDMM operation is executed on the DPU array.
+While this operation utilizes the independent access capability of the on-chip multi-bank SRAMs, a hash-based distribution (Section
+IV-C
+) is employed to address the load-balancing problem across the DPUs.
+The subsequent SpMM operation presents a critical design choice.
+Prior work on sparse accelerators
+[
+25
+,
+26
+]
+often employs dedicated units for sparsity handling, which are optimized for highly sparse matrices.
+However, this approach is suboptimal for diffusion models, which present a hybrid workload of dense and moderately sparse operations; a dedicated sparse unit would be under-utilized during dense computations.
+Therefore, DiSC adopts a more area-efficient strategy: the SpMM operation is offloaded to the VPU.
+This solution repurposes the VPU, already required for vector operations, to efficiently handle the moderate-sparsity SpMM using its existing row-wise product dataflow.
+This flow also provides a critical pipelining benefit.
+In the original dense flow, consecutive matrix multiplications (
+P
+⋅
+V
+P\cdot V
+and the output projection) would both execute sequentially on the DPU array, causing stalls.
+In DiSC’s flow, the VPU execute the SpMM operation (
+P
+⋅
+V
+P\cdot V
+), and the DPU can begin the next linear operation (which consumes the SpMM output) immediately, reading results from the on-chip memory as they are produced.
+This overlaps the execution of the two units, effectively hiding the latency of the second operation and improving overall hardware utilization.
+IV-C
+Executing Sparse Operations with Hash-based Distribution
+Fig. 13:
+SDDMM execution with Hash-based Distribution
+Fig. 14:
+SpMM Execution with Hash-based Distribution
+A critical challenge in executing sparse operations is to handle both SDDMM and SpMM efficiently without dedicated sparse hardware.
+DiSC solves this by implementing a unified dataflow where both operations share a common hash-based distribution, as shown in Figures
+13
+and
+14
+.
+This strategy’s goal is to solve the critical load-balancing problem of sparse operations while avoiding costly sparse format decoders and interconnection networks.
+First, the SDDMM operation (
+Q
+​
+K
+𝖳
+QK^{\mathsf{T}}
+) is executed on the DPU array.
+The primary challenge is to map sparse computations to parallel DPUs without incurring bank conflicts or requiring a complex interconnection network.
+Figure
+13
+illustrates how our hash-based distribution strategy solves both problems.
+A naive round-robin approach (Case 1), which might sequentially assign non-zeros to DPUs (e.g., 1st non-zero to DPU 0, 2nd to DPU 1, …), can cause bank conflicts if different DPUs require columns (e.g., col 1 and col 5) that are stored in the same memory bank.
+It also necessitates a costly interconnection network so that any DPU can access any bank.
+Our strategy (Case 2) avoids this by defining two rules based on a hash function (
+v
+=
+h
+​
+a
+​
+s
+​
+h
+​
+(
+j
+)
+v=hash(j)
+):
+•
+Weight Mapping:
+The dense weight column
+j
+j
+(from
+K
+𝖳
+K^{\mathsf{T}}
+) is pre-distributed into WMEM Bank
+v
+v
+.
+•
+Computation Assignment:
+The non-zero output
+c
+(
+i
+,
+j
+)
+c_{(i,j)}
+is computed exclusively by DPU
+v
+v
+.
+This mapping simultaneously solves both primary challenges: it (1) eliminates the need for an all-to-all interconnection network, as DPU
+v
+v
+is only required to access its dedicated WMEM Bank
+v
+v
+, and (2) inherently prevents bank conflicts, as no two different DPUs can access the same memory bank.
+This parallel operation is enabled by the independent access capability of the on-chip SRAM banks, allowing each DPU-bank pair (e.g., DPU1-Bank1, DPU3-Bank3) to fetch data from different addresses simultaneously.
+This strategy, combined with a well-chosen hash function, also addresses the separate problem of load balancing by distributing the number of non-zero elements evenly across DPUs, which we analyze in Section
+IV-D
+.
+The output of SDDMM is stored in OMEM in a hash-encoded format, where an element’s bank location implicitly encodes its hash value.
+This encoded representation is the key to the unified flow.
+After passing through the softmax function (which we detail in Section
+IV-D
+), this hash-encoded matrix
+C
+C
+is directly consumed by the subsequent SpMM operation.
+This SpMM operation (
+P
+⋅
+V
+P\cdot V
+) is offloaded to the VPU, as illustrated in Figure
+14
+.
+This avoids any format conversion or decoding overhead, because the VPU’s dataflow is designed to natively operate on the hash-encoded data.
+The solution relies on the same hash function used by the DPU:
+•
+Sparse Input:
+The hash-encoded matrix
+C
+C
+is already in the on-chip memory, with bank
+v
+v
+holding non-zero elements
+c
+(
+i
+,
+j
+)
+c_{(i,j)}
+where
+h
+​
+a
+​
+s
+​
+h
+​
+(
+j
+)
+=
+v
+hash(j)=v
+•
+Dense Input:
+The dense matrix
+D
+D
+(the Value matrix
+V
+V
+) is also mapped such that bank
+v
+v
+stores all rows
+d
+j
+d_{j}
+where
+h
+​
+a
+​
+s
+​
+h
+​
+(
+j
+)
+=
+v
+hash(j)=v
+.
+This consistent mapping allows the VPU’s SIMD
+v
+v
+to fetch all its required operands (i.e.,
+c
+(
+i
+,
+j
+)
+c_{(i,j)}
+and
+d
+j
+d_{j}
+) by exclusively accessing its corresponding memory bank
+v
+v
+.
+As with the DPU, this eliminates the need for a costly interconnection network between SIMDs and memory banks.
+The VPU executes a row-wise product dataflow.
+The core operation is the computation of partial sums
+e
+i
+j
+e_{i}^{j}
+(where
+e
+i
+j
+=
+c
+(
+i
+,
+j
+)
+×
+d
+j
+e_{i}^{j}=c_{(i,j)}\times d_{j}
+).
+This operation maps perfectly to the Fused-Multiply-Add (FMA) capability of the SIMD lanes, which computes this product and adds it to an accumulator in a single operation, allowing the VPU to operate at its peak computational throughput.
+To form the final output row
+e
+i
+e_{i}
+, accumulation occurs in two stages:
+First, partial sums are accumulated within each SIMD using this FMA mode.
+Second, the resulting accumulated values from each SIMD are aggregated using the VPU’s existing inter-SIMD reduction bus.
+In summary, this unified hash-based distribution enables a seamless, zero-decode pipeline.
+It allows the DPU and VPU to handle SDDMM and SpMM, respectively, while avoiding dedicated hardware for sparse format decoding, interconnection, or reduction.
+IV-D
+Additional Implementation Details
+Fig. 15:
+Load Balancing Across DPUs for Different Hash Functions. The results are obtained using the sparsity patterns from the PixArt‑
+Σ
+\Sigma
+model at 2k
+×
+\times
+2k resolution after applying ST. We use N=64 and set the
+k
+o
+​
+d
+​
+d
+k_{odd}
+= 2053.
+Hash function.
+To analyze the impact of different hash functions
+h
+​
+a
+​
+s
+​
+h
+​
+(
+j
+)
+hash(j)
+on workload distribution, we verified with three candidate functions for mapping a column index j to a DPU, where
+N
+N
+denotes the number of DPUs:
+•
+Modular hash:
+defined as
+j
+​
+m
+​
+o
+​
+d
+​
+N
+j~mod~N
+•
+Multiplicative hash:
+defined as
+M
+​
+S
+​
+B
+b
+​
+(
+j
+∗
+k
+o
+​
+d
+​
+d
+)
+MSB_{b}(j*k_{odd})
+, where
+k
+o
+​
+d
+​
+d
+k_{odd}
+is an odd constant,
+M
+​
+S
+​
+B
+b
+​
+(
+x
+)
+MSB_{b}(x)
+extracts the
+b
+b
+most significant bits of
+x
+x
+(with
+b
+=
+log
+2
+⁡
+N
+b=\log_{2}N
+)
+•
+Range partition:
+which divides each row into N contiguous segments, equivalent to
+M
+​
+S
+​
+B
+b
+​
+(
+j
+)
+MSB_{b}(j)
+where
+b
+=
+log
+2
+⁡
+N
+b=\log_{2}N
+For this analysis, we obtained sparsity masks by applying ST to the PixArt-
+Σ
+\Sigma
+model at 2k
+×
+\times
+2k resolution.
+For each block and diffusion timesteps, we applied the hash function to every row of the sparsity mask and counted, for each DPU, the number of non-zero elements assigned to it.
+We then computed the standard deviation of these counts across DPUs for each row and averaged the results over all rows.
+Figure
+15
+plots the average standard deviation of the number of non-zero elements assigned to each DPU as a function of matrix sparsity for the three hash functions.
+As shown in the figure, the three hash functions show similar standard deviations when sparsity is either very high or very low.
+However, in the moderate‑sparsity range, the multiplicative hash consistently yields smaller standard deviations, indicating a more balanced distribution. Therefore, we adopt the multiplicative hash function for subsequent performance evaluations.
+Softmax.
+In between the SDDMM and SpMM operations, the softmax function is applied to the hash‑encoded matrix
+C
+C
+. To compute the denominator of the softmax (i.e., the sum of exponentials) for a given row, the controller asserts valid signals only for the elements in that row. Because the VPU already incorporates both intra‑SIMD accumulation paths and an inter‑SIMD reduction bus, the required summation can be performed without any additional hardware support.
+Fig. 16:
+Data Alignment and Row Reordering for Hash‑Based Mapping.
+Memory Mapping for Hash-based Distribution.
+Applying the hash-based distribution requires the on-chip memory layout of matrix
+B
+B
+(SDDMM,
+K
+T
+K^{T}
+) and matrix
+D
+D
+(SpMM,
+V
+V
+) to differ from the dense layout.
+DiSC achieves this complex mapping efficiently by modifying the preceding
+K
+K
+and
+V
+V
+projection step, as illustrated in Figure
+16
+.
+During the
+K
+K
+projection, the controller modifies the order of computation, generating the rows of
+K
+K
+in a pre-shuffled sequence (e.g., Row 0, 1, 4, 2, 3…) and storing them in OMEM.
+This sequence is precisely determined so that when the existing Data Aligner performs its transposition operation (
+K
+→
+K
+T
+K\rightarrow K^{T}
+), the
+K
+T
+K^{T}
+columns naturally land in the correct hash-mapped WMEM banks (e.g., Bank 0 holding Row 0 and Row 3).
+A similar controller-driven pre-ordering is applied during the
+V
+V
+projection, ensuring the rows of
+V
+V
+are also correctly mapped to their corresponding banks for the SpMM operation.
+This approach is highly efficient as it achieves the required layout, relying only on modified controller addressing and the existing transposition function of the Data Aligner.
+V
+Evaluation
+V-A
+Methodology
+TABLE I:
+Model Setup and Accuracy Evaluation Results
+Workloads.
+To evaluate the accuracy and performance of DiSC across various image resolutions, we utilize two diffusion models.
+Specifically, the DiT
+[
+3
+]
+is evaluated at 512
+×
+\times
+512 image resolution, and the PixArt-
+Σ
+\Sigma
+[
+6
+]
+is evaluated at 512
+×
+\times
+512, 1k
+×
+\times
+1k, and 2k
+×
+\times
+2k image resolutions.
+Since our objective is to accelerate high-resolution image generation, we exclude the 256
+×
+\times
+256 image resolution from our evaluation.
+The datasets used are ImageNet
+[
+31
+]
+for DiT and PixArt-Eval-30K
+[
+32
+]
+for PixArt-
+Σ
+\Sigma
+.
+Each model is evaluated using its default inference settings as provided in the official implementation.
+Accuracy.
+DiSC proposes the CTR and ST algorithms, which reduce computations to accelerate the diffusion model’s denoising process.
+A critical part of our evaluation is to validate that these optimization strategies preserves the model’s accuracy.
+We use the Frechet Inception Distance (FID)
+[
+33
+]
+to measure image fidelity, and the CLIP Score
+[
+34
+]
+to evaluate semantic alignment.
+For the 2k
+×
+\times
+2k resolution case, due to the prohibitive GPU runtime when applying both CTR and ST, we instead sample 50 outputs and report the Structural Similarity Index (SSIM) as an additional reference metric for perceptual quality.
+The hyperparameters for CTR and ST were tuned on a randomly sampled 10% subset of the dataset. We selected the values that provided the best trade-off between generation quality (e.g., FID) and the target computational reduction (i.e., token pruning ratio and sparsity).
+The specific hyperparameters selected for each configuration are detailed in Table
+I
+.
+Hardware.
+To evaluate the performance of the DiSC hardware, we implemented a custom cycle-level simulator that leverages the event-driven simulation framework of gem5
+[
+35
+]
+and integrates with Ramulator 2.0
+[
+36
+]
+.
+We use the NVIDIA A100 80 GB PCIe
+[
+37
+]
+as a comparison baseline and measure latency using the NVIDIA Nsight Systems.
+For a fair comparison, we scale out the DiSC hardware to match the peak performance and GPU memory bandwidth of the A100.
+The A100’s FP16 Tensor Cores offer a peak MAC throughput of 312 TFLOPS. To match this, we deploy 38 DiSC cores, each providing a peak MAC throughput of 8.2 TFLOPS, resulting in a total of 311.3 TFLOPS of peak MAC performance.
+Regarding memory bandwidth, the A100 has a bandwidth of 1935 GB/s, so we configure eight stacks of HBM2, each with eight channels, achieving a total bandwidth of 2048 GB/s.
+Area and power measurement.
+To measure the area and power of DiSC, we implement the design in SystemVerilog and synthesize it at 1 GHz using Synopsys Design Compiler
+[
+38
+]
+and Samsung’s 28nm standard cell library. The on-chip SRAM memories were compiled using the same 28nm library. GPU energy consumption is measured using NVIDIA-SMI, while external memory and on-chip memory energy are estimated using
+[
+39
+]
+and CACTI
+[
+40
+]
+.
+V-B
+Evaluation Results
+Accuracy.
+Table
+I
+presents the hyperparameter configurations and accuracy results.
+As shown, DiSC achieves substantial computational savings—token pruning ratio from 25.3% to 62.6% and sparsity from 56.2% to 66.1%— with only a negligible impact on generation quality.
+In terms of image quality, all models and resolutions exhibit a negligible increase in FID (less than 0.6) compared to the vanilla baseline.
+CLIP Score also shows no meaningful degradation.
+These results confirm that CTR and ST introduce only a minimal impact on accuracy, validating our optimization strategies.
+Fig. 17:
+FLOPs Reduction in (a) Self-Attention layer and (b) total steps of Denoising Network
+Reduction in FLOPs.
+Figure
+17
+illustrates the FLOPs reduction from CTR and ST, showing their contributions in self-attention (a) and the entire network (b).
+The two schemes show complementary benefits based on resolution.
+CTR (applied to FFN, cross-attention, and self-attention) provides a larger reduction at lower resolutions, where FFN layers are dominant relative to self-attention.
+As resolution increases, self-attention (
+Q
+​
+K
+T
+,
+P
+​
+V
+QK^{T},PV
+) becomes the primary bottleneck due to its quadratic (
+O
+⁡
+(
+N
+2
+)
+O(N^{2})
+) computational complexity, and the benefits of ST become critically important.
+While the relative token pruning ratio of CTR decreases at higher resolutions, ST’s effectiveness is amplified.
+This effect is significant: in PixArt-
+Σ
+\Sigma
+(Fig
+17
+(a)), the FLOPs reduction attributable to ST jumps from 5% (at 512) to 24% (at 2k).
+Overall (Fig
+17
+(b)), the combination achieves a 29-37% total FLOPs reduction.
+These results validate that supporting both CTR and ST is essential for achieving substantial acceleration, especially as self-attention dominates computation at high resolutions.
+Fig. 18:
+(a) Speedup over NVIDIA A100 GPU (b) Relative Energy Consumption over NVIDIA A100
+Speedup.
+Figure
+18
+(a) presents the speedup relative to the NVIDIA A100 GPU baseline.
+We conducted an ablation study using three configurations:
+DiSC_Baseline
+,
+DiSC_CTR
+, and
+DiSC_All
+.
+DiSC_Baseline
+is the configuration that operates on the DiSC hardware without applying either CTR or ST.
+DiSC_CTR
+applies only CTR, and
+DiSC_All
+combines both CTR and ST.
+First, the specialized DiSC hardware alone (
+DiSC_Baseline
+) provides a substantial 2.64
+−
+-
+3.44
+×
+\times
+speedup over the A100, demonstrating the efficiency of our custom datapath.
+Applying CTR (
+DiSC_CTR
+) further boosts this performance to 3.41
+−
+-
+4.01
+×
+\times
+.
+Finally,
+DiSC_All
+achieves the highest speedup of 3.47
+−
+-
+4.74
+×
+\times
+.
+Notably,
+DiSC_All
+also outperforms NVIDIA’s H100 GPU, achieving a 2.48
+−
+-
+3.50
+×
+\times
+speedup.
+This confirms that our hardware-software co-design effectively translates FLOPs reduction into substantial latency improvements.
+Energy Consumption.
+Figure
+18
+(b) shows the energy consumption relative to the A100 baseline.
+The specialized
+DiSC_Baseline
+hardware achieves an energy reduction of 46.4
+−
+-
+59.3%.
+Applying CTR (
+DiSC_CTR
+) increases this reduction to 55.3
+−
+-
+65.4%, and
+DiSC_ALL
+, which combines both CTR and ST, achieves a total reduction of 61.3-68.1%.
+This energy efficiency advantage extends even to the current-generation NVIDIA H100 GPU, as
+DiSC_All
+consumes 46.4
+–
+62.1% less energy.
+These results demonstrate the effectiveness of the proposed DiSC hardware in reducing energy consumption.
+In particular, when the sparsity induced by ST leads to SpMM, executing such operations on the DPU can result in low utilization.
+By offloading these operations to the VPU, the utilization is improved, which in turn leads to a significant reduction in energy consumption.
+This indicates that the DiSC architecture is well optimized for the computation pattern changes introduced by CTR and ST.
+V-C
+Area and Power Breakdown
+TABLE II:
+DiSC Area and Power Breakdown in Samsung 28nm
+Table
+II
+presents the area and power breakdown of a DiSC core.
+A key architectural advantage of DiSC is its area-efficient method for exploiting sparsity.
+This efficiency is achieved through a hash-based distribution of non-zero elements across multi-bank SRAMs that support independent access.
+This mechanism effectively solves the critical load-balancing problem inherent in sparse operations, thereby mitigating the risk of under-utilization without requiring dedicated sparse processing units.
+This demonstrates a core principle of our co-design: exploiting complex unstructured sparsity patterns with minimal hardware modifications.
+For a chip-level comparison, the NVIDIA A100 (fabricated in a 7nm process) occupies a total die area of 826mm².
+In contrast, our full DiSC design—including 38 cores and 40MB of global scratchpad memory—has a total area of 596.8mm² in a 28nm process.
+To enable a fair comparison across these different technology nodes, the DiSC design’s area is scaled to a 7nm process using technology scaling principles
+[
+41
+]
+, resulting in an estimated area of 70.86mm².
+This area gap stems from the area efficiency of DiSC’s specialized architecture, which omits the general-purpose overhead of the A100 that is unnecessary for diffusion models.
+V-D
+Comparison with Prior Diffusion Schemes at High Resolution
+Fig. 19:
+Visual comparison of generated images on PixArt-
+Σ
+\Sigma
+at 1k
+×
+\times
+1k resolution.
+TABLE III:
+FID score comparison with prior schemes on PixArt-
+Σ
+\Sigma
+at 1k
+×
+\times
+1k resolution.
+Several prior works have proposed techniques to reduce the computational cost of attention for diffusion models, such as Token Merging (TOME)
+[
+42
+]
+, EXION
+[
+14
+]
+, and ToCa
+[
+10
+]
+.
+However, these schems were typically demonstrated on U-Net-based diffusion models (TOME) or at lower resolutions (256
+×
+\times
+256 for EXION and ToCa).
+As self-attention becomes the dominant computational bottleneck at high resolutions, our objective was to evaluate the scalability of their self-attention optimization strategies on the demanding 1k
+×
+\times
+1k PixArt-
+Σ
+\Sigma
+workload.
+Therefore, for the prior works, we applied their respective self-attention schemes.
+For TOME, we applied token merging only to the self-attention layers with a 10% token reduction ratio (
+r
+=
+10
+%
+r=10\%
+).
+For EXION, we applied its eager prediction scheme, which involves approximating attention scores using its leading-one detection (LOD) method.
+We then applied top-k sparsity to these approximated scores (i.e., keeping only the top 5% per row).
+We used
+k
+=
+0.05
+k=0.05
+, a hyperparameter adopted from the original paper’s DiT experiments, and omitted an additional threshold-based approximation, which requires workload-specific tuning.
+For ToCa, we implemented its self-attention strategy (caching the entire layer output with
+N
+=
+3
+N=3
+) and omitted its token-level FFN/cross-attention caching, which requires workload-specific hyperparameter tuning.
+The results are summarized in Figure
+19
+and Table
+III
+.
+As shown in Figure
+19
+, prior schemes exhibit visible artifacts when scaled to 1k
+×
+\times
+1k resolution.
+The FID scores, measured on 5k samples, quantify this degradation.
+Compared to the Vanilla baseline (14.32), TOME’s FID increases to 50.61, while EXION (15.96) and ToCa (21.06) also show accuracy degradation.
+In contrast, DiSC (14.86) achieves the smallest FID degradation (+0.54) among the evaluated schemes, demonstrating its ability to preserve image quality at high resolution.
+VI
+Related Work
+VI-A
+Acceleration for Diffusion Models
+One of the representative approaches for accelerating diffusion models is caching-based reuse.
+Early studies such as FORA
+[
+7
+]
+, DeepCache
+[
+9
+]
+, and Cache Me If You Can
+[
+21
+]
+exploited the temporal similarity in diffusion processes by reusing layer-level feature maps.
+More recently, token-level caching schemes such as ToCa
+[
+10
+]
+have emerged that selectively cache important tokens based on importance estimation.
+However, ToCa’s token-level caching is limited to FFN and cross-attention layers; for self-attention, it reuses the entire layer output rather than applying token-level pruning.
+In contrast, CTR introduces a mechanism that translates spatial variations in the input latent into a fine-grained, token-level pruning decision, enabling effective token-level pruning across all 3 layers, including self-attention.
+Regarding resolution, most prior works
+[
+7
+,
+10
+,
+11
+]
+focus only on low resolutions (256
+×
+\times
+256).
+Although Learning-to-Cache
+[
+8
+]
+and DiTFastAttn
+[
+13
+]
+report results beyond 512
+×
+\times
+512 resolutions, the former requires additional hyperparameter training, and the latter incurs extra cost to determine the compression plan.
+In contrast, DiSC achieves resolution-scalable by jointly applying CTR and ST.
+Sparse VideoGen
+[
+43
+]
+accelerates video diffusion models by classifying attention heads into spatially sparse and temporally sparse.
+However, the sparsity it exploits is static and block sparsity—unlike the dynamic, unstructured sparsity in DiSC—making it compatible with GPU block-sparse libraries
+[
+44
+]
+.
+This approach relies on the frame-level structure of video and is thus inapplicable to image diffusion models.
+On the hardware side, prior works such as EXION
+[
+14
+]
+, Cambricon-D
+[
+15
+]
+, and Ditto
+[
+16
+]
+have explored for diffusion models.
+Among them, Cambricon-D and Ditto leverage temporal similarity across diffusion steps by quantizing the inter-step differences and using them to compute the next-step outputs.
+However, applying differential computation is challenging for non-linear operations such as attention.
+Moreover, the need to access previous-step activations when computing differences incurs additional memory overhead, which becomes increasingly significant as the image resolution grows.
+VI-B
+Hardware acceleration for sparse matrix-multiplication.
+Several prior works
+[
+27
+,
+45
+,
+25
+,
+26
+]
+have focused on accelerating General Sparse Matrix-Matrix Multiplication (SpGEMM), typically targeting workloads with extremely high sparsity.
+However, these approaches are not well suited for the sparsity workload induced in DiSC, which exhibits moderate and hybrid dense-sparse workload.
+Other prior works like Sanger
+[
+23
+]
+and Sigma
+[
+28
+]
+, support both sparse and dense operations.
+However, they handle sparsity by enabling multiple PE to access the same data through multiplexing or introducing additional on-chip interconnect networks among PEs. Such additional structure introduce non-trivial hardware overhead and are less suitable for transformer-based diffusion models, which only exhibit moderate sparsity.
+VII
+Conclusion
+In summary, we propose DiSC, a resolution-scalable, sparsity-aware HW-SW co-designed accelerator targeting transformer-based diffusion models.
+Our software algorithms, Cached Token Reuse (CTR) and Softmax Thresholding with Sparsity Mask Reuse (ST), jointly exploit temporal similarity to induce a moderate sparsity and hybrid dense-sparse workload.
+To efficiently handle this specific workload, our specialized hardware architecture avoids dedicated sparse units, instead repurposing its existing compute engines via a hash-based distribution.
+As a result, DiSC achieves up to 3.47-4.74
+×
+\times
+speedup and 61.3-68.1% energy saving over the NVIDIA A100 GPU, and 2.48–3.5
+×
+\times
+speedup and 46.4–62.1% energy saving over the H100.
+References
+[1]
+R. Rombach, A. Blattmann, D. Lorenz, P. Esser, and B. Ommer
+(2022)
+High-resolution image synthesis with latent diffusion models
+.
+In
+Proceedings of the IEEE/CVF conference on computer vision and pattern recognition
+,
+pp. 10684–10695
+.
+Cited by:
+§I
+.
+[2]
+P. Dhariwal and A. Nichol
+(2021)
+Diffusion models beat gans on image synthesis
+.
+Advances in neural information processing systems
+34
+,
+pp. 8780–8794
+.
+Cited by:
+§I
+.
+[3]
+W. Peebles and S. Xie
+(2023)
+Scalable diffusion models with transformers
+.
+In
+Proceedings of the IEEE/CVF International Conference on Computer Vision
+,
+pp. 4195–4205
+.
+Cited by:
+§I
+,
+§V-A
+.
+[4]
+P. Esser, S. Kulal, A. Blattmann, R. Entezari, J. Müller, H. Saini, Y. Levi, D. Lorenz, A. Sauer, F. Boesel, D. Podell, T. Dockhorn, Z. English, K. Lacey, A. Goodwin, Y. Marek, and R. Rombach
+(2024)
+Scaling rectified flow transformers for high-resolution image synthesis
+.
+External Links:
+2403.03206
+,
+Link
+Cited by:
+§I
+.
+[5]
+J. Chen, J. Yu, C. Ge, L. Yao, E. Xie, Y. Wu, Z. Wang, J. Kwok, P. Luo, H. Lu,
+et al.
+(2023)
+Pixart-
+α
+\alpha
+fast training of diffusion transformer for photorealistic text-to-image synthesis
+.
+arXiv preprint arXiv:2310.00426
+.
+Cited by:
+§I
+.
+[6]
+J. Chen, C. Ge, E. Xie, Y. Wu, L. Yao, X. Ren, Z. Wang, P. Luo, H. Lu, and Z. Li
+(2024)
+Pixart-
+σ
+\sigma
+weak-to-strong training of diffusion transformer for 4k text-to-image generation
+.
+arXiv preprint arXiv:2403.04692
+.
+Cited by:
+§I
+,
+§V-A
+.
+[7]
+P. Selvaraju, T. Ding, T. Chen, I. Zharkov, and L. Liang
+(2024)
+Fora: fast-forward caching in diffusion transformer acceleration
+.
+arXiv preprint arXiv:2407.01425
+.
+Cited by:
+§I
+,
+§I
+,
+§II-C
+,
+§VI-A
+.
+[8]
+X. Ma, G. Fang, M. Bi Mi, and X. Wang
+(2024)
+Learning-to-cache: accelerating diffusion transformer via layer caching
+.
+Advances in Neural Information Processing Systems
+37
+,
+pp. 133282–133304
+.
+Cited by:
+§I
+,
+§II-C
+,
+§VI-A
+.
+[9]
+X. Ma, G. Fang, and X. Wang
+(2024)
+Deepcache: accelerating diffusion models for free
+.
+In
+Proceedings of the IEEE/CVF conference on computer vision and pattern recognition
+,
+pp. 15762–15772
+.
+Cited by:
+§I
+,
+§I
+,
+§II-C
+,
+§VI-A
+.
+[10]
+C. Zou, X. Liu, T. Liu, S. Huang, and L. Zhang
+(2024)
+Accelerating diffusion transformers with token-wise feature caching
+.
+arXiv preprint arXiv:2410.05317
+.
+Cited by:
+§I
+,
+§I
+,
+§V-D
+,
+§VI-A
+.
+[11]
+C. Zou, E. Zhang, R. Guo, H. Xu, C. He, X. Hu, and L. Zhang
+(2024)
+Accelerating diffusion transformers with dual feature caching
+.
+arXiv preprint arXiv:2412.18911
+.
+Cited by:
+§I
+,
+§I
+,
+§VI-A
+.
+[12]
+Z. Chen, K. Li, Y. Jia, L. Ye, and Y. Ma
+(2025)
+Accelerating diffusion transformer via increment-calibrated caching with channel-aware singular value decomposition
+.
+External Links:
+2505.05829
+,
+Link
+Cited by:
+§I
+.
+[13]
+Z. Yuan, H. Zhang, L. Pu, X. Ning, L. Zhang, T. Zhao, S. Yan, G. Dai, and Y. Wang
+(2024)
+DiTFastattn: attention compression for diffusion transformer models
+.
+In
+The Thirty-eighth Annual Conference on Neural Information Processing Systems
+,
+External Links:
+Link
+Cited by:
+§I
+,
+§VI-A
+.
+[14]
+J. Heo, A. Putra, J. Yoon, S. Yune, H. Lee, J. Kim, and J. Kim
+(2025)
+EXION: exploiting inter-and intra-iteration output sparsity for diffusion models
+.
+In
+2025 IEEE International Symposium on High Performance Computer Architecture (HPCA)
+,
+pp. 324–337
+.
+Cited by:
+§I
+,
+§I
+,
+§II-E
+,
+§V-D
+,
+§VI-A
+.
+[15]
+W. Kong, Y. Hao, Q. Guo, Y. Zhao, X. Song, X. Li, M. Zou, Z. Du, R. Zhang, C. Liu,
+et al.
+(2024)
+Cambricon-d: full-network differential acceleration for diffusion models
+.
+In
+2024 ACM/IEEE 51st Annual International Symposium on Computer Architecture (ISCA)
+,
+pp. 903–914
+.
+Cited by:
+§I
+,
+§I
+,
+§VI-A
+.
+[16]
+S. Kim, H. Lee, W. Cho, M. Park, and W. W. Ro
+(2025)
+Ditto: accelerating diffusion model via temporal value similarity
+.
+arXiv preprint arXiv:2501.11211
+.
+Cited by:
+§I
+,
+§I
+,
+§VI-A
+.
+[17]
+T. J. Ham, S. J. Jung, S. Kim, Y. H. Oh, Y. Park, Y. Song, J. Park, S. Lee, K. Park, J. W. Lee,
+et al.
+(2020)
+Aˆ 3: accelerating attention mechanisms in neural networks with approximation
+.
+In
+2020 IEEE International Symposium on High Performance Computer Architecture (HPCA)
+,
+pp. 328–341
+.
+Cited by:
+§I
+.
+[18]
+H. Wang, Z. Zhang, and S. Han
+(2021)
+Spatten: efficient sparse attention architecture with cascade token and head pruning
+.
+In
+2021 IEEE International Symposium on High-Performance Computer Architecture (HPCA)
+,
+pp. 97–110
+.
+Cited by:
+§I
+.
+[19]
+T. J. Ham, Y. Lee, S. H. Seo, S. Kim, H. Choi, S. J. Jung, and J. W. Lee
+(2021)
+ELSA: hardware-software co-design for efficient, lightweight self-attention mechanism in neural networks
+.
+In
+2021 ACM/IEEE 48th Annual International Symposium on Computer Architecture (ISCA)
+,
+pp. 692–705
+.
+Cited by:
+§I
+.
+[20]
+Y. Qin, Y. Wang, D. Deng, Z. Zhao, X. Yang, L. Liu, S. Wei, Y. Hu, and S. Yin
+(2023)
+Fact: ffn-attention co-optimized transformer architecture with eager correlation prediction
+.
+In
+Proceedings of the 50th Annual International Symposium on Computer Architecture
+,
+pp. 1–14
+.
+Cited by:
+§I
+,
+§II-D
+,
+§II-D
+,
+§III
+.
+[21]
+F. Wimbauer, B. Wu, E. Schoenfeld, X. Dai, J. Hou, Z. He, A. Sanakoyeu, P. Zhang, S. Tsai, J. Kohler,
+et al.
+(2024)
+Cache me if you can: accelerating diffusion models through block caching
+.
+In
+Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition
+,
+pp. 6211–6220
+.
+Cited by:
+§II-C
+,
+§VI-A
+.
+[22]
+H. You, Z. Sun, H. Shi, Z. Yu, Y. Zhao, Y. Zhang, C. Li, B. Li, and Y. Lin
+(2023)
+Vitcod: vision transformer acceleration via dedicated algorithm and accelerator co-design
+.
+In
+2023 IEEE International Symposium on High-Performance Computer Architecture (HPCA)
+,
+pp. 273–286
+.
+Cited by:
+§II-D
+,
+§II-D
+.
+[23]
+L. Lu, Y. Jin, H. Bi, Z. Luo, P. Li, T. Wang, and Y. Liang
+(2021)
+Sanger: a co-design framework for enabling sparse attention using reconfigurable architecture
+.
+In
+MICRO-54: 54th Annual IEEE/ACM International Symposium on Microarchitecture
+,
+pp. 977–991
+.
+Cited by:
+§II-D
+,
+§II-D
+,
+§II-E
+,
+§III
+,
+§VI-B
+.
+[24]
+S. Lee, R. Hwang, J. Park, and M. Rhu
+(2023)
+HAMMER: hardware-friendly approximate computing for self-attention with mean-redistribution and linearization
+.
+IEEE Computer Architecture Letters
+22
+(
+1
+),
+pp. 13–16
+.
+Cited by:
+§II-D
+,
+§II-D
+,
+§III
+.
+[25]
+N. Srivastava, H. Jin, J. Liu, D. Albonesi, and Z. Zhang
+(2020)
+Matraptor: a sparse-sparse matrix multiplication accelerator based on row-wise product
+.
+In
+2020 53rd Annual IEEE/ACM International Symposium on Microarchitecture (MICRO)
+,
+pp. 766–780
+.
+Cited by:
+§II-E
+,
+§IV-B
+,
+§VI-B
+.
+[26]
+G. Zhang, N. Attaluri, J. S. Emer, and D. Sanchez
+(2021)
+Gamma: leveraging gustavson’s algorithm to accelerate sparse matrix multiplication
+.
+In
+Proceedings of the 26th ACM International Conference on Architectural Support for Programming Languages and Operating Systems
+,
+pp. 687–701
+.
+Cited by:
+§II-E
+,
+§IV-B
+,
+§VI-B
+.
+[27]
+S. Pal, J. Beaumont, D. Park, A. Amarnath, S. Feng, C. Chakrabarti, H. Kim, D. Blaauw, T. Mudge, and R. Dreslinski
+(2018)
+Outerspace: an outer product based sparse matrix multiplication accelerator
+.
+In
+2018 IEEE International Symposium on High Performance Computer Architecture (HPCA)
+,
+pp. 724–736
+.
+Cited by:
+§II-E
+,
+§VI-B
+.
+[28]
+E. Qin, A. Samajdar, H. Kwon, V. Nadella, S. Srinivasan, D. Das, B. Kaul, and T. Krishna
+(2020)
+Sigma: a sparse and irregular gemm accelerator with flexible interconnects for dnn training
+.
+In
+2020 IEEE International Symposium on High Performance Computer Architecture (HPCA)
+,
+pp. 58–70
+.
+Cited by:
+§II-E
+,
+§VI-B
+.
+[29]
+A. Parashar, M. Rhu, A. Mukkara, A. Puglielli, R. Venkatesan, B. Khailany, J. Emer, S. W. Keckler, and W. J. Dally
+(2017)
+SCNN: an accelerator for compressed-sparse convolutional neural networks
+.
+ACM SIGARCH computer architecture news
+45
+(
+2
+),
+pp. 27–40
+.
+Cited by:
+§II-E
+.
+[30]
+Y. Yang, J. S. Emer, and D. Sanchez
+(2024)
+Trapezoid: a versatile accelerator for dense and sparse matrix multiplications
+.
+In
+2024 ACM/IEEE 51st Annual International Symposium on Computer Architecture (ISCA)
+,
+pp. 931–945
+.
+Cited by:
+§II-E
+.
+[31]
+A. Krizhevsky, I. Sutskever, and G. E. Hinton
+(2012)
+Imagenet classification with deep convolutional neural networks
+.
+In
+In NeurIPS
+,
+Note:
+5
+Cited by:
+§V-A
+.
+[32]
+PixArt
+(2024)
+PixArt-eval-30k dataset
+.
+Note:
+https://huggingface.co/datasets/PixArt-alpha/PixArt-Eval-30K
+Cited by:
+§V-A
+.
+[33]
+M. Heusel, H. Ramsauer, T. Unterthiner, B. Nessler, and S. Hochreiter
+(2017)
+GANs trained by a two time-scale update rule converge to a local nash equilibrium
+.
+In
+Advances in Neural Information Processing Systems
+,
+Vol.
+30
+.
+Cited by:
+§V-A
+.
+[34]
+J. Hessel, A. Holtzman, M. Forbes, R. L. Bras, and Y. Choi
+(2021)
+ClipScore: a reference-free evaluation metric for image captioning
+.
+arXiv preprint arXiv:2104.08718
+.
+Cited by:
+§V-A
+.
+[35]
+N. Binkert, B. Beckmann, G. Black, S. K. Reinhardt, A. Saidi, A. Basu, J. Hestness, D. R. Hower, T. Krishna, S. Sardashti,
+et al.
+(2011)
+The gem5 simulator
+.
+ACM SIGARCH computer architecture news
+39
+(
+2
+),
+pp. 1–7
+.
+Cited by:
+§V-A
+.
+[36]
+H. Luo, Y. C. Tuğrul, F. N. Bostancı, A. Olgun, A. G. Yağlıkçı, and O. Mutlu
+(2024)
+Ramulator 2.0: a modern, modular, and extensible dram simulator
+.
+IEEE Computer Architecture Letters
+23
+(
+1
+),
+pp. 112–116
+.
+Cited by:
+§V-A
+.
+[37]
+NVIDIA Corporation
+(2022)
+NVIDIA a100 tensor core gpu datasheet
+.
+Note:
+https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/a100/pdf/nvidia-a100-datasheet-nvidia-us-2188504-web.pdf
+Cited by:
+§V-A
+.
+[38]
+Synopsys
+(n.d.)
+Design compiler
+.
+Note:
+https://www.synopsys.com/implementation-and-signoff/rtl-synthesis-test/dc-ultra.html
+Cited by:
+§V-A
+.
+[39]
+M. O’Connor, N. Chatterjee, A. Agrawal, D. Lee, S. W. Keckler, J. Wilson, and W. J. Dally
+(2017)
+Fine-grained dram: energy-efficient dram for extreme bandwidth systems
+.
+In
+MICRO-50: 50th Annual IEEE/ACM International Symposium on Microarchitecture
+,
+pp. 41–54
+.
+Cited by:
+§V-A
+.
+[40]
+R. Balasubramonian, A. B. Kahng, N. Muralimanohar, A. Shafiee, and V. Srinivas
+(2017)
+CACTI 7: new tools for interconnect exploration in innovative off-chip memories
+.
+ACM Transactions on Architecture and Code Optimization (TACO)
+14
+(
+2
+),
+pp. 1–25
+.
+Cited by:
+§V-A
+.
+[41]
+S. Sarangi and B. Baas
+(2021)
+DeepScaleTool: a tool for the accurate estimation of technology scaling in the deep-submicron era
+.
+In
+Proceedings of the 2021 IEEE International Symposium on Circuits and Systems (ISCAS)
+,
+pp. 1–5
+.
+Cited by:
+§V-C
+.
+[42]
+D. Bolya and J. Hoffman
+(2023)
+Token merging for fast stable diffusion
+.
+In
+Proceedings of the IEEE/CVF conference on computer vision and pattern recognition
+,
+pp. 4599–4603
+.
+Cited by:
+§V-D
+.
+[43]
+H. Xi, S. Yang, Y. Zhao, C. Xu, M. Li, X. Li, Y. Lin, H. Cai, J. Zhang, D. Li, J. Chen, I. Stoica, K. Keutzer, and S. Han
+(2025)
+Sparse videogen: accelerating video diffusion transformers with spatial-temporal sparsity
+.
+External Links:
+2502.01776
+,
+Link
+Cited by:
+§VI-A
+.
+[44]
+J. Guo, H. Tang, S. Yang, Z. Zhang, Z. Liu, and S. Han
+(2024)
+Block Sparse Attention
+.
+GitHub
+.
+Note:
+https://github.com/mit-han-lab/Block-Sparse-Attention
+Cited by:
+§VI-A
+.
+[45]
+Z. Zhang, H. Wang, S. Han, and W. J. Dally
+(2020)
+Sparch: efficient architecture for sparse matrix multiplication
+.
+In
+2020 IEEE International Symposium on High Performance Computer Architecture (HPCA)
+,
+pp. 261–274
+.
+Cited by:
+§VI-B
+.
+Jieon Yoon
+(Graduate Student Member, IEEE) received the B.S. degree in Electrical Engineering with a double major in Computer Science from the Korea Advanced Institute of Science and Technology (KAIST), Daejeon, South Korea, in 2023, and the M.S. degree in Electrical Engineering from the same institution in 2025. She is currently pursuing a Ph.D. degree in AI Semiconductor at KAIST. Her research interests include computer architecture and design of domain-specific accelerators.
+Hangyeol Lee
+(Graduate Student Member, IEEE) received his B.S. degree in Electronic Engineering from Hanyang University, Seoul, South Korea, in 2024, and his M.S. degree in Electrical Engineering from Korea Advanced Institute of Science and Technology (KAIST), Daejeon, South Korea, in 2025, where he is currently pursuing a Ph.D. His research interests include computer vision acceleration across the stack, spanning algorithmic/software optimization and software–hardware co-design for efficient model deployment.
+Jaehoon Heo
+received the B.S. degree in electronic engineering from Hanyang University, Seoul, South Korea, in 2020, and the M.S. and Ph.D. degree in electrical engineering from the Korea Advanced Institute of Science and Technology (KAIST), Daejeon, South Korea, in 2022 and 2026, respectively.
+His research interests include low-power system-on-chip (SoC) design, hardware accelerators for machine learning, software–hardware co-design, and energy-efficient digital processors for deep neural network inference and training.
+Joo-Young Kim
+(Senior Member, IEEE) received the B.S., M.S., and Ph. D degrees in electrical engineering from Korea Advanced Institute of Science and Technology (KAIST), Daejeon, South Korea, in 2005, 2007, and 2010, respectively. He is currently an Associate Professor in the School of Electrical Engineering, KAIST, and the Director of the AI Semiconductor Systems Research Center, KAIST. His research interests span various aspects of hardware design, including chip design, computer architecture, domain-specific accelerators, and hardware/software co-design. Before joining KAIST, he was a Hardware Engineering Leader at Microsoft Azure, Redmond, WA, USA, working on hardware acceleration for cloud services such as machine learning, data storage, and networking.
+He founded an AI fabless startup, HyperAccel, in Jan 2023 to build innovative AI processors/solutions for large-language-model(LLM)-based generative AI, making it sustainable for everyone.
+Experimental support, please
+view the build logs
+for errors. Generated by
+L
+A
+T
+E
+xml
+.
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+      support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+      methods listed below:
+Click the "Report Issue"
+(
+)
+button, located in the page header.
+Tip:
+You can select the relevant text first, to include it in your report.
+Our team has already identified
+the following issues
+. We appreciate your time reviewing and reporting rendering errors we
+      may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+      should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+      all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a
+list of packages that need conversion
+, and welcome
+developer contributions
+.
+We gratefully acknowledge support from our
+major funders
+,
+member institutions
+,
+,
+        and all contributors.
+About
+·
+Help
+·
+Contact
+·
+Subscribe
+·
+Copyright
+·
+Privacy
+·
+Accessibility
+·
+Operational Status
+(opens in new tab)

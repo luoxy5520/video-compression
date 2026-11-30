@@ -1,0 +1,2348 @@
+When to Start Denoising? Adaptive Denoising Entry for Generative Video Compression
+Skip to main content
+Report GitHub Issue
+×
+Title:
+Content selection saved. Describe the issue below:
+Description:
+Submit without GitHub
+Submit in GitHub
+Why HTML?
+Report Issue
+Back to Abstract
+Download PDF
+Contents
+Reading mode
+Colour theme
+Abstract
+1
+Introduction
+2
+Related Works
+2.1
+Learned Video Compression
+2.2
+Adaptive Denoising Entry for Low-level Vision
+3
+Methodology
+3.1
+Problem Definition
+3.2
+Proposed Framework Design
+3.3
+Training Strategies
+3.4
+Denoising Entry Analysis
+4
+Experiments
+4.1
+Experimental Settings
+Datasets.
+Baselines and Metrics.
+Implementation Details
+4.2
+Experimental Results
+Quantitative Comparisons.
+Qualitative Comparisons.
+4.3
+Complexity Analysis
+4.4
+Ablation Studies
+5
+Conclusion and Future Work
+References
+License: CC BY 4.0
+arXiv:2611.13620v1 [cs.CV] 10 Nov 2026
+When to Start Denoising?
+Adaptive Denoising Entry for Generative Video Compression
+Zifu Zhang
+Affiliation:
+Beihang University
+Affiliation:
+Alibaba Group
+Yuqiao Li
+Ding Ding
+Shengxi Li
+Mai Xu
+Affiliation:
+Beihang University
+Daowen Li
+Affiliation:
+Alibaba Group
+Kai Li
+Affiliation:
+Alibaba Group
+Ying Chen
+Affiliation:
+HKUST
+Abstract
+Generative video compression offers a promising solution for compressing and reconstructing videos under extremely low bitrate constraints, among which the diffusion-based solutions still achieve the best performance by providing the powerful generative latent prior. However, their effectiveness critically depends on when the compressed latent is introduced into the diffusion process, which directly governs the trade-off between reconstruction fidelity and perceptual realism. To address this limitation, we identify denoising start-timestep selection as a key factor governing this trade-off and formulate it as a geometric optimization problem. Based on this formulation, we propose a novel adaptive diffusion entry method for generative video compression (ADE-GVC), the first timestep-aware generative video compression framework, featuring a lightweight predictor that estimates an adaptive denoising start point from the compressed latent. A temporal adapter further extracts compression-aware conditions and injects them into a pretrained video diffusion model, enabling the reconstruction of videos with both high fidelity and realism. More importantly, we observe a strong quantitative relationship between the predicted timesteps and the distortion between the original and compressed latents, providing empirical support for our optimization formulation. Extensive experiments demonstrate that ADE-GVC achieves the state-of-the-art performance on perceptual metrics and substantially improves reconstruction realism over existing generative video compression methods. Notably, our ADE-GVC achieves an average bitrate savings of 40.99% (on DISTS) and 95.24% (on PSNR) compared to the latest open-source baseline GLC-Video.
+1
+1
+footnotetext:
+Equal contribution.
+†
+Corresponding authors.
+1
+Introduction
+Figure 1
+:
+Illustration of the adaptive denoising entry scheme on MCL-JCV video sequences
+[
+33
+]
+, in which fixed start timestep fails to restore various compression degradations. In contrast, we propose to optimize for adaptive entry timestep that is capable of addressing both fidelity and realism for generative video compression.
+The rapid growth of video data has made efficient video compression increasingly important. Conventional video coding standards, including H.264/AVC
+[
+35
+]
+, H.265/HEVC
+[
+30
+]
+, and H.266/VVC
+[
+2
+]
+, have achieved remarkable coding efficiency. However, further improvements are becoming increasingly difficult, as these traditional hybrid frameworks rely on hand-crafted modules that are optimized separately. With recent advances in deep learning, learned video codecs such as DCVC series
+[
+13
+,
+28
+,
+14
+,
+15
+,
+16
+,
+9
+,
+17
+]
+have opened new avenues for improving compression performance. They jointly optimize the analysis and synthesis transform, entropy models and temporal context mining, introducing advanced spatio-temporal modeling. However, these methods are still predominantly optimized for objective distortion metrics such as mean squared error (MSE), which often produce over-smoothed and blurry frames that compromise visual quality for human vision. This problem is particularly severe at low bitrates, where overly quantized representations will be unable to support high-frequency details and textures.
+In recent years, advances in image and video generation
+[
+31
+]
+have made the generative codec a promising paradigm for perceptual compression especially at low bitrates. A generative codec, due to its ability to leverage the powerful prior knowledge in generative models, can allow for more aggressive coding strategies in rate-distortion optimization. Video compression approaches based on generative adversarial networks (GANs)
+[
+7
+]
+and diffusion models
+[
+29
+]
+have demonstrated remarkable perceptual performance. GAN-based compression methods
+[
+40
+,
+27
+]
+offer relatively low inference complexity but remain limited in compression efficiency due to their insufficient generative capacity, and their adversarial training strategy is often unstable which may introduce temporally inconsistent artifacts. In contrast, diffusion-based methods
+[
+23
+,
+36
+,
+25
+,
+24
+,
+11
+]
+leverage powerful generative priors to substantially improve the perceptual realism of reconstructed videos. However, such improvements often realise at the cost of reconstruction fidelity, as the generated frames may deviate considerably from the original content and even introduce plausible but inaccurate details. Although prior studies
+[
+1
+]
+have established a fundamental trade-off between distortion and perception, existing generative compression methods remain far from approaching the theoretical distortion-perception bound. Therefore, effectively exploiting generative priors while preserving faithful correspondence to the source video remains a critical challenge in low-bitrate video compression.
+To address these limitations, we revisit the distortion–perception trade-off from the perspective of the diffusion denoising entry. Existing methods that leverage pretrained diffusion priors typically start denoising either from pure noise conditioned on the compressed representation
+[
+19
+,
+3
+]
+or from the compressed latent perturbed with a fixed noise level
+[
+20
+,
+25
+]
+. However, the injected noise inevitably disrupts source information and merely enables the usage of pretrained denoising priors. We argue that injecting a fixed noise level is suboptimal because it fails to accommodate variations in compression distortion across video sequences. Therefore, this paper formulates denoising entry selection as a geometric optimization problem and derives a closed-form solution under bounded model fine-tuning capacity. The analysis reveals that the optimal entry timestep decreases monotonically as compression distortion increases, indicating that more severely distorted latents require an earlier entry into the denoising process with a higher level of injected noise. Based on this formulation, we propose a novel
+A
+daptive
+D
+iffusion
+E
+ntry method for
+G
+enerative
+V
+ideo
+C
+ompression (ADE-GVC), the first timestep-aware generative video compression framework. It features a lightweight predictor that estimates an adaptive denoising start point from the compressed latent. Interestingly, the predicted timesteps exhibit a strong quantitative relationship with the distortion evaluated by DISTS
+[
+4
+]
+, empirically validating our theoretical solution. Videos with larger compression-induced distortion consistently select earlier denoising entries, even though the predictor receives no explicit supervision on distortion. Finally, a temporal adapter injects compression-aware conditions into the pretrained VACE
+[
+10
+]
+model, enabling faithful and realistic video reconstruction. As illustrated in Fig.
+1
+, different video sequences favor different discrete denoising entry points. In contrast, our method adaptively selects the optimal entry for each sequence, consistently achieving the best performance across all sequences. Extensive experiments demonstrate that ADE-GVC achieves state-of-the-art performance on perceptual metrics and substantially improves reconstruction realism over existing generative video compression methods. Our contributions are summarized as follows:
+•
+We formulate the distortion–perception trade-off from the perspective of the denoising entry and validate its connection to the widely applied metric empirically.
+•
+We propose the first adaptive diffusion entry method for generative video compression, namely, ADE-GVC, overcoming the limitations of fixed-entry strategies.
+•
+ADE-GVC achieves the state-of-the-art performance, delivering average bitrate savings of 40.99% in terms of DISTS and 95.24% in terms of PSNR over the latest open-source baseline GLC-Video
+[
+27
+]
+.
+2
+Related Works
+2.1
+Learned Video Compression
+Neural video compression (NVC) algorithms
+[
+22
+,
+13
+]
+have advanced rapidly and have in some cases surpassed conventional hybrid codecs in rate-distortion performance. Existing NVC methods are generally categorized based on their mechanism for reducing temporal redundancy, falling into either residual coding or conditional coding paradigms. Residual coding methods
+[
+22
+,
+37
+,
+38
+,
+40
+,
+39
+]
+explicitly encode inter-frame residuals. In contrast, conditional methods
+[
+13
+,
+28
+,
+14
+,
+15
+,
+16
+,
+9
+]
+encode frames conditioned on the temporal context of the reconstructed references. These NVC methods are primarily devoted to optimizing reconstruction fidelity, which leads to excessive blurring of details under low-bitrate conditions.
+Generative video compression
+[
+8
+,
+27
+,
+44
+]
+addresses this limitation by leveraging generative priors and perceptual metrics to produce reconstructions with realistic textures and fine details. Early work
+[
+40
+,
+27
+]
+employed GANs to improve perceptual quality, while more recent methods
+[
+23
+,
+24
+]
+have turned to diffusion and flow-matching models for their stronger generative capability. For instance, GNVC-VD
+[
+25
+]
+has introduced VideoDiT to enhance temporal consistency. Nevertheless, diffusion models require multiple iterative steps, which severely impairs decoding speed. S
+2
+VC
+[
+36
+]
+alleviates this problem by adopting a one-step diffusion model. These methods demonstrate the considerable potential of diffusion models for video compression. However, their use of the fixed timestep schedule for different video sequences may result in insufficient reconstruction fidelity. In contrast, our ADE-GVC adaptively determines the denoising depth of the diffusion model according to the properties of each sequence, thereby achieving better fidelity and realism.
+2.2
+Adaptive Denoising Entry for Low-level Vision
+Although fixed denoising entries are common in generative compression, adaptive strategies have been explored in other low-level vision tasks, including super-resolution, enhancement, dehazing, and artifact removal
+[
+43
+,
+34
+,
+5
+]
+. These methods typically estimate degradation severity or map inputs to explicit noise levels. For example, DMID
+[
+18
+]
+directly estimates the noise strength during noise-distribution transformation, while SODiff
+[
+41
+]
+selects the corresponding timestep according to the JPEG quality factor. TADM
+[
+32
+]
+employs a neural network to estimate the noise level for image rescaling. Similarly, UltraVSR
+[
+21
+]
+combines network-based noise-level estimation with noise scheduling to achieve one-step reconstruction from low-quality to high-quality videos.
+However, compression differs fundamentally from other low-level vision tasks.
+Its degradation is not caused by the external environment but by a compression module, which is an internal distortion source and is jointly optimized within the network.
+Consequently, compression demands substantially higher reconstruction fidelity, rendering existing adaptive methods inapplicable. Existing generative compression methods
+[
+25
+,
+20
+]
+typically adopt a fixed denoising entry by injecting a predefined noise level into the compressed representation. Although this design facilitates joint optimization with the compression network, the fixed noise injection may unnecessarily corrupt the retained source information and thereby limit the reconstruction performance of the diffusion model.
+3
+Methodology
+3.1
+Problem Definition
+Existing generative approaches to low-level vision tasks commonly build upon pretrained diffusion models. These approaches typically fine-tune the generative prior by incorporating degraded observations as conditioning signals and optimizing the resulting framework in an end-to-end manner, thereby improving reconstruction quality. However, these methods overlook the varying generative capabilities at different timesteps and are trained with a fixed timestep. To demystify this, we first formulate timestep selection as a geometric optimization problem, as illustrated in Fig.
+2
+.
+Figure 2
+:
+Theoretical analysis on our adaptive start timestep scheme against the fixed start timestep scheme, from the geometry perspective. The lightblue regions denote the bounded adaptation capacity of the pretrained model. We illustrate two cases, namely, denoising from the low-distortion latent
+𝒙
+c
+\bm{x}_{c}
+and high-distortion latent
+𝒙
+c
+′
+\bm{x}^{\prime}_{c}
+. From the theoretical perspective, we can conclude that a fixed denoising entry cannot accommodate varying distortion levels, whereas our adaptive strategy can.
+Figure 3
+:
+The overall architecture of ADE-GVC consists of a latent compression network (LCN), temporal adaptor (TA), timestep predictor (TP), and video diffusion model. The input video
+𝑽
+g
+\bm{V}_{g}
+is encoded into the clean latent
+𝒙
+1
+\bm{x}_{1}
+, which is compressed by the LCN into
+𝒙
+c
+\bm{x}_{c}
+and a compression-aware feature
+𝒇
+t
+\bm{f}_{t}
+. The TP predicts the denoising entry
+τ
+\tau
+from
+𝒙
+c
+\bm{x}_{c}
+, while the TA converts
+𝒇
+t
+\bm{f}_{t}
+into the visual context
+𝒄
+v
+\bm{c}_{v}
+. Conditioned on
+𝒄
+v
+\bm{c}_{v}
+, the VideoDiT denoises
+𝒙
+τ
+c
+\bm{x}^{c}_{\tau}
+, into
+𝒙
+^
+1
+\hat{\bm{x}}_{1}
+, which is decoded to reconstruct
+𝑽
+^
+1
+\hat{\bm{V}}_{1}
+.
+Since training diffusion models directly in the pixel space is computationally expensive, a VAE is generally employed to encode the original visual data into a compact latent representation:
+𝒙
+1
+=
+ℰ
+⁡
+(
+𝑽
+g
+)
+,
+\bm{x}_{1}=\mathcal{E}(\bm{V}_{g}),
+(1)
+where
+𝑽
+g
+\bm{V}_{g}
+denotes the ground-truth video and
+ℰ
+\mathcal{E}
+is the pretrained vision encoder. The subscript follows the flow-matching convention, where
+t
+=
+0
+t=0
+represents the noise distribution and
+t
+=
+1
+t=1
+represents the clean data distribution.
+For video compression, the compression network (CN) encodes the
+𝒙
+1
+\bm{x}_{1}
+into a compressed representation
+𝒙
+c
+\bm{x}_{c}
+:
+𝒙
+c
+=
+CN
+⁡
+(
+𝒙
+𝟏
+)
+=
+𝒙
+𝟏
++
+𝒆
+,
+\bm{x}_{c}=\mathrm{CN}(\bm{x_{1}})=\bm{x_{1}}+\bm{e},
+(2)
+where
+𝒆
+\bm{e}
+represents the distortion introduced by compression and quantization. Unlike video generation, where flow-matching models traverse the full probability path from Gaussian noise
+𝒙
+0
+∼
+𝒩
+⁡
+(
+𝟎
+,
+𝑰
+)
+\bm{x}_{0}\sim\mathcal{N}(\bm{0},\bm{I})
+, the compressed latent retains rich texture information and provides a more informative initialization. We therefore start denoising at timestep
+τ
+\tau
+, with the corresponding latent
+𝒙
+τ
+c
+\bm{x}^{c}_{\tau}
+defined as follows.
+𝒙
+τ
+c
+=
+τ
+​
+𝒙
+c
++
+(
+1
+−
+τ
+)
+​
+𝒙
+0
+,
+τ
+∈
+(
+0
+,
+1
+)
+.
+\bm{x}^{c}_{\tau}=\tau\bm{x}_{c}+(1-\tau)\bm{x}_{0},\;\tau\in(0,1).
+(3)
+Based on (
+3
+), the denoising trajectory from the compressed initialization
+𝒙
+τ
+c
+\bm{x}^{c}_{\tau}
+to the clean latent
+𝒙
+1
+\bm{x}_{1}
+is defined as:
+𝒙
+t
+c
+=
+t
+−
+τ
+1
+−
+τ
+​
+𝒙
+𝟏
++
+1
+−
+t
+1
+−
+τ
+​
+𝒙
+τ
+c
+,
+t
+∈
+[
+τ
+,
+1
+]
+.
+\bm{x}^{c}_{t}=\frac{t-\tau}{1-\tau}\bm{x_{1}}+\frac{1-t}{1-\tau}\bm{x}^{c}_{\tau},\;t\in[\tau,1].
+(4)
+Differentiating (
+4
+) with respect to
+t
+t
+and substituting Eqs. (
+2
+) and (
+3
+) gives the corresponding target velocity field:
+𝒗
+τ
+=
+𝒙
+1
+−
+𝒙
+0
+−
+τ
+1
+−
+τ
+​
+𝒆
+=
+𝒗
+pre
+−
+𝒗
+ft
+,
+\bm{v}_{\tau}=\bm{x}_{1}-\bm{x}_{0}-\frac{\tau}{1-\tau}\bm{e}=\bm{v}_{\mathrm{pre}}-\bm{v}_{\mathrm{ft}},
+(5)
+where
+𝒗
+ft
+=
+τ
+1
+−
+τ
+​
+𝒆
+\bm{v}_{\mathrm{ft}}=\frac{\tau}{1-\tau}\bm{e}
+is the compression-aware correction required during fine-tuning. A smaller
+∥
+𝒗
+ft
+∥
+\lVert\bm{v}_{\mathrm{ft}}\rVert
+reduces the fine-tuning difficulty and generally improves reconstruction fidelity. However, decreasing
+τ
+\tau
+increases the amount of Gaussian noise introduced into the initial state in (
+3
+), granting the generative prior greater freedom but potentially damaging the fidelity of the reconstructed video. Therefore, an appropriate
+τ
+\tau
+is required to balance reconstruction fidelity
+and realism.
+We formulate timestep selection as maximizing the starting timestep while
+penalizing the required fine-tuning correction. We can apply a Lagrangian relaxation method to derive the best timestep
+τ
+∗
+\tau^{*}
+:
+τ
+∗
+=
+arg
+⁡
+max
+τ
+∈
+[
+0
+,
+1
+]
+​
+[
+τ
+−
+λ
+​
+τ
+1
+−
+τ
+​
+∥
+𝒆
+∥
+]
+=
+1
+−
+λ
+​
+∥
+𝒆
+∥
+,
+\tau^{*}=\underset{\tau\in[0,1]}{\arg\max}\left[\tau-\lambda\frac{\tau}{1-\tau}\lVert\bm{e}\rVert\right]=1-\sqrt{\lambda\lVert\bm{e}\rVert},
+(6)
+where
+λ
+\lambda
+controls the trade-off between retaining realism and reducing the fine-tuning difficulty. This result shows that
+τ
+∗
+\tau^{*}
+decreases monotonically with the distortion
+∥
+𝒆
+∥
+\lVert\bm{e}\rVert
+, which means more severely distorted inputs require an earlier denoising entry. If the maximum compression-aware correction achievable through fine-tuning is approximated by a constant
+ϵ
+\epsilon
+, the constraint becomes:
+τ
+1
+−
+τ
+​
+∥
+𝒆
+∥
+≤
+ϵ
+.
+\frac{\tau}{1-\tau}\lVert\bm{e}\rVert\leq\epsilon.
+(7)
+The feasible solution for
+τ
+\tau
+can then be derived in another closed form as:
+τ
+∗
+=
+ϵ
+ϵ
++
+‖
+𝒆
+‖
+.
+\tau^{*}=\frac{\epsilon}{\epsilon+||\bm{e}||}\;.
+(8)
+The fine-tuned flow model then denoises the compressed representation into a high-quality latent
+𝒙
+^
+1
+\hat{\bm{x}}_{1}
+that achieves both high fidelity and realism.
+𝒙
+^
+1
+=
+𝒙
+τ
+∗
+c
++
+∫
+τ
+∗
+1
+𝒗
+θ
+​
+(
+𝒙
+t
+)
+​
+𝑑
+t
+.
+\hat{\bm{x}}_{1}=\bm{x}_{\tau^{*}}^{c}+\int^{1}_{\tau^{*}}\bm{v}_{\theta}(\bm{x}_{t})dt\;.
+(9)
+3.2
+Proposed Framework Design
+The overall architecture of our network is illustrated in Fig.
+3
+, which mainly consists of a latent compression network (LCN), temporal adaptor (TA), timestep predictor (TP) and video diffusion modules. Based on the pre-trained Wan2.1-VACE generative model
+[
+10
+]
+, our framework utilizes its VAE encoder to derive the clean latent representation
+𝒙
+1
+\bm{x}_{1}
+. We adapt the DCVC-RT
+[
+9
+]
+architecture into our LCN tailored for latent-space feature coding. For I-frames, an intra-frame compression module composed of depthwise convolutions and residual blocks ensures faithful reconstruction. For P-frames, an implicit temporal modeling scheme extracts temporal context via a streamlined feature extractor. By concatenating this context with the current latent along the channel dimension, the encoder-decoder jointly reduces spatio-temporal redundancy, ultimately yielding the reconstructed latent
+𝒙
+c
+\bm{x}_{c}
+and the feature
+𝒇
+t
+\bm{f}_{t}
+:
+[
+𝒙
+c
+,
+𝒇
+t
+]
+=
+LCN
+⁡
+(
+𝒙
+1
+)
+.
+[\bm{x}_{c},\bm{f}_{t}]=\mathrm{LCN}(\bm{x}_{1}).
+(10)
+To predict the optimal denoising start-timestep, we design a lightweight
+TP
+\mathrm{TP}
+based on the reconstructed latent
+𝒙
+c
+\bm{x}_{c}
+. Specifically,
+𝒙
+c
+\bm{x}_{c}
+is first aggregated into a fixed-size feature vector via spatial adaptive pooling, ensuring flexibility across arbitrary input resolutions. The pooled representation is then processed through linear layers followed by a sigmoid activation function
+σ
+⁡
+(
+⋅
+)
+\sigma(\cdot)
+, which maps the output into the range
+[
+0
+,
+1
+]
+[0,1]
+. The predicted timestep
+τ
+\tau
+is linearly scaled into a predefined search interval
+[
+τ
+min
+,
+τ
+max
+]
+[\tau_{\min},\tau_{\max}]
+:
+τ
+=
+τ
+min
++
+(
+τ
+max
+−
+τ
+min
+)
+​
+σ
+​
+(
+TP
+⁡
+(
+𝒙
+c
+)
+)
+.
+\tau=\tau_{\min}+(\tau_{\max}-\tau_{\min})\sigma(\mathrm{TP}(\bm{x}_{c})).
+(11)
+Subsequently, we obtain the initial denoising state
+𝒙
+τ
+c
+\bm{x}^{c}_{\tau}
+based on the predicted timestep
+τ
+\tau
+according to (
+3
+).
+More importantly, the compression-aware feature
+𝒇
+t
+\bm{f}_{t}
+is processed by a TA, consisting of 2D spatial and 3D temporal convolutional residual blocks, to boost feature capability and extract richer visual context:
+𝒄
+v
+=
+TA
+⁡
+(
+𝒇
+t
+)
+.
+\bm{c}_{v}=\mathrm{TA}(\bm{f}_{t}).
+(12)
+The extracted visual context
+𝒄
+v
+\bm{c}_{v}
+is then injected into the DiT through the VACE module as a condition to guide the network in predicting the velocity field
+𝒗
+θ
+\bm{v}_{\theta}
+at each timestep
+t
+t
+:
+𝒗
+θ
+=
+DiT
+⁡
+(
+𝒙
+τ
+c
+|
+VACE
+⁡
+(
+𝒄
+v
+)
+,
+t
+)
+.
+{\bm{v}}_{\theta}=\mathrm{DiT}(\bm{x}^{c}_{\tau}|\mathrm{VACE}(\bm{c}_{v}),t)\;.
+(13)
+Finally, the denoised latent
+𝒙
+^
+1
+\hat{\bm{x}}_{1}
+is reconstructed based on (
+9
+), which is then passed through the pre-trained VAE decoder
+𝒟
+⁡
+(
+⋅
+)
+\mathcal{D}(\cdot)
+to yield the final compressed video
+𝑽
+^
+1
+\hat{\bm{V}}_{1}
+:
+𝑽
+^
+1
+=
+𝒟
+⁡
+(
+𝒙
+^
+1
+)
+.
+\hat{\bm{V}}_{1}=\mathcal{D}(\hat{\bm{x}}_{1}).
+(14)
+3.3
+Training Strategies
+The compressed distribution is initially far from the pretrained flow manifold, and the predictor can change the denoising trajectory before the refinement model learns a meaningful correction field. We therefore use three progressive stages. We first predefine a fixed denoising start timestep
+τ
+0
+\tau_{0}
+and jointly train the compression network and VACE module. To align the denoised output with the clean latent and accurately adapt the velocity field of the flow model, we employ the following latent-space loss function in the first stage:
+ℒ
+l
+=
+R
+⁡
+(
+𝒚
+^
+)
++
+λ
+1
+​
+∥
+𝒙
+^
+1
+−
+𝒙
+1
+∥
+2
+2
++
+𝔼
+t
+,
+𝒙
+c
+τ
+0
+​
+∥
+𝒗
+θ
+−
+𝒗
+τ
+0
+∥
+2
+2
+,
+\mathcal{L}_{l}=R(\hat{\bm{y}})+\lambda_{1}\lVert\hat{\bm{x}}_{1}-\bm{x}_{1}\rVert^{2}_{2}+\mathbb{E}_{t,\bm{x}_{c}^{\tau_{0}}}\lVert\bm{v}_{\theta}-\bm{v}_{\tau_{0}}\rVert^{2}_{2}\;,
+(15)
+where
+𝒚
+^
+=
+g
+a
+​
+(
+𝒙
+1
+)
+\hat{\bm{y}}=g_{a}(\bm{x}_{1})
+denotes the quantized representation produced by the compression encoder and is used to estimate the bitrate
+R
+⁡
+(
+𝒚
+^
+)
+R(\hat{\bm{y}})
+. The target velocity
+𝒗
+τ
+0
+\bm{v}_{\tau_{0}}
+is computed according to (
+5
+) and the coefficient
+λ
+1
+\lambda_{1}
+balances the rate and reconstruction terms. During training, we gradually decrease
+λ
+1
+\lambda_{1}
+over successive iterations to prevent an excessively low initial bitrate from destabilizing the denoising network.
+Subsequently, we fine-tune the entire framework in the pixel space to further improve its end-to-end reconstruction capability. The pixel-level loss function is defined as
+ℒ
+p
+=
+R
+⁡
+(
+𝒚
+^
+)
+\displaystyle\mathcal{L}_{p}=R(\hat{\bm{y}})
++
+λ
+2
+​
+(
+∥
+𝒙
+^
+1
+−
+𝒙
+1
+∥
+2
+2
++
+∥
+𝒙
+c
+−
+𝒙
+1
+∥
+2
+2
+CLOSE
+\displaystyle+\lambda_{2}(\lVert\hat{\bm{x}}_{1}-\bm{x}_{1}\rVert^{2}_{2}+\lVert{\bm{x}}_{c}-\bm{x}_{1}\rVert^{2}_{2}
+(16)
+OPEN
++
+∥
+𝑽
+^
+1
+−
+𝑽
+g
+∥
+2
+2
++
+0.1
+​
+ℒ
+LPIPS
+​
+(
+𝑽
+^
+1
+,
+𝑽
+g
+)
+)
+,
+\displaystyle+\lVert\hat{\bm{V}}_{1}-\bm{V}_{g}\rVert^{2}_{2}+0.1\mathcal{L}_{\mathrm{LPIPS}}(\hat{\bm{V}}_{1},\bm{V}_{g}))\;,
+where the first two distortion terms enforce latent-space consistency for the denoised and compressed representations while the remaining two promote the fidelity and perceptual realism of the reconstructed videos. The coefficient
+λ
+2
+\lambda_{2}
+controls the trade-off between bitrate and reconstruction quality.
+Finally, we introduce the timestep predictor for joint training to obtain the adaptive denoising entry timestep. Its parameters are initialized such that the initial prediction equals the predefined timestep
+τ
+0
+\tau_{0}
+, ensuring a smooth transition and stable optimization. The predicted timestep is constrained to the interval
+[
+τ
+min
+,
+τ
+max
+]
+[\tau_{\min},\tau_{\max}]
+centered at
+τ
+0
+\tau_{0}
+. We then continue optimizing the entire framework using (
+16
+) to obtain the final timestep-adaptive model.
+3.4
+Denoising Entry Analysis
+The trained ADE-GVC acquires the ability to predict the denoising start timestep.
+According to (
+8
+), the optimal
+τ
+\tau
+decreases monotonically with the latent distortion
+∥
+𝒆
+∥
+\lVert\bm{e}\rVert
+. To validate this relationship, we measure the distortion between
+𝒙
+c
+\bm{x}_{c}
+and
+𝒙
+1
+\bm{x}_{1}
+using latent-space MSE and various quality metrics between the directly decoded video
+𝑽
+c
+\bm{V}_{c}
+and the ground truth
+𝑽
+g
+\bm{V}_{g}
+. These metrics include the pixel-level metrics PSNR, SSIM, and MS-SSIM, the perceptual metrics LPIPS and DISTS, the distribution-level metric FID, and the no-reference metrics NIQE and CLIPIQA. Since
+𝒙
+c
+\bm{x}_{c}
+is derived from
+V
+g
+V_{g}
+,
+τ
+\tau
+may also be affected by the intrinsic characteristics of the source video. We therefore additionally examine brightness, contrast, entropy, Laplacian variance, color richness, edge density, high-frequency energy, sharpness, and compressed bitrate. These attributes characterize the visual complexity and information content of the source video. We calculate the Pearson correlation coefficient between each factor and the predicted denoising start timestep
+τ
+\tau
+. The top ten factors with the largest absolute correlation coefficients are reported in Fig.
+4
+.
+Figure 4
+:
+Pearson correlations between the predicted denoising start timestep
+τ
+\tau
+and different distortion or content-related factors. DISTS exhibits the strongest negative correlation with
+τ
+\tau
+, whereas intrinsic source-video attributes show substantially weaker correlations.
+The results show that DISTS exhibits the strongest correlation with
+τ
+\tau
+, achieving a coefficient of
+−
+0.84
+-0.84
+. We therefore use the decoded-domain DISTS distance
+ρ
+e
+\rho_{e}
+as an observable proxy for the latent compression distortion
+∥
+𝒆
+∥
+\lVert\bm{e}\rVert
+:
+ρ
+e
+=
+DISTS
+⁡
+(
+V
+g
+,
+𝒟
+⁡
+(
+𝒙
+c
+)
+)
+→
+∥
+𝒆
+∥
+.
+\rho_{e}=\mathrm{DISTS}\!\left(V_{g},\mathcal{D}(\bm{x}_{c})\right)\rightarrow\lVert\bm{e}\rVert.
+(17)
+In contrast, intrinsic video attributes and coding parameters exhibit much weaker correlations with
+τ
+\tau
+, indicating that the denoising entry is determined primarily by compression-induced distortion rather than source-video content.
+Figure 5
+:
+(a) Distortion evolution pipeline through the proposed framework. (b) Distortion triangle in terms of the DISTS metric, which exhibits the strongest correlations with the predicted denoising start timestep. (c) Relationship between the predicted
+τ
+\tau
+and the distortion
+ρ
+e
+\rho_{e}
+. The strong negative correlation indicates that
+τ
+\tau
+varies inversely with
+ρ
+e
+\rho_{e}
+, indicating that more severely distorted videos require an earlier denoising start timestep.
+To further investigate the relationship between
+ρ
+e
+\rho_{e}
+and the predicted denoising entry, we construct a distortion triangle based on
+ρ
+e
+\rho_{e}
+, as illustrated in Fig.
+5
+. Specifically, DISTS is employed to quantify the perceptual distortion introduced at each stage of the framework, including compression and subsequent generative reconstruction. We then visualize the relationship between the compression-induced distortion
+ρ
+e
+\rho_{e}
+and the predicted timestep
+τ
+\tau
+. From Fig.
+5
+, a strong negative correlation is observed, indicating that videos with larger compression distortion tend to select an earlier denoising entry. Samples satisfying
+τ
+=
+τ
+max
+\tau=\tau_{\max}
+are excluded from the correlation analysis because their predictions are saturated at the upper boundary and therefore do not accurately reflect the underlying distortion-dependent variation in
+τ
+\tau
+. This result empirically supports the relationship derived in (
+8
+).
+4
+Experiments
+4.1
+Experimental Settings
+Datasets.
+Following
+[
+12
+]
+, we construct our training dataset from the Pexels dataset. We retain videos with high aesthetic and clarity scores, durations longer than 10 seconds, resulting in approximately 480K high-quality training videos. For evaluation, we conduct all experiments on widely used
+benchmarks, including HEVC Class B
+[
+6
+]
+, UVG
+[
+26
+]
+, and MCL-JCV
+[
+33
+]
+datasets.
+Figure 6
+:
+Quantitative comparisons with the state-of-the-art methods in terms of perceptual metrics (namely, LPIPS and DISTS) and supervised pixel-level metrics (namely, PSNR) on the HEVC-B, UVG, and MCL-JCV datasets.
+Baselines and Metrics.
+We compare ADE-GVC with the conventional codec VTM-17.0
+[
+2
+]
+, learned neural codecs DCVC-FM
+[
+16
+]
+and DCVC-RT
+[
+9
+]
+, and generative methods PLVC
+[
+40
+]
+, GLC-Video
+[
+27
+]
+, GNVC-VD
+[
+25
+]
+, and S
+2
+VC
+[
+36
+]
+. We evaluate the first 96 frames of each test sequence after conversion to the RGB color space. For closed-source methods such as GNVC-VD and S
+2
+VC, we digitize the quantitative results from the rate-distortion curves reported in their papers. The bitrate is measured in bits per pixel (Bpp), while distortion is evaluated in terms of both reconstruction fidelity and perceptual quality. Specifically, we use PSNR to measure fidelity and LPIPS
+[
+42
+]
+and DISTS
+[
+4
+]
+to assess perceptual quality.
+Implementation Details
+We use Wan2.1
+[
+31
+]
+as the pre-trained video diffusion backbone and incorporate conditioning adapter blocks following the design of VACE
+[
+10
+]
+. For training, in the first stage, we set
+τ
+0
+\tau_{0}
+to 0.7 and initialize
+λ
+1
+\lambda_{1}
+to 1024, halving it every 10K iterations. We train for 50K iterations with a batch size of 8, where each sample contains 13 frames. In the second stage, we train four bitrate models using
+λ
+2
+∈
+{
+0.5
+,
+1
+,
+2
+,
+3
+}
+\lambda_{2}\in\{0.5,1,2,3\}
+for 100K iterations. The batch size is reduced to 4, each sample contains 25 frames, and the number of sampling steps is set to 5. In the third stage, we train the timestep predictor for 100K iterations and constrain its output to
+τ
+∈
+[
+0.65
+,
+0.75
+]
+\tau\in[0.65,0.75]
+to ensure stable optimization. During inference, each 96-frame sequence is divided into four groups of
+{
+25
+,
+25
+,
+25
+,
+21
+}
+\{25,25,25,21\}
+frames. All experiments are conducted on NVIDIA H20 GPUs.
+4.2
+Experimental Results
+Quantitative Comparisons.
+We quantitatively evaluated the rate-distortion performance of ADE-GVC on the HEVC Class B
+[
+6
+]
+, UVG
+[
+26
+]
+, and MCL-JCV
+[
+33
+]
+datasets. As shown in Fig.
+6
+, ADE-GVC consistently outperforms existing methods in both perceptual metrics and also substantially improves PSNR over other generative codecs. Using S
+2
+VC
+[
+36
+]
+as anchor, Table
+1
+shows that ADE-GVC achieves average BD-rate savings of
+62.97
+%
+62.97\%
+and
+51.97
+%
+51.97\%
+in LPIPS and DISTS, significantly outperforming all competing methods. Compared with the recent open-source GLC-Video
+[
+27
+]
+, it further reduces the BD-rate by
+21.54
+%
+21.54\%
+,
+40.99
+%
+40.99\%
+, and
+95.24
+%
+95.24\%
+in LPIPS, DISTS, and PSNR, demonstrating a favorable balance between perceptual quality and reconstruction fidelity.
+Method/Metrics
+HEVC-B
+UVG
+MCL-JCV
+LPIPS
+DISTS
+LPIPS
+DISTS
+LPIPS
+DISTS
+VVC
++248.8
++195.6
++442.6
++390.8
++348.7
++364.7
+DCVC-FM
++248.2
++542.1
++371.9
++804.0
++375.9
++688.4
+DCVC-RT
++277.1
++568.7
++392.7
++801.4
++409.8
++740.0
+S
+2
+VC
+0.0
+0.0
+0.0
+0.0
+0.0
+0.0
+GLC-Video
+-52.0
+-13.4
+-61.54
+-42.9
+-51.7
+-23.0
+GNVC-VD
+-62.0
+-47.3
+-54.9
+-45.6
+-54.0
+-36.9
+Ours
+-67.3
+-56.4
+-67.4
+-59.2
+-54.2
+-40.3
+Table 1
+:
+BD-Rate (%) comparisons by anchoring S
+2
+VC on three datasets. Bold values indicate the best results.
+Figure 7
+:
+Qualitative comparisons on a single frame in terms of representative VVC, PLVC, GLC-Video and our ADE-GVC methods. We also report the Bpp/DISTS metrics to quantify compression efficiency.
+Qualitative Comparisons.
+Fig.
+7
+presents a visual comparison of the reconstructed frames produced by the proposed method and the competing algorithms, with particular attention paid to textual and textured regions. The reconstruction produced by the conventional codec VTM-17.0 exhibits substantial over-smoothing, resulting in the loss of fine wall textures and blurred structural boundaries. Although existing generative video codecs improve perceptual realism, they remain prone to hallucinated or structurally inconsistent details. Specifically, PLVC introduces noticeable artifacts around the text, while GLC-Video severely distorts its global structure and reduces its readability. In contrast, ADE-GVC effectively avoids both the over-smoothing of conventional coding and the structural artifacts of existing generative methods, faithfully recovering delicate wall textures while preserving sharp, complete, and recognizable text boundaries. Fig.
+8
+further demonstrates the temporal stability of ADE-GVC. For objects undergoing complex motion, even at extremely low bitrates, ADE-GVC largely avoids the temporally inconsistent textures and artifacts that are commonly introduced by other generative methods.
+Figure 8
+:
+Qualitative comparisons for temporal consistency in terms of representative PLVC, GLC-Video and our ADE-GVC methods. We also report the Bpp/DISTS metrics to quantify compression efficiency.
+Optimization
+Baseline
++Parallelism
++Compile
++DiT-bf16
+Enc. Time(s)
+0.306
+0.078
+0.078
+0.078
+Dec. Time (s)
+4.341
+1.163
+1.133
+0.831
+Speedups
+1
+×
+\times
+3.74
+×
+\times
+3.84
+×
+\times
+5.11
+×
+\times
+Table 2
+:
+Complexity cumulative optimization for 1920x1080 video sequences, with runtime averaged over 96 frames.
+4.3
+Complexity Analysis
+Generative models are computationally intensive for high-resolution video reconstruction. To improve time efficiency, we progressively apply three optimization strategies, as shown in Table
+2
+. The baseline is evaluated in FP32 on a single NVIDIA H20 GPU. Since the clips are processed independently, we distribute them for parallel inference, reducing the total coding time from 4.647s to 1.241s and achieving a
+3.74
+×
+3.74\times
+speedup. Applying Torch compile function further reduces the decoding time to 1.133s per frame. Finally, BF16 inference for the DiT and VACE modules decreases the decoding time to 0.831s with negligible impact on reconstruction quality. Together, these optimizations achieve an overall speedup of
+5.11
+×
+5.11\times
+at 1080p resolution.
+4.4
+Ablation Studies
+We investigate the effects of progressive training and timestep selection in Table
+3
+. Stage I, trained solely in the latent domain using (
+15
+), serves as the anchor. Stage II additionally applies the pixel-domain loss function in (
+16
+) with a fixed starting timestep of
+0.7
+0.7
+, substantially improving both fidelity and perceptual quality. Stage III introduces adaptive timestep prediction within the interval defined by (
+11
+). With a wide range of
+[
+0.60
+,
+0.90
+]
+[0.60,0.90]
+(Stage III-Wide), the predicted
+τ
+\tau
+values concentrate near
+0.90
+0.90
+, shortening the generative refinement trajectory and yielding limited gains. Restricting the range to
+[
+0.65
+,
+0.75
+]
+[0.65,0.75]
+achieves a better balance between latent fidelity and generative refinement. Our final model consistently performs best, achieving BD-rate savings of up to
+40.52
+%
+40.52\%
+on HEVC-B and
+44.09
+%
+44.09\%
+on UVG with DISTS.
+Method/BD-BR
+HEVC-B
+UVG
+LPIPS
+DISTS
+PSNR
+LPIPS
+DISTS
+PSNR
+Stage I
++0.0
++0.0
++0.0
++0.0
++0.0
++0.0
+Stage II
+-29.82
+-33.65
+-28.59
+-30.27
+-39.49
+-29.87
+Stage III-Wide
+-31.71
+-33.62
+-30.44
+-39.68
+-40.92
+-29.80
+Stage III-Ours
+-36.53
+-40.52
+-32.86
+-44.48
+-44.09
+-33.89
+Table 3
+:
+Ablation study on the progressive training of our ADE-GVC on two datasets, evaluated by the LPIPS, DISTS, and PSNR metrics. Bold values indicate the best results.
+5
+Conclusion and Future Work
+We presented ADE-GVC, a timestep-aware generative video compression framework that adaptively selects the denoising entry from the compressed latent. We formulated denoising entry selection as a geometric optimization problem under bounded fine-tuning capacity and showed that the optimal entry timestep decreases monotonically with the compression distortion. Therefore the fixed entry cannot accommodate the varying distortion levels of different video sequences. By combining a lightweight timestep predictor with compression-aware conditioning, ADE-GVC achieves a favorable balance between reconstruction fidelity and perceptual realism. Experiments demonstrate state-of-the-art performance and validate the relationship between the predicted timestep and DISTS. This work primarily investigates the selection of the denoising entry, while the number of sampling steps remains fixed across video sequences. Future work will jointly adapt the denoising entry and sampling steps to further improve reconstruction quality and inference efficiency. More broadly speaking, we believe that the denoising entry is an important yet overlooked design dimension for diffusion-based method, and that our analysis may also benefit generative image compression and other fidelity-critical low-level vision tasks.
+References
+[1]
+Y. Blau and T. Michaeli
+(2018)
+The perception-distortion tradeoff
+.
+In
+2018 IEEE/CVF Conference on Computer Vision and Pattern Recognition
+,
+Vol.
+,
+pp. 6228–6237
+.
+External Links:
+Document
+Cited by:
+§1
+.
+[2]
+B. Bross, Y. Wang, Y. Ye, S. Liu, J. Chen, G. Sullivan, and J. Ohm
+(2021)
+Overview of the versatile video coding (VVC) standard and its applications
+.
+IEEE Transactions on Circuits and Systems for Video Technology
+31
+(
+10
+),
+pp. 3736–3764
+.
+Cited by:
+§1
+,
+§4.1
+.
+[3]
+D. Ding, D. Li, Y. Chen, Y. Gao, R. Dong, K. Li, and L. Li
+(2026)
+Controllable generative video compression
+.
+arXiv preprint arXiv:2604.06655
+.
+Cited by:
+§1
+.
+[4]
+K. Ding, K. Ma, S. Wang, and E. P. Simoncelli
+(2022)
+Image quality assessment: unifying structure and texture similarity
+.
+IEEE Transactions on Pattern Analysis and Machine Intelligence
+44
+(
+5
+),
+pp. 2567–2581
+.
+External Links:
+Document
+Cited by:
+§1
+,
+§4.1
+.
+[5]
+J. Duan, G. Ma, X. Jiang, W. Xu, P. Yang, and X. Zhao
+(2026)
+Beyond fixed inference: quantitative flow matching for adaptive image denoising
+.
+External Links:
+2604.02392
+,
+Link
+Cited by:
+§2.2
+.
+[6]
+D. Flynn, K. Sharman, and C. Rosewarne
+(2014)
+Common test conditions and software reference configurations for hevc range extensions, document jctvc-n1006
+.
+Technical report
+Vol.
+16
+,
+Joint Collaborative Team Video Coding ITU-T SG
+.
+Cited by:
+§4.1
+,
+§4.2
+.
+[7]
+I. Goodfellow, J. Pouget-Abadie, M. Mirza, B. Xu, D. Warde-Farley, S. Ozair, A. Courville, and Y. Bengio
+(2020)
+Generative adversarial networks
+.
+Communications of the ACM
+63
+(
+11
+),
+pp. 139–144
+.
+Cited by:
+§1
+.
+[8]
+Z. Guo, Z. Jia, J. Li, X. Zhang, B. Li, and Y. Lu
+(2025)
+Generative latent video compression
+.
+External Links:
+2510.09987
+,
+Link
+Cited by:
+§2.1
+.
+[9]
+Z. Jia, B. Li, J. Li, W. Xie, L. Qi, H. Li, and Y. Lu
+(2025)
+Towards practical real-time neural video compression
+.
+In
+IEEE/CVF Conference on Computer Vision and Pattern Recognition,
+CVPR 2025, Nashville, TN, USA, June 11-25, 2024
+,
+Cited by:
+§1
+,
+§2.1
+,
+§3.2
+,
+§4.1
+.
+[10]
+Z. Jiang, Z. Han, C. Mao, J. Zhang, Y. Pan, and Y. Liu
+(2025)
+VACE: all-in-one video creation and editing
+.
+In
+Proceedings of the IEEE/CVF International Conference on Computer Vision
+,
+pp. 17191–17202
+.
+Cited by:
+§1
+,
+§3.2
+,
+§4.1
+.
+[11]
+D. Li, D. Ding, Z. Zhang, K. Li, and Y. Chen
+(2026)
+Generative video compression based on hierarchical referencing
+.
+arXiv preprint arXiv:2608.11618
+.
+Cited by:
+§1
+.
+[12]
+D. Li, R. Dong, Y. Chen, K. Li, D. Ding, and L. Li
+(2026)
+ProGVC: progressive-based generative video compression via auto-regressive context modeling
+.
+arXiv preprint arXiv:2603.17546
+.
+Cited by:
+§4.1
+.
+[13]
+J. Li, B. Li, and Y. Lu
+(2021)
+Deep contextual video compression
+.
+Advances in Neural Information Processing Systems
+34
+.
+Cited by:
+§1
+,
+§2.1
+.
+[14]
+J. Li, B. Li, and Y. Lu
+(2022)
+Hybrid spatial-temporal entropy modelling for neural video compression
+.
+In
+Proceedings of the 30th ACM International Conference on Multimedia
+,
+Cited by:
+§1
+,
+§2.1
+.
+[15]
+J. Li, B. Li, and Y. Lu
+(2023)
+Neural video compression with diverse contexts
+.
+In
+IEEE/CVF Conference on Computer Vision and Pattern Recognition,
+CVPR 2023, Vancouver, Canada, June 18-22, 2023
+,
+Cited by:
+§1
+,
+§2.1
+.
+[16]
+J. Li, B. Li, and Y. Lu
+(2024)
+Neural video compression with feature modulation
+.
+In
+IEEE/CVF Conference on Computer Vision and Pattern Recognition,
+CVPR 2024, Seattle, WA, USA, June 17-21, 2024
+,
+Cited by:
+§1
+,
+§2.1
+,
+§4.1
+.
+[17]
+J. Li, W. Xie, Z. Jia, B. Li, Z. Guo, X. Zhang, and Y. Lu
+(2026)
+Ultra-fast neural video compression
+.
+In
+IEEE/CVF Conference on Computer Vision and Pattern Recognition,
+CVPR 2026, Denver, CO, USA, June 3-7, 2026
+,
+Cited by:
+§1
+.
+[18]
+T. Li, H. Feng, L. Wang, Z. Xiong, and H. Huang
+(2024)
+Stimulating the diffusion model for image denoising via adaptive embedding and ensembling
+.
+In
+IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI)
+,
+pp. 8240–8257
+.
+Cited by:
+§2.2
+.
+[19]
+Z. Li, Y. Zhou, H. Wei, C. Ge, and J. Jiang
+(2024)
+Towards extreme image compression with latent feature guidance and diffusion prior
+.
+IEEE Transactions on Circuits and Systems for Video Technology
+.
+Cited by:
+§1
+.
+[20]
+Z. Li, Y. Zhou, H. Wei, C. Ge, and A. Mian
+(2025)
+RDEIC: accelerating diffusion-based extreme image compression with relay residual diffusion
+.
+IEEE Transactions on Circuits and Systems for Video Technology
+.
+Cited by:
+§1
+,
+§2.2
+.
+[21]
+Y. Liu, J. Pan, Y. Li, Q. Dong, C. Zhu, Y. Guo, and F. Wang
+(2025)
+UltraVSR: achieving ultra-realistic video super-resolution with efficient one-step diffusion space
+.
+In
+Proceedings of the 33rd ACM International Conference on Multimedia
+,
+MM ’25
+,
+New York, NY, USA
+,
+pp. 7785–7794
+.
+External Links:
+ISBN 9798400720352
+,
+Link
+,
+Document
+Cited by:
+§2.2
+.
+[22]
+G. Lu, W. Ouyang, D. Xu, X. Zhang, C. Cai, and Z. Gao
+(2019)
+DVC: an end-to-end deep video compression framework
+.
+In
+2019 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+,
+Vol.
+,
+pp. 10998–11007
+.
+External Links:
+Document
+Cited by:
+§2.1
+.
+[23]
+W. Ma and Z. Chen
+(2025)
+Diffusion-based perceptual neural video compression with temporal diffusion information reuse
+.
+ACM Trans. Multimedia Comput. Commun. Appl.
+21
+(
+12
+).
+External Links:
+ISSN 1551-6857
+,
+Link
+,
+Document
+Cited by:
+§1
+,
+§2.1
+.
+[24]
+W. Ma and Z. Chen
+(2025)
+DiffVC-osd: one-step diffusion-based perceptual neural video compression framework
+.
+In
+2025 International Conference on Visual Communications and Image Processing (VCIP)
+,
+Vol.
+,
+pp. 1–5
+.
+External Links:
+Document
+Cited by:
+§1
+,
+§2.1
+.
+[25]
+Q. Mao, H. Cheng, T. Yang, L. Jin, and S. Ma
+(2026)
+Generative neural video compression via video diffusion prior
+.
+In
+Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+,
+pp. 43239–43248
+.
+Cited by:
+§1
+,
+§1
+,
+§2.1
+,
+§2.2
+,
+§4.1
+.
+[26]
+A. Mercat, M. Viitanen, and J. Vanne
+(2020)
+UVG dataset: 50/120fps 4k sequences for video codec analysis and development
+.
+In
+Proceedings of the 11th ACM Multimedia Systems Conference
+,
+MMSys ’20
+,
+New York, NY, USA
+,
+pp. 297–302
+.
+External Links:
+ISBN 9781450368452
+,
+Link
+,
+Document
+Cited by:
+§4.1
+,
+§4.2
+.
+[27]
+L. Qi, Z. Jia, J. Li, B. Li, H. Li, and Y. Lu
+(2025)
+Generative latent coding for ultra-low bitrate image and video compression
+.
+IEEE Transactions on Circuits and Systems for Video Technology
+35
+(
+10
+),
+pp. 10500–10515
+.
+External Links:
+Document
+Cited by:
+3rd item
+,
+§1
+,
+§2.1
+,
+§4.1
+,
+§4.2
+.
+[28]
+X. Sheng, J. Li, B. Li, L. Li, D. Liu, and Y. Lu
+(2022)
+Temporal context mining for learned video compression
+.
+IEEE Transactions on Multimedia
+.
+Cited by:
+§1
+,
+§2.1
+.
+[29]
+J. Song, C. Meng, and S. Ermon
+(2021)
+Denoising diffusion implicit models
+.
+In
+International Conference on Learning Representations
+,
+Cited by:
+§1
+.
+[30]
+G. Sullivan, J. Ohm, W. Han, and T. Wiegand
+(2012)
+Overview of the high efficiency video coding (hevc) standard
+.
+IEEE Transactions on Circuits and Systems for Video Technology
+22
+(
+12
+),
+pp. 1649–1668
+.
+Cited by:
+§1
+.
+[31]
+T. Wan, A. Wang, B. Ai, B. Wen, C. Mao, C. Xie, D. Chen, F. Yu, H. Zhao, J. Yang, J. Zeng, J. Wang, J. Zhang, J. Zhou, J. Wang, J. Chen, K. Zhu, K. Zhao, K. Yan, L. Huang, M. Feng, N. Zhang, P. Li, P. Wu, R. Chu, R. Feng, S. Zhang, S. Sun, T. Fang, T. Wang, T. Gui, T. Weng, T. Shen, W. Lin, W. Wang, W. Wang, W. Zhou, W. Wang, W. Shen, W. Yu, X. Shi, X. Huang, X. Xu, Y. Kou, Y. Lv, Y. Li, Y. Liu, Y. Wang, Y. Zhang, Y. Huang, Y. Li, Y. Wu, Y. Liu, Y. Pan, Y. Zheng, Y. Hong, Y. Shi, Y. Feng, Z. Jiang, Z. Han, Z. Wu, and Z. Liu
+(2025)
+Wan: open and advanced large-scale video generative models
+.
+arXiv preprint arXiv:2503.20314
+.
+Cited by:
+§1
+,
+§4.1
+.
+[32]
+C. Wang, Z. Hu, W. Sun, and Z. Chen
+(2025)
+Timestep-aware diffusion model for extreme image rescaling
+.
+In
+Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)
+,
+pp. 15594–15603
+.
+Cited by:
+§2.2
+.
+[33]
+H. Wang, W. Gan, S. Hu, J. Y. Lin, L. Jin, L. Song, P. Wang, I. Katsavounidis, A. Aaron, and C.-C. J. Kuo
+(2016)
+MCL-jcv: a jnd-based h.264/avc video quality assessment dataset
+.
+In
+2016 IEEE International Conference on Image Processing (ICIP)
+,
+Vol.
+,
+pp. 1509–1513
+.
+External Links:
+Document
+Cited by:
+Figure 1
+,
+Figure 1
+,
+§4.1
+,
+§4.2
+.
+[34]
+J. Wang, Q. Fan, Q. Zhang, H. Liu, Y. Yu, J. Chen, and W. Ren
+(2024)
+Hero-sr: one-step diffusion for super-resolution with human perception priors
+.
+External Links:
+2412.07152
+,
+Link
+Cited by:
+§2.2
+.
+[35]
+T. Wiegand, G. J. Sullivan, G. Bjontegaard, and A. Luthra
+(2003)
+Overview of the h. 264/avc video coding standard
+.
+IEEE Transactions on Circuits and Systems for Video Technology
+13
+(
+7
+),
+pp. 560–576
+.
+Cited by:
+§1
+.
+[36]
+N. Xue, Z. Jia, J. Li, B. Li, Z. Zheng, Y. Zhang, and Y. Lu
+(2026)
+Single-step diffusion-based video coding with semantic-temporal guidance
+.
+In
+Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+,
+pp. 9752–9761
+.
+Cited by:
+§1
+,
+§2.1
+,
+§4.1
+,
+§4.2
+.
+[37]
+R. Yang, F. Mentzer, L. Van Gool, and R. Timofte
+(2020)
+Learning for video compression with hierarchical quality and recurrent enhancement
+.
+In
+Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+,
+Cited by:
+§2.1
+.
+[38]
+R. Yang, F. Mentzer, L. Van Gool, and R. Timofte
+(2021)
+Learning for video compression with recurrent auto-encoder and recurrent probability model
+.
+IEEE Journal of Selected Topics in Signal Processing
+15
+(
+2
+),
+pp. 388–401
+.
+Cited by:
+§2.1
+.
+[39]
+R. Yang, R. Timofte, and L. Van Gool
+(2022)
+Advancing learned video compression with in-loop frame prediction
+.
+IEEE Transactions on Circuits and Systems for Video Technology
+.
+Cited by:
+§2.1
+.
+[40]
+R. Yang, R. Timofte, and L. Van Gool
+(2022)
+Perceptual video compression with recurrent conditional gan
+.
+In
+Processings of the International Joint Conference on Artificial Intelligence (IJCAI)
+,
+Cited by:
+§1
+,
+§2.1
+,
+§2.1
+,
+§4.1
+.
+[41]
+T. Yang, J. Gong, J. Guo, W. Li, Y. Guo, and Y. Zhang
+(2026)
+SODiff: semantic-oriented diffusion model for jpeg compression artifacts removal
+.
+Proceedings of the AAAI Conference on Artificial Intelligence
+40
+,
+pp. 11739–11747
+.
+External Links:
+Document
+Cited by:
+§2.2
+.
+[42]
+R. Zhang, P. Isola, A. A. Efros, E. Shechtman, and O. Wang
+(2018)
+The unreasonable effectiveness of deep features as a perceptual metric
+.
+In
+2018 IEEE/CVF Conference on Computer Vision and Pattern Recognition
+,
+Vol.
+,
+pp. 586–595
+.
+External Links:
+Document
+Cited by:
+§4.1
+.
+[43]
+R. Zhang, P. Yan, Z. Zhang, Y. Chang, H. Chen, and Z. Jin
+(2025)
+RPD-diff: region-adaptive physics-guided diffusion model for visibility enhancement under dense and non-uniform haze
+.
+External Links:
+2508.16956
+,
+Link
+Cited by:
+§2.2
+.
+[44]
+Z. Zheng, Z. Jia, N. Xue, J. Li, B. Li, Z. Guo, X. Zhang, Z. Chen, H. Li, and Y. Lu
+(2026)
+Generative video compression with one-dimensional latent representation
+.
+In
+Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+,
+pp. 41256–41265
+.
+Cited by:
+§2.1
+.
+Experimental support, please
+view the build logs
+for errors. Generated by
+L
+A
+T
+E
+xml
+.
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+      support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+      methods listed below:
+Click the "Report Issue"
+(
+)
+button, located in the page header.
+Tip:
+You can select the relevant text first, to include it in your report.
+Our team has already identified
+the following issues
+. We appreciate your time reviewing and reporting rendering errors we
+      may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+      should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+      all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a
+list of packages that need conversion
+, and welcome
+developer contributions
+.
+We gratefully acknowledge support from our
+major funders
+,
+member institutions
+,
+,
+        and all contributors.
+About
+·
+Help
+·
+Contact
+·
+Subscribe
+·
+Copyright
+·
+Privacy
+·
+Accessibility
+·
+Operational Status
+(opens in new tab)

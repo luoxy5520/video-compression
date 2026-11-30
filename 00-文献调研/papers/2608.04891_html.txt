@@ -1,0 +1,2269 @@
+GVC-RT: Towards Real-Time Generative Video Compression at Ultra-Low Bitrates
+Skip to main content
+Report GitHub Issue
+×
+Title:
+Content selection saved. Describe the issue below:
+Description:
+Submit without GitHub
+Submit in GitHub
+Why HTML?
+Report Issue
+Back to Abstract
+Download PDF
+Contents
+Reading mode
+Colour theme
+Abstract.
+1
+Introduction
+2
+Related Work and Background
+2.1
+Generative Video Compression
+2.2
+Real-Time Neural Video Coding
+3
+The Proposed GVC-RT
+3.1
+Motivation and Bottleneck Analysis
+3.2
+Framework of GVC-RT
+3.3
+Asymmetric Generation-Aware Encoder
+3.4
+Soft LFQ for Generative Space Alignment
+3.5
+Lightweight De-tokenizer with Latent-to-Image Distillation
+4
+Progressive Training of GVC-RT
+4.1
+Stage I: Asymmetric LFQ-AE Adaptation
+4.2
+Stage II: Direct LFQ Latent Distribution Learning
+4.3
+Stage III: Joint Fine-tuning
+5
+Perception-Driven Asymmetric Latent Supervision
+6
+Experimental Results
+6.1
+Implementation Details
+6.2
+Comparison Results
+7
+Conclusion
+Acknowledgements
+References
+License: CC BY 4.0
+arXiv:2608.04891v1 [eess.SP] 05 Aug 2026
+\correspondingauthor
+GVC-RT: Towards Real-Time Generative Video Compression at Ultra-Low Bitrates
+DOI:
+10.1145/3767308.3836357
+Conference:
+Proceedings of the 34th ACM International Conference on Multimedia; November 10–14, 2026; Rio de Janeiro, Brazil
+Proceedings of the 34th ACM International Conference on Multimedia (MM ’26), November 10–14, 2026, Rio de Janeiro, Brazil
+ISBN:
+979-8-4007-2213-4/2026/11
+CCS:
+Computing methodologies Reconstruction
+CCS:
+Computing methodologies Computer vision problems
+Tianjian Dang
+Note:
+Tianjian Dang and Sixian Wang contributed equally to this work and share first authorship.
+email:
+dtj@bupt.edu.cn
+Affiliation:
+Beijing University of Posts and Telecommunications
+,
+Beijing
+,
+China
+,
+Sixian Wang
+email:
+sxwang@sjtu.edu.cn
+Affiliation:
+Shanghai Jiao Tong University
+,
+Shanghai
+,
+China
+,
+Lei Luo
+email:
+luolei@cqupt.edu.cn
+Affiliation:
+Chongqing University of Posts and Telecommunications
+,
+Chongqing
+,
+China
+,
+Guo Lu
+email:
+luguo2014@sjtu.edu.cn
+Affiliation:
+Shanghai Jiao Tong University
+,
+Shanghai
+,
+China
+and
+Jincheng Dai
+email:
+daijincheng@bupt.edu.cn
+Affiliation:
+Beijing University of Posts and Telecommunications
+,
+Beijing
+,
+China
+© cc
+Abstract.
+Recent generative video codecs (GVCs) have achieved impressive reconstruction fidelity at ultra-low bitrates (< 0.02 bits per pixel) by compressing the tokens from generative tokenizers. However, existing GVCs generally require considerable computation time and model complexity, which hinder their deployment on compute-limited devices and in real-time applications. To bridge this gap, we systematically identify the computational bottlenecks and propose GVC-RT, which redesigns the generative latent coding framework to realize real-time video coding without sacrificing compression performance. Specifically, built on a pretrained lookup-free quantization (LFQ) tokenizer, GVC-RT adopts an asymmetric architecture that directly learns to match the LFQ latent distribution, while generative-space alignment is enforced via a regularization loss term only during training. In this manner, we bypass heavy tokenization and entirely remove the complex feature-alignment process at inference time. Moreover, we further introduce a lightweight de-tokenizer architecture to resolve the final latency bottleneck during decoding. Experimental results demonstrate that GVC-RT outperforms the previous SOTA model, GLC-Video, with average BD-rate savings of 12.4% and 48.8% in terms of DISTS and LPIPS, while achieving encoding/decoding speeds of 123.1/55.1 fps for 1080p video. The code is at
+https://github.com/semcomm/GVC-RT
+.
+Keywords:
+Neural Video Compression, Generative Video Compression, Real-Time Processing, Ultra-Low Bitrate
+†
+†
+cc-license:
+by
+1.
+Introduction
+A comparison of traditional, neural, and generative video codecs by LPIPS and DISTS BD-Rate, 1080p encoding and decoding speed, computation, and model size. GVC-RT combines strongly negative perceptual BD-Rates with real-time speed on RTX 3090 and RTX 4090 GPUs.
+Figure 1
+.
+Coding efficiency and runtime comparison. BD-Rate is evaluated on the 1080p UVG dataset using VTM-17.0 as the anchor. Here, “*
+n
+” indicates that the reported encoding/decoding speed is amortized over a temporal window of
+n
+n
+frames; “–” indicates that the metric is not applicable to this type of codec; and “N/A” means that the code and data are not provided in the original publication.
+A comparison of traditional, neural, and generative video codecs by LPIPS and DISTS BD-Rate, 1080p encoding and decoding speed, computation, and model size. GVC-RT combines strongly negative perceptual BD-Rates with real-time speed on RTX 3090 and RTX 4090 GPUs.
+The exponential growth of visual data poses persistent challenges for bandwidth and storage, driving an ever-increasing demand for highly efficient video compression.
+As the performance gains of traditional handcrafted codecs gradually saturate, neural video compression (NVC) has emerged as a promising alternative.
+By leveraging data-driven spatial-temporal modeling, recent NVC methods
+(
+Lu et al., 2019
+;
+Li et al., 2021
+;
+Li et al., 2023
+;
+Hu et al., 2021
+;
+Li et al., 2024
+;
+Lu et al., 2024
+;
+Jia et al., 2025
+)
+have achieved continuous advances in rate-distortion (RD) performance.
+Notably, practical neural codecs like DCVC-RT
+(
+Jia et al., 2025
+)
+outperform the latest traditional standard H.266/VVC
+(
+Bross et al., 2021
+)
+while maintaining real-time processing speeds.
+However, superior RD performance does not inherently guarantee high visual quality
+(
+Qi et al., 2025
+)
+.
+The widely used distortion objectives (e.g., MSE and MS-SSIM
+(
+Wang et al., 2003
+)
+) correlate weakly with human perception.
+This discrepancy becomes particularly pronounced at ultra-low bitrates (typically < 0.02 bits per pixel), where RD-optimized codecs suffer from severe perceptual degradations such as blocking artifacts and oversmoothed textures, leading to a sharp decline in quality of experience (QoE).
+To preserve perceptual quality under extreme compression, recent research has turned to generative video compression (GVC).
+By incorporating powerful generative priors and optimizing for perceptual objectives, GVC methods
+(
+Qi et al., 2025
+;
+Li et al., 2026
+;
+Mao et al., 2026
+;
+Xue et al., 2026
+;
+Ma and Chen, 2025a
+;
+Ma and Chen, 2026
+)
+have demonstrated the capability to synthesize realistic textures and preserve high-fidelity details at ultra-low bitrates.
+However, their success is largely attributed to the adoption of complex pretrained encoders and powerful diffusion or transformer decoders
+(
+Qi et al., 2025
+;
+Li et al., 2026
+;
+Mao et al., 2026
+;
+Xue et al., 2026
+;
+Ma and Chen, 2025a
+)
+, which incur massive computational overhead and severe latency, hindering deployment on compute-limited devices and in real-time applications.
+Specifically, existing methods typically follow a generative latent coding (GLC) paradigm
+(
+Qi et al., 2025
+)
+, relying on heavy generative tokenizers to transform the coding space into a generative latent space aligned with human perception, so that token compression distortions can be effectively compensated at the receiver with the help of pretrained or finetuned generative priors (e.g., diffusion models).
+Despite achieving superior rate-distortion-perception (RDP) performance, this paradigm necessitates computationally expensive tokenization and complex feature alignment during inference
+(
+Li et al., 2026
+;
+Mao et al., 2026
+;
+Xue et al., 2026
+;
+Ma and Chen, 2025a
+)
+.
+In contrast to MSE-optimized codecs such as DCVC-RT
+(
+Jia et al., 2025
+)
+that readily support real-time processing, current GVCs remain far from practical deployment.
+To bridge this gap, we propose a novel real-time generative compression framework named GVC-RT, which systematically redesigns the GLC pipeline to realize real-time video coding without sacrificing perceptual performance.
+We first analyze the module-wise latency breakdown of the standard GLC paradigm and identify three primary inference bottlenecks: heavy tokenization, complex feature alignment, and costly de-tokenization.
+To eliminate these bottlenecks, we streamline the pipeline through a threefold strategy.
+First, inspired by
+(
+Zhang et al., 2026
+)
+, we adopt an asymmetric architecture that bypasses explicit tokenization, instead employing the lightweight DCVC-RT encoder
+(
+Jia et al., 2025
+)
+to directly learn to extract the information essential for downstream generation.
+Second, to resolve the feature alignment bottleneck, we train the compression network to reconstruct discrete tokens by minimizing the cosine distance to the codewords of the pretrained lookup-free quantization (LFQ) tokenizer
+(
+Mentzer et al., 2024
+;
+Yu et al., 2024
+;
+Luo et al., 2024
+)
+. This generative space alignment is applied only during training, which bypasses complex alignment modules at inference time.
+Third, we distill the original LFQ de-tokenizer into a lightweight variant, which resolves the final latency bottleneck for real-time decoding.
+Benefiting from these structural innovations, GVC-RT achieves a favorable balance among coding speed, compression efficiency, and reconstruction fidelity.
+As shown in Fig.
+1
+, it supports real-time 1080p compression on a single consumer-grade NVIDIA RTX 4090 GPU, achieving 123.1 fps for encoding and 55.1 fps for decoding.
+Meanwhile, compared with concurrent works
+(
+Li et al., 2026
+;
+Mao et al., 2026
+;
+Xue et al., 2026
+;
+Ma and Chen, 2026
+)
+, GVC-RT maintains highly competitive perceptual quality.
+Notably, relative to DiffVC-RT
+(
+Ma and Chen, 2026
+)
+, which is also designed for real-time deployment, GVC-RT runs substantially faster even without using multi-frame parallel decoding strategy
+(
+Ma and Chen, 2026
+)
+, while delivering better rate-distortion-perception performance.
+To the best of our knowledge, GVC-RT represents an early step toward practical real-time deployment of generative codecs on consumer-grade hardware.
+In summary, the main contributions of this paper are as follows:
+•
+We propose a novel generative video compression framework, termed GVC-RT, for practical real-time ultra-low bitrate coding. Motivated by the inefficiency of existing generative latent coding pipelines, the proposed framework eliminates the heavy inference-time tokenization and complex generative alignment modules at the encoder side by directly learning generative-aware compression with a lightweight DCVC-RT-based encoder.
+•
+We further redesign the decoding pipeline for efficient real-time generation. Specifically, GVC-RT shifts the generative-space alignment entirely to training through LFQ codeword supervision, and replaces the original heavy de-tokenizer with a distilled lightweight variant, thereby substantially reducing decoding latency while preserving the perceptual benefits of generative priors.
+•
+Extensive experiments show that GVC-RT achieves a strong balance among perceptual quality, reconstruction fidelity, and coding efficiency at ultra-low bitrates. In particular, it enables real-time 1080p compression on a single consumer-grade RTX 4090 GPU at 123.1 fps encoding and 55.1 fps decoding, while maintaining highly competitive rate-distortion-perception performance compared with existing generative codecs.
+2.
+Related Work and Background
+Side-by-side diagrams of the GVC-OSD and GVC-RT pipelines. The redesigned GVC-RT pipeline removes inference-time tokenization and complex alignment, trains a generation-oriented encoder with soft LFQ alignment, and replaces the original de-tokenizer with a distilled lightweight version.
+Figure 2
+.
+Framework redesign. Left: a GVC with one-step diffusion (GVC-OSD) built on the GLC paradigm. Right: our proposed GVC-RT framework. To enhance efficiency, we establish a generation-oriented encoder, utilize the soft LFQ for latent alignment, and distill an efficient de-tokenizer.
+Side-by-side diagrams of the GVC-OSD and GVC-RT pipelines. The redesigned GVC-RT pipeline removes inference-time tokenization and complex alignment, trains a generation-oriented encoder with soft LFQ alignment, and replaces the original de-tokenizer with a distilled lightweight version.
+2.1.
+Generative Video Compression
+Neural video compression (NVC) achieves competitive RD performance against traditional standards by leveraging non-linear transforms and end-to-end RD optimization. Early explorations, pioneered by DVC
+(
+Lu et al., 2019
+)
+, primarily relied on optical flow estimation and residual coding architectures.
+Subsequent works
+(
+Li et al., 2021
+;
+Lu et al., 2024
+;
+Li et al., 2024
+)
+have explored conditional coding by mining diverse spatial-temporal contexts, further improving RD performance.
+While these MSE-optimized NVCs excel at regular bitrates, they tend to produce overly smoothed reconstructions at ultra-low bitrates, where the available bits are insufficient to maintain pixel-level fidelity.
+To overcome this limitation, leveraging generative priors to synthesize realistic textures and mitigate artifacts becomes a natural strategy. Early efforts such as PLVC
+(
+Yang et al., 2022
+)
+explored adversarial training for this purpose. More recently, the generative latent coding (GLC) paradigm
+(
+Qi et al., 2025
+)
+has emerged as the dominant approach, achieving high-fidelity reconstruction by compressing discrete tokens extracted via pretrained generative tokenizers. To further push the perceptual upper bound, diffusion models
+(
+Ho et al., 2020
+)
+have been incorporated into the compression pipeline as generative decoders.
+However, while recent methods
+(
+Li et al., 2026
+;
+Xue et al., 2026
+;
+Ma and Chen, 2026
+)
+adopt one-step generation to bypass the iterative denoising latency, the overall framework is still bottlenecked by heavy tokenizers and large decoders, preventing real-time processing.
+2.2.
+Real-Time Neural Video Coding
+As discussed, accelerating generative video compression remains highly challenging due to the substantial computational overhead of the generation modules. To address real-time constraints, valuable insights can be drawn from existing acceleration efforts in neural video codecs. Specifically, DCVC-RT
+(
+Jia et al., 2025
+)
+establishes an efficient structural paradigm by operating exclusively on a single low-resolution latent representation alongside implicit temporal modeling. By mitigating operational complexity (e.g., frequent memory access), it achieves exceptional real-time efficiency. More directly related to our work, the concurrent DiffVC-RT
+(
+Ma and Chen, 2026
+)
+explores real-time generative coding. However, its real-time capability relies heavily on high-end professional accelerators (e.g., NVIDIA H800 GPUs) to execute the computationally expensive denoising processes. Furthermore, its use of multi-frame parallel decoding inherently introduces a fixed structural delay of several frames, precluding its use in low-latency settings.
+As a result, achieving real-time generative coding under ultra-low bitrate conditions remains largely unexplored, mainly due to the inherent computational overhead of generative models.
+Figure 3
+.
+Inference latency of the individual modules in GVC-OSD and GVC-RT.
+A module-by-module latency comparison showing that GVC-RT reduces or removes the dominant tokenization, feature-alignment, and de-tokenization costs of GVC-OSD.
+3.
+The Proposed GVC-RT
+Figure 4
+.
+Framework overview. DC Block, Q, AE and AD represent depth-wise convolution block
+(
+Chollet, 2017
+)
+, quantization, arithmetic encoder and decoder, respectively. The structures of the Latent Adapter and De-tokenizer are shown in detail.
+The GVC-RT encoder-decoder architecture and training connections, including depth-wise convolution blocks, quantization, arithmetic coding, temporal context, the latent adapter, and the lightweight de-tokenizer. Insets detail the latent-adapter and de-tokenizer layers.
+3.1.
+Motivation and Bottleneck Analysis
+While GVCs achieve superior perceptual quality at ultra-low bitrates, their computational overhead remains a critical barrier to real-time deployment. Existing SOTA GVCs, including accelerated one-step diffusion models
+(
+Ma and Chen, 2025b
+;
+Li et al., 2026
+;
+Xue et al., 2026
+)
+, typically adapt to the GLC paradigm
+(
+Qi et al., 2025
+)
+.
+To quantitatively investigate real-time GVC deployment, we construct a representative baseline, GVC-OSD. For fair evaluation, we adopt the DCVC-RT latent codec
+(
+Jia et al., 2025
+)
+for latent compression and standard tokenizer and de-tokenizer architectures, together with a latent-alignment diffusion model implemented using Diffusers
+(
+von Platen et al., 2022
+)
+. Module-wise latency profiling on an RTX 4090 GPU (Fig.
+3
+) reveals three critical bottlenecks:
+Heavy Tokenization:
+Explicitly mapping input frames into a generative latent space consumes the majority of encoding time.
+Complex Generative Alignment:
+Forcing compressed features to align with generative priors at the decoder side introduces substantial latency.
+Costly De-Tokenization:
+The final spatial reconstruction via heavily parameterized decoders accounts for the most significant portion of the decoding latency.
+To overcome these bottlenecks, GVC-RT systematically redesigns the encoding, alignment, and decoding stages to achieve real-time efficiency without compromising generative performance.
+3.2.
+Framework of GVC-RT
+As illustrated in Fig.
+4
+, given an input frame
+x
+t
+∈
+ℝ
+h
+×
+w
+×
+3
+x_{t}\in\mathbb{R}^{h\times w\times 3}
+at time step
+t
+t
+and the temporal context feature
+F
+t
+−
+1
+F_{t-1}
+extracted from the last decoded frame, our asymmetric encoder
+E
+⁡
+(
+⋅
+,
+⋅
+)
+E(\cdot,\cdot)
+, adapted from the DCVC-RT encoder
+(
+Jia et al., 2025
+)
+, maps the current frame into a latent representation
+y
+t
+y_{t}
+as formulated in Eq. (
+1
+):
+(1)
+y
+t
+=
+E
+⁡
+(
+x
+t
+,
+F
+t
+−
+1
+)
+y_{t}=E(x_{t},F_{t-1})
+The latent
+y
+t
+y_{t}
+is then quantized into
+y
+^
+t
+\hat{y}_{t}
+and entropy-coded with a learned probabilistic model into the bitstream.
+On the decoder side, the reconstructed latent
+y
+^
+t
+\hat{y}_{t}
+is first decoded into the frame feature
+f
+^
+t
+\hat{f}_{t}
+by the feature decoder
+D
+F
+​
+(
+⋅
+,
+⋅
+)
+D_{F}(\cdot,\cdot)
+from the DCVC-RT decoder
+(
+Jia et al., 2025
+)
+, using the temporal context feature
+F
+t
+−
+1
+F_{t-1}
+as shown in Eq. (
+2
+):
+(2)
+f
+^
+t
+=
+D
+F
+​
+(
+y
+^
+t
+,
+F
+t
+−
+1
+)
+\hat{f}_{t}=D_{F}(\hat{y}_{t},F_{t-1})
+The feature extractor then extracts the temporal context feature
+F
+t
+F_{t}
+for the next frame.
+The latent adapter then transforms
+f
+^
+t
+\hat{f}_{t}
+into the aligned latent
+l
+^
+t
+\hat{l}_{t}
+. The reconstructed frame
+x
+^
+t
+\hat{x}_{t}
+is generated by the de-tokenizer
+D
+T
+​
+(
+⋅
+)
+D_{T}(\cdot)
+in Eq. (
+3
+):
+(3)
+x
+^
+t
+=
+D
+T
+​
+(
+l
+^
+t
+)
+\hat{x}_{t}=D_{T}(\hat{l}_{t})
+This pipeline integrates a real-time NVC backbone
+(
+Jia et al., 2025
+)
+with a lightweight de-tokenizer, achieving perceptually faithful and real-time inference under extreme compression.
+Figure 5
+.
+Comparison of hard quantization and soft alignment of LFQ. The hard quantization leads to severe temporal flickering artifacts due to sign flips, while the soft alignment mitigates it by learning the continuous latent.
+Video-frame crops and latent trajectories compare hard LFQ quantization with soft LFQ alignment. Hard sign changes produce visible temporal flicker, whereas continuous soft alignment yields stable reconstructed content.
+3.3.
+Asymmetric Generation-Aware Encoder
+To eliminate the latency introduced by explicit tokenization at the encoder side, we propose an asymmetric, generation-aware encoding architecture. In GLC pipelines
+(
+Qi et al., 2025
+;
+Xue et al., 2026
+)
+, the input frame is typically processed by a heavy tokenizer, mapping the image into a high-dimensional generative latent space, followed by a compression network to reduce spatial redundancy.
+Inspired by recent findings in generative image coding
+(
+Zhang et al., 2026
+)
+, we utilize the lightweight encoder from DCVC-RT
+(
+Jia et al., 2025
+)
+to implicitly learn to extract the information required for downstream generative reconstruction, bypassing the explicit tokenization step entirely.
+By offloading the burden of generative space projection entirely to the decoder (details in Sec.
+3.4
+), this asymmetric design reduces the encoding complexity. Concurrently, driven by the end-to-end generative supervision,
+E
+⁡
+(
+⋅
+,
+⋅
+)
+E(\cdot,\cdot)
+learns to optimally preserve the semantic and textural priors necessary for the subsequent high-realism synthesis.
+3.4.
+Soft LFQ for Generative Space Alignment
+As discussed in Sec.
+3.1
+, relying on explicit generative alignment diffusion at the decoder side introduces significant latency. Since our asymmetric encoder extracts features without explicit tokenization, the decompressed latents at the decoder side must be aligned with a generative space to ensure high-realism synthesis. To achieve real-time decoding, we propose shifting the burden of latent alignment entirely from the inference phase to the training phase via a soft regularization strategy.
+However, as illustrated in Fig.
+5
+, the hard-quantized discrete tokens
+l
+t
+​
+q
+l_{tq}
+introduce temporal inconsistencies in the video domain. Slight inter-frame variations cause lossy-compressed values in
+l
+t
+l_{t}
+near the zero boundary to oscillate, leading to abrupt sign flips in
+l
+t
+​
+q
+l_{tq}
+and severe temporal flickering artifacts.
+To retain the capacity of LFQ while maintaining temporal stability, we propose a Soft Alignment mechanism. The decompressed latent
+l
+^
+t
+\hat{l}_{t}
+directly learns the distribution of
+l
+t
+l_{t}
+, rather than the binary tokens
+l
+t
+​
+q
+l_{tq}
+, through the loss in Eq. (
+4
+):
+(4)
+ℒ
+c
+​
+o
+​
+s
+​
+(
+l
+^
+t
+,
+l
+t
+)
+,
+\mathcal{L}_{cos}(\hat{l}_{t},l_{t}),
+where
+ℒ
+c
+​
+o
+​
+s
+​
+(
+⋅
+,
+⋅
+)
+\mathcal{L}_{cos}(\cdot,\cdot)
+measures the cosine similarity between the reconstructed latent
+l
+^
+t
+\hat{l}_{t}
+and the original latent
+l
+t
+l_{t}
+.
+Because the magnitude of
+l
+t
+l_{t}
+inherently maintains structural confidence, this continuous regression provides smooth temporal transitions, completely avoiding the hard boundary. Crucially, by enforcing this soft alignment with the regularization loss
+ℒ
+c
+​
+o
+​
+s
+\mathcal{L}_{cos}
+during training, our network naturally projects the latent
+l
+^
+t
+\hat{l}_{t}
+into the LFQ generative manifold. This zero-cost inference-time alignment eliminates the need for computationally expensive alignment diffusion at the decoder side.
+Figure 6
+.
+Left: visualization by t-SNE for comparing the latent distribution. Right: the impact of further compression of the latent space on frame generation.
+On the left, t-SNE plots compare the learned coding latents with the target LFQ latent distribution. On the right, reconstructed frame examples illustrate how further latent compression affects generated visual details.
+3.5.
+Lightweight De-tokenizer with Latent-to-Image Distillation
+Even after eliminating explicit tokenization and inference-time alignment, the costly de-tokenizer remains the final bottleneck for real-time decoding. To resolve this, we redesign the spatial reconstruction stage by replacing the computationally expensive LFQ de-tokenizer with a highly efficient variant.
+Architecturally, inspired by
+(
+Jia et al., 2025
+)
+, we shift the computational burden to a
+1
+/
+8
+1/8
+downsampled latent space and replace standard ResBlocks with hardware-friendly depth-wise separable convolutions.
+However, significantly reducing network parameters inevitably compromises generative capacity. To maintain high-realism synthesis, we propose a latent-to-image distillation strategy. Instead of unstable end-to-end training from scratch, we freeze the pre-trained heavy LFQ tokenizer as the teacher. Given the LFQ codeword, our lightweight student de-tokenizer learns to reconstruct the image from the teacher-provided latent representation. This latent-to-image mapping effectively transfers the rich generative capabilities to our real-time decoder, ultimately overcoming the latency bottlenecks shown in Fig.
+3
+.
+4.
+Progressive Training of GVC-RT
+To ensure training stability and performance, we introduce a progressive three-stage training strategy.
+4.1.
+Stage I: Asymmetric LFQ-AE Adaptation
+In the initial stage, we aim to train the lightweight de-tokenizer proposed in Sec.
+3.5
+. Direct end-to-end training of a lightweight generator from scratch is notoriously unstable. Therefore, we build upon the pre-trained LFQ-AE
+(
+Luo et al., 2024
+)
+to perform latent-to-image distillation.
+Specifically, we freeze the heavy pre-trained LFQ encoder to provide a stable, highly structured continuous latent space
+l
+t
+l_{t}
+. To maintain feature consistency, our training objective
+ℒ
+Stage I
+\mathcal{L}_{\text{Stage I}}
+follows the original LFQ’s pre-training scheme and combines a reconstruction-perceptual loss with an adversarial loss, as defined in Eq. (
+5
+):
+(5)
+ℒ
+Stage I
+=
+ℒ
+r
+​
+e
+​
+c
++
+w
+a
+​
+d
+​
+v
+⋅
+ℒ
+a
+​
+d
+​
+v
+\mathcal{L}_{\text{Stage I}}=\mathcal{L}_{rec}+w_{adv}\cdot\mathcal{L}_{adv}
+where
+w
+a
+​
+d
+​
+v
+w_{adv}
+is the weight assigned to the Patch-GAN adversarial loss
+(
+Isola et al., 2017
+)
+ℒ
+a
+​
+d
+​
+v
+\mathcal{L}_{adv}
+. The reconstruction-perceptual loss
+ℒ
+r
+​
+e
+​
+c
+\mathcal{L}_{rec}
+combines pixel-level and perceptual constraints, as shown in Eq. (
+6
+):
+(6)
+ℒ
+r
+​
+e
+​
+c
+=
+‖
+x
+−
+x
+^
+‖
+1
++
+ℒ
+L
+​
+P
+​
+I
+​
+P
+​
+S
+​
+(
+x
+,
+x
+^
+)
+\mathcal{L}_{rec}=\|x-\hat{x}\|_{1}+\mathcal{L}_{LPIPS}(x,\hat{x})
+Here,
+ℒ
+L
+​
+P
+​
+I
+​
+P
+​
+S
+\mathcal{L}_{LPIPS}
+represents the perceptual loss computed using LPIPS
+(
+Zhang et al., 2018
+)
+, which leverages VGG features
+(
+Simonyan and Zisserman, 2015
+)
+to measure perceptual similarity. Additionally, the latent space provided by the frozen pre-trained encoder significantly reduces training costs while ensuring optimization stability.
+4.2.
+Stage II: Direct LFQ Latent Distribution Learning
+To directly learn the latent distribution, we decouple the asymmetric LFQ-AE optimized in Stage I into two components: a tokenizer and a de-tokenizer. The tokenizer acts as a latent extractor, mapping input frames into target LFQ representations to supervise the NVC compression pipeline (from the latent encoder to the latent decoder). Meanwhile, the de-tokenizer is loaded and frozen in the decoder. Crucially, to mitigate temporal flickering artifacts caused by sign flips, we utilize the continuous, pre-quantization LFQ latent as our supervision targets. Consequently, the optimization objective for Stage II is formulated in Eq. (
+7
+):
+(7)
+ℒ
+Stage II
+=
+R
++
+λ
+⋅
+(
+ℒ
+r
+​
+e
+​
+c
++
+ℒ
+d
+​
+i
+​
+s
+​
+t
+​
+r
+​
+i
+​
+b
+​
+u
+​
+t
+​
+i
+​
+o
+​
+n
+)
+\mathcal{L}_{\text{Stage II}}=R+\lambda\cdot(\mathcal{L}_{rec}+\mathcal{L}_{distribution})
+The distribution alignment loss
+ℒ
+d
+​
+i
+​
+s
+​
+t
+​
+r
+​
+i
+​
+b
+​
+u
+​
+t
+​
+i
+​
+o
+​
+n
+\mathcal{L}_{distribution}
+ensures the reconstructed latent matches the original distribution, as defined in Eq. (
+8
+):
+(8)
+ℒ
+d
+​
+i
+​
+s
+​
+t
+​
+r
+​
+i
+​
+b
+​
+u
+​
+t
+​
+i
+​
+o
+​
+n
+=
+w
+c
+​
+o
+​
+s
+⋅
+ℒ
+c
+​
+o
+​
+s
+​
+(
+l
+t
+,
+l
+^
+t
+)
++
+w
+m
+​
+a
+​
+r
+​
+g
+​
+i
+​
+n
+⋅
+ℒ
+m
+​
+a
+​
+r
+​
+g
+​
+i
+​
+n
+\mathcal{L}_{distribution}=w_{cos}\cdot\mathcal{L}_{cos}(l_{t},\hat{l}_{t})+w_{margin}\cdot\mathcal{L}_{margin}
+where
+ℒ
+m
+​
+a
+​
+r
+​
+g
+​
+i
+​
+n
+\mathcal{L}_{margin}
+enforces a structural constraint to push each dimension of
+l
+^
+\hat{l}
+away from the semantically ambiguous intermediate regions.
+w
+c
+​
+o
+​
+s
+w_{cos}
+and
+w
+m
+​
+a
+​
+r
+​
+g
+​
+i
+​
+n
+w_{margin}
+are the weights assigned to the cosine similarity and marginal loss, respectively.
+4.3.
+Stage III: Joint Fine-tuning
+In the final stage, the entire network is jointly fine-tuned end to end to maximize the overall compression performance. Specifically, we unfreeze the parameters of the de-tokenizer, fully integrating it into the optimization pipeline. Furthermore, we incorporate adversarial loss to further improve the perceptual realism and high-frequency details of the reconstructed frames. Consequently, the overall optimization objective for Stage III is formulated in Eq. (
+9
+):
+(9)
+ℒ
+Stage III
+=
+R
++
+λ
+⋅
+(
+ℒ
+r
+​
+e
+​
+c
++
+w
+a
+​
+d
+​
+v
+⋅
+ℒ
+a
+​
+d
+​
+v
++
+ℒ
+d
+​
+i
+​
+s
+​
+t
+​
+r
+​
+i
+​
+b
+​
+u
+​
+t
+​
+i
+​
+o
+​
+n
+)
+\mathcal{L}_{\text{Stage III}}=R+\lambda\cdot(\mathcal{L}_{rec}+w_{adv}\cdot\mathcal{L}_{adv}+\mathcal{L}_{distribution})
+5.
+Perception-Driven Asymmetric Latent Supervision
+To prevent generative reconstruction quality collapse at extremely low bitrates (
+bpp
+<
+0.005
+\text{bpp}<0.005
+) as shown in Fig.
+6
+, we propose a perception-driven training strategy. Prior methods like GLC-Video
+(
+Qi et al., 2025
+)
+apply homogeneous losses (e.g., MSE) uniformly across all latent channels. However, adapting this to our LFQ latents is suboptimal and leads to severe visual degradation (Sec.
+6.2
+Ablation). As shown in Fig.
+7
+, the decoupled channels of LFQ contribute asymmetrically to generative quality: certain channels dictate critical semantics, while others control fine textures.
+Driven by this insight, we abandon uniform supervision and introduce a dual-level paradigm:
+•
+Directional Latent Alignment:
+We utilize Cosine Similarity instead of MSE, prioritizing the overall directional alignment of the high-dimensional latent space over rigid magnitude matching.
+•
+Implicit Dimension Weighting:
+By freezing the de-tokenizer during this stage, we introduce an image-domain perceptual loss. This forces the model to implicitly learn the varying importance of different latent dimensions directly from the reconstructed frame.
+Error-Attenuation Mechanism:
+As shown on the right of Fig.
+6
+, combined with our pre-quantization latent space, this strategy naturally attenuates errors. In ultra-low bitrate scenarios, less critical dimensions with high uncertainty are pushed to low numerical magnitudes (near zero). Consequently, even when inevitable sign flips occur, their impact on the continuous de-tokenizer is strictly suppressed, ensuring robust perceptual reconstruction under extreme bandwidth constraints.
+Figure 7
+.
+Impact of independently masking each LFQ dimension on reconstruction quality. The dashed lines represent the baseline performance without any masking.
+Two dimension-wise plots report the PSNR and DISTS changes caused by masking each LFQ latent dimension independently. Dashed horizontal lines mark the unmasked baseline, and the effects vary substantially across dimensions.
+Figure 8
+.
+Rate-perceptual curves comparing GVC-RT with other methods on UVG, MCL-JCV, and HEVC-B using LPIPS, DISTS, FID, and FloLPIPS.
+A three-by-four grid of rate-quality plots for UVG, MCL-JCV, and HEVC-B. Columns report LPIPS, DISTS, FID, and FloLPIPS, and each plot compares GVC-RT with traditional, neural, and generative video codecs across bitrates.
+6.
+Experimental Results
+6.1.
+Implementation Details
+Datasets.
+For training, we use Vimeo-90k
+(
+Xue et al., 2019b
+)
+to pre-train GVC-RT. To strictly mitigate error propagation during long-sequence inference, we further fine-tune the model using extended 29-frame sequences extracted from the original Vimeo videos
+(
+Xue et al., 2019a
+)
+. Comprehensive evaluation is conducted on widely adopted benchmarks, including UVG
+(
+Mercat et al., 2020
+)
+, HEVC Class B
+(
+Bossen, 2013
+)
+, and MCL-JCV
+(
+Wang et al., 2016
+)
+.
+Training Details.
+Our entire model is trained and evaluated directly on raw RGB frames. In Stage I, we pre-train the asymmetric LFQ-AE using individual image frames extracted from the Vimeo-90k dataset
+(
+Xue et al., 2019b
+)
+, employing randomly cropped
+256
+×
+256
+256\times 256
+spatial patches. To maximize the representation capacity of the generative prior, the LFQ latent dimension
+C
+l
+C_{l}
+is set to 18, corresponding to a codebook size of 262,144. During Stages II and III, the training data transitions to video sequences from the same dataset to effectively model temporal dynamics, while maintaining the consistent
+256
+×
+256
+256\times 256
+spatial cropping.
+To accommodate variable bitrates within a single unified model, we randomly assign a quantization parameter (
+q
+​
+p
+qp
+) index ranging from 0 to 9 in each training iteration. Following
+(
+Li et al., 2023
+)
+, the corresponding
+λ
+\lambda
+values are interpolated between 0.08 and 0.9. In a group of 4 pictures, the
+q
+​
+p
+qp
+offset is set to [0, 2, 0, 1] for hierarchical quality. We follow
+(
+Li et al., 2024
+)
+to adopt a hierarchical weight setting for the distortion term to support a hierarchical quality structure. Regarding the optimization hyperparameters, the feature alignment weights
+w
+c
+​
+o
+​
+s
+w_{cos}
+and
+w
+m
+​
+a
+​
+r
+​
+g
+​
+i
+​
+n
+w_{margin}
+in Stage II and III are set to 0.2 and 0.02, respectively. Furthermore, the adversarial loss weight
+w
+a
+​
+d
+​
+v
+w_{adv}
+is fixed at 0.1 and remains constant across all three training stages.
+Table 1
+.
+BD-Rate (%) comparison of different video compression methods on three datasets. H.266/VVC’s reference software VTM-17.0 is used as the anchor. Coding FPS is measured on an NVIDIA RTX 4090 GPU.
+Method
+HEVC-B
+MCL-JCV
+UVG
+Average
+Coding FPS
+↑
+\uparrow
+LPIPS
+↓
+\downarrow
+DISTS
+↓
+\downarrow
+LPIPS
+↓
+\downarrow
+DISTS
+↓
+\downarrow
+LPIPS
+↓
+\downarrow
+DISTS
+↓
+\downarrow
+LPIPS
+↓
+\downarrow
+DISTS
+↓
+\downarrow
+Encoding
+Decoding
+HM-16.25
+31.7
+5.7
+47.8
+10.4
+27.9
+-0.6
+35.8
+5.2
+0.027
+12.0
+DCVC-FM (half)
+14.0
+36.2
+11.6
+39.0
+6.7
+37.3
+10.8
+37.5
+3.7
+4.4
+DCVC-RT (half)
+4.4
+24.6
+-0.8
+27.8
+1.1
+27.2
+1.6
+26.5
+123.1
+113.0
+GLC-Video
+-60.8
+-85.5
+-70.9
+-93.0
+-40.3
+-91.4
+-57.3
+-90.0
+6.6
+3.9
+GVC-RT (half)
+-78.8
+-89.9
+-83.3
+-92.1
+-80.0
+-92.9
+-80.7
+-91.6
+123.1
+55.1
+Compared Methods.
+We compare our proposed GVC-RT against several SOTA video compression approaches, including traditional codecs (H.265/HEVC HM 16.25
+(
+Joint Video Experts Team (JVET), 2022
+)
+, H.266/VVC VTM 17.0
+(
+Joint Video Experts Team (JVET), Fraunhofer HHI, 2022
+)
+), MSE-optimized NVCs (DCVC-FM
+(
+Li et al., 2024
+)
+, DCVC-RT
+(
+Jia et al., 2025
+)
+), and perceptual-optimized GVCs (PLVC
+(
+Yang et al., 2022
+)
+, GLCVideo
+(
+Qi et al., 2025
+)
+). For a fair comparison, we use official implementations or report numerical results directly from the original papers. Since the LFQ prior is pre-trained in RGB space, all baselines are tested under the same RGB mode to ensure a fair comparison protocol. We report all results for the first 96 frames of each video sequence with an intra-period setting of
+−
+1
+-1
+.
+Evaluation Metrics.
+We evaluate compression performance using complementary perceptual and distributional metrics. For perceptual quality, we use LPIPS
+(
+Zhang et al., 2018
+)
+(VGG-based) and DISTS
+(
+Ding et al., 2022
+)
+, as LPIPS-VGG aligns better with subjective perception in generative compression tasks. Temporal consistency is measured using FloLPIPS
+(
+Danier et al., 2022
+)
+. To quantify distributional differences between reconstructions and ground truth, we compute FID (Fréchet Inception Distance)
+(
+Heusel et al., 2017
+)
+. Compression efficiency is quantified by BD-Rate
+(
+Bjøntegaard, 2001
+)
+.
+Figure 9
+.
+Qualitative comparison across traditional, MSE-optimized, and prior GVC at ultra-low bitrates. GVC-RT preserves finer structures at significantly lower bitrates.
+A grid of video-frame crops compares ground truth, traditional VTM, MSE-optimized DCVC-RT, a prior generative codec, and GVC-RT at ultra-low bitrates. GVC-RT retains sharper window, ship, tree, and texture structures than the baselines.
+6.2.
+Comparison Results
+Quantitative Comparisons.
+We primarily evaluate perceptual quality using LPIPS, DISTS, FID, and FloLPIPS (Fig.
+8
+), since GVCs are designed for rate-constrained perceptual realism.
+As shown in Fig.
+8
+, our method consistently outperforms existing SOTA GLC-Video across all three datasets, achieving the best scores on all evaluated perceptual metrics. These results demonstrate the superiority of our model in preserving perceptual similarity and texture fidelity (LPIPS/DISTS), while also ensuring distributional consistency and visual realism (FID) with high temporal consistency (FloLPIPS) among these methods.
+In Table
+1
+, we report BD-rate gains for DISTS and LPIPS, together with coding FPS, using VTM-17.0 as the anchor. The tabulated results show that our method substantially outperforms the baselines in perceptual quality, consistently achieving lower BD-Rate values across all these indicators while maintaining the capability of real-time inference.
+Qualitative Comparisons.
+As shown in Fig.
+9
+, we compare our method with DCVC-RT, a MSE-based NVC, and the traditional VTM-17.0 codec. At low bitrates, both baselines exhibit pronounced blurring artifacts. In contrast, even at lower bitrates, our model better preserves the structure of dynamic content (e.g., the house windows) and maintains textures such as details of the ship and trees, yielding reconstructions that are visually closer to the ground truth.
+Table 2
+.
+Ablation study on HEVC-B, with full GVC-RT as the BD-rate anchor. Lower BD-rate is better; decoding FPS is measured on an NVIDIA RTX 4090 GPU.
+Variant
+BD-Rate (%)
+↓
+\downarrow
+Dec. FPS
+↑
+\uparrow
+LPIPS
+DISTS
+PSNR
+Ablations on Training Stages and Modules
+w/o Frozen De-Tokenizer (Stage II)
+19.0%
+-3.8%
+34.4%
+55.0
+w/o Joint Fine-tuning (Stage III)
+21.7%
+5.1%
+62.8%
+55.0
+Deeper De-Tokenizer
+-13.4%
+-1.9%
+-18.0%
+44.1
+Ablations on Loss Functions and Hyperparameters
+BCE + MSE +
+ℒ
+r
+​
+e
+​
+c
+\mathcal{L}_{rec}
+(Stage II & III)
+225.3%
+N/A
+17.1%
+55.0
+w/o
+ℒ
+m
+​
+a
+​
+r
+​
+g
+​
+i
+​
+n
+\mathcal{L}_{margin}
+(Stage II & III)
+143.1%
+250.9%
+-5.9%
+55.0
+w
+a
+​
+d
+​
+v
+=
+0.5
+w_{adv}=0.5
+(Loss weight)
+11.1%
+2.2%
+55.6%
+55.0
+w
+L
+​
+P
+​
+I
+​
+P
+​
+S
+=
+2.0
+w_{LPIPS}=2.0
+(Loss weight)
+13.3%
+6.9%
+79.4%
+55.0
+Complexity Analysis.
+Table
+1
+reports all coding speeds on an NVIDIA RTX 4090 GPU. GVC-RT matches the 123.1 FPS encoding speed of DCVC-RT
+(
+Jia et al., 2025
+)
+and reaches 55.1 FPS decoding, compared with 3.9 FPS for GLC-Video
+(
+Qi et al., 2025
+)
+. This is a remarkable decoding speedup of approximately 14× and supports real-time 1080p inference on a consumer-grade GPU.
+Ablation Study.
+Table
+2
+evaluates the contributions of the training strategy, de-tokenizer architecture, and loss design. Disabling joint fine-tuning consistently worsens BD-rate performance across all three metrics, demonstrating the importance of end-to-end adaptation. Freezing Stage II yields a marginal DISTS improvement but degrades LPIPS and PSNR. Increasing the de-tokenizer depth improves all three BD-rate results at the cost of reducing the decoding speed from 55.0 to 44.1 FPS, revealing a clear quality–efficiency trade-off. Among the loss variants, replacing the objectives used in Stages II and III causes the largest LPIPS BD-rate degradation, while removing
+ℒ
+m
+​
+a
+​
+r
+​
+g
+​
+i
+​
+n
+\mathcal{L}_{margin}
+also impairs perceptual quality. Moreover, increasing either reported loss weight worsens all three BD-rates, supporting the adopted loss configuration.
+7.
+Conclusion
+In this paper, we have proposed GVC-RT, a novel GVC framework that successfully bridges the critical gap between high-realism ultra-low bitrate compression and real-time processing capability. By systematically analyzing the latency bottlenecks of existing tokenizer-based generative codecs, we have designed a highly efficient asymmetric architecture. GVC-RT offloads the complex generative space alignment to the training phase and directly learns a soft-LFQ latent distribution, completely bypassing computationally expensive tokenization and diffusion during inference. Extensive evaluations demonstrate that our method achieves competitive perceptual quality at extreme compression ratios, while delivering 1080p real-time processing speeds on an NVIDIA RTX 3090 GPU, paving the way for the practical deployment of GVCs.
+Acknowledgements.
+This work was supported in part by the National Key Research and Development Program of China under Grant 2024YFF0509700, in part by the National Natural Science Foundation of China under Grant 62371063, Grant 62471290, Grant 62321001, in part by the Beijing Municipal Natural Science Foundation under Grant L232047, in part by Postdoctoral Fellowship Program of CPSF under Grant Number GZB20250810, in part by the China Postdoctoral Science Foundation under Grant Number 2025M783515, in part by the Beijing Nova Program under Grant Number 20250484834, and in part by the Fundamental Research Funds for the Central Universities under Grant 2025TSQY11.
+References
+Bjøntegaard (2001)
+G. Bjøntegaard
+Calculation of average PSNR differences between RD-curves
+.
+Technical report
+Technical Report
+VCEG-M33
+,
+ITU-T Video Coding Experts Group (VCEG)
+,
+Austin, Texas, USA
+.
+Cited by:
+§6.1
+.
+Bossen (2013)
+F. Bossen
+Common test conditions and software reference configurations
+.
+Technical report
+Technical Report
+JCTVC-L1100
+,
+Joint Collaborative Team on Video Coding (JCT-VC)
+,
+Geneva, Switzerland
+.
+Cited by:
+§6.1
+.
+Bross
+et al.
+(2021)
+B. Bross, Y. Wang, Y. Ye, S. Liu, J. Chen, G. J. Sullivan, and J. Ohm
+Overview of the versatile video coding (VVC) standard and its applications
+.
+IEEE Transactions on Circuits and Systems for Video Technology
+31
+(
+10
+),
+pp. 3736–3764
+.
+Cited by:
+§1
+.
+Chollet (2017)
+F. Chollet
+Xception: deep learning with depthwise separable convolutions
+.
+In
+Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)
+,
+Piscataway, NJ, USA
+,
+pp. 1251–1258
+.
+External Links:
+Document
+Cited by:
+Figure 4
+,
+Figure 4
+.
+Danier
+et al.
+(2022)
+D. Danier, F. Zhang, and D. Bull
+FloLPIPS: a bespoke video quality metric for frame interpolation
+.
+In
+2022 Picture Coding Symposium (PCS)
+,
+Piscataway, NJ, USA
+,
+pp. 283–287
+.
+External Links:
+Document
+Cited by:
+§6.1
+.
+Ding
+et al.
+(2022)
+K. Ding, K. Ma, S. Wang, and E. P. Simoncelli
+Image quality assessment: unifying structure and texture similarity
+.
+IEEE Transactions on Pattern Analysis and Machine Intelligence
+44
+(
+5
+),
+pp. 2567–2581
+.
+External Links:
+Document
+Cited by:
+§6.1
+.
+Heusel
+et al.
+(2017)
+M. Heusel, H. Ramsauer, T. Unterthiner, B. Nessler, and S. Hochreiter
+GANs trained by a two time-scale update rule converge to a local nash equilibrium
+.
+In
+Proceedings of the 31st International Conference on Neural Information Processing Systems
+,
+Red Hook, NY, USA
+,
+pp. 6629–6640
+.
+Cited by:
+§6.1
+.
+Ho
+et al.
+(2020)
+J. Ho, A. Jain, and P. Abbeel
+Denoising diffusion probabilistic models
+.
+Advances in Neural Information Processing Systems
+33
+,
+pp. 6840–6851
+.
+Cited by:
+§2.1
+.
+Hu
+et al.
+(2021)
+Z. Hu, G. Lu, and D. Xu
+FVC: a new framework towards deep video compression in feature space
+.
+In
+Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition
+,
+Piscataway, NJ, USA
+,
+pp. 1502–1511
+.
+External Links:
+Document
+Cited by:
+§1
+.
+Isola
+et al.
+(2017)
+P. Isola, J. Zhu, T. Zhou, and A. A. Efros
+Image-to-image translation with conditional adversarial networks
+.
+In
+Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)
+,
+Piscataway, NJ, USA
+,
+pp. 1125–1134
+.
+External Links:
+Document
+Cited by:
+§4.1
+.
+Jia
+et al.
+(2025)
+Z. Jia, B. Li, J. Li, W. Xie, L. Qi, H. Li, and Y. Lu
+Towards practical real-time neural video compression
+.
+In
+Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+,
+Piscataway, NJ, USA
+,
+pp. 12543–12552
+.
+External Links:
+Document
+Cited by:
+§1
+,
+§1
+,
+§1
+,
+§2.2
+,
+§3.1
+,
+§3.2
+,
+§3.2
+,
+§3.2
+,
+§3.3
+,
+§3.5
+,
+§6.1
+,
+§6.2
+.
+Joint Video Experts Team (JVET), Fraunhofer HHI (2022)
+Joint Video Experts Team (JVET), Fraunhofer HHI
+VVC reference software VTM-17.0
+.
+External Links:
+Link
+Cited by:
+§6.1
+.
+Joint Video Experts Team (JVET) (2022)
+Joint Video Experts Team (JVET)
+HEVC reference software HM-16.25
+.
+External Links:
+Link
+Cited by:
+§6.1
+.
+Li
+et al.
+(2021)
+J. Li, B. Li, and Y. Lu
+Deep contextual video compression
+.
+Advances in Neural Information Processing Systems
+34
+,
+pp. 18114–18125
+.
+Cited by:
+§1
+,
+§2.1
+.
+Li
+et al.
+(2023)
+J. Li, B. Li, and Y. Lu
+Neural video compression with diverse contexts
+.
+In
+Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition
+,
+Piscataway, NJ, USA
+,
+pp. 22616–22626
+.
+External Links:
+Document
+Cited by:
+§1
+,
+§6.1
+.
+Li
+et al.
+(2024)
+J. Li, B. Li, and Y. Lu
+Neural video compression with feature modulation
+.
+In
+Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition
+,
+Piscataway, NJ, USA
+,
+pp. 26099–26108
+.
+External Links:
+Document
+Cited by:
+§1
+,
+§2.1
+,
+§6.1
+,
+§6.1
+.
+Li
+et al.
+(2026)
+X. Li, J. Zhang, J. Shi, M. Lu, and Z. Ma
+YODA: yet another one-step diffusion-based video compressor
+.
+Note:
+IEEE Transactions on Circuits and Systems for Video Technology, Early Access
+External Links:
+Document
+Cited by:
+§1
+,
+§1
+,
+§2.1
+,
+§3.1
+.
+Lu
+et al.
+(2019)
+G. Lu, W. Ouyang, D. Xu, X. Zhang, C. Cai, and Z. Gao
+DVC: an end-to-end deep video compression framework
+.
+In
+Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+,
+Piscataway, NJ, USA
+,
+pp. 11006–11015
+.
+External Links:
+Document
+Cited by:
+§1
+,
+§2.1
+.
+Lu
+et al.
+(2024)
+M. Lu, Z. Duan, F. Zhu, and Z. Ma
+Deep hierarchical video compression
+.
+In
+Proceedings of the AAAI Conference on Artificial Intelligence
+,
+Vol.
+38
+,
+Washington, DC, USA
+,
+pp. 8859–8867
+.
+External Links:
+Document
+Cited by:
+§1
+,
+§2.1
+.
+Luo
+et al.
+(2024)
+Z. Luo, F. Shi, Y. Ge, Y. Yang, L. Wang, and Y. Shan
+Open-MAGVIT2: an open-source project toward democratizing auto-regressive visual generation
+.
+External Links:
+2409.04410
+Cited by:
+§1
+,
+§4.1
+.
+Ma and Chen (2025a)
+W. Ma and Z. Chen
+Diffusion-based perceptual neural video compression with temporal diffusion information reuse
+.
+ACM Transactions on Multimedia Computing, Communications, and Applications
+21
+(
+12
+).
+External Links:
+Document
+Cited by:
+§1
+.
+Ma and Chen (2025b)
+W. Ma and Z. Chen
+DiffVC-osd: one-step diffusion-based perceptual neural video compression framework
+.
+In
+2025 International Conference on Visual Communications and Image Processing (VCIP)
+,
+Piscataway, NJ, USA
+,
+pp. 1–5
+.
+External Links:
+Document
+Cited by:
+§3.1
+.
+Ma and Chen (2026)
+W. Ma and Z. Chen
+DiffVC-rt: towards practical real-time diffusion-based perceptual neural video compression
+.
+External Links:
+2601.20564
+Cited by:
+§1
+,
+§1
+,
+§2.1
+,
+§2.2
+.
+Mao
+et al.
+(2026)
+Q. Mao, H. Cheng, T. Yang, L. Jin, and S. Ma
+Generative neural video compression via video diffusion prior
+.
+In
+Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+,
+Piscataway, NJ, USA
+,
+pp. 43239–43248
+.
+Cited by:
+§1
+,
+§1
+.
+Mentzer
+et al.
+(2024)
+F. Mentzer, D. Minnen, E. Agustsson, and M. Tschannen
+Finite scalar quantization: VQ-VAE made simple
+.
+In
+The Twelfth International Conference on Learning Representations
+,
+Amherst, MA, USA
+.
+External Links:
+Link
+Cited by:
+§1
+.
+Mercat
+et al.
+(2020)
+A. Mercat, M. Viitanen, and J. Vanne
+UVG dataset: 50/120fps 4K sequences for video codec analysis and development
+.
+In
+Proceedings of the 11th ACM Multimedia Systems Conference
+,
+New York, NY, USA
+,
+pp. 297–302
+.
+External Links:
+Document
+Cited by:
+§6.1
+.
+Qi
+et al.
+(2025)
+L. Qi, Z. Jia, J. Li, B. Li, H. Li, and Y. Lu
+Generative latent coding for ultra-low bitrate image and video compression
+.
+IEEE Transactions on Circuits and Systems for Video Technology
+35
+(
+10
+),
+pp. 10500–10515
+.
+External Links:
+Document
+Cited by:
+§1
+,
+§1
+,
+§2.1
+,
+§3.1
+,
+§3.3
+,
+§5
+,
+§6.1
+,
+§6.2
+.
+Simonyan and Zisserman (2015)
+K. Simonyan and A. Zisserman
+Very deep convolutional networks for large-scale image recognition
+.
+In
+International Conference on Learning Representations (ICLR)
+,
+San Diego, CA, USA
+.
+Cited by:
+§4.1
+.
+von Platen
+et al.
+(2022)
+P. von Platen, S. Patil, A. Lozhkov, P. Cuenca, N. Lambert, K. Rasul, M. Davaadorj, D. Nair, S. Paul, W. Berman, Y. Xu, S. Liu, and T. Wolf
+Diffusers: state-of-the-art diffusion models
+.
+Note:
+GitHub repository
+External Links:
+Link
+Cited by:
+§3.1
+.
+Wang
+et al.
+(2016)
+H. Wang, W. Gan, S. Hu, J. Y. Lin, L. Jin, L. Song, P. Wang, I. Katsavounidis, A. Aaron, and C. J. Kuo
+MCL-JCV: a JND-based H.264/AVC video quality assessment dataset
+.
+In
+2016 IEEE International Conference on Image Processing (ICIP)
+,
+Piscataway, NJ, USA
+,
+pp. 1509–1513
+.
+External Links:
+Document
+Cited by:
+§6.1
+.
+Wang
+et al.
+(2003)
+Z. Wang, E. P. Simoncelli, and A. C. Bovik
+Multiscale structural similarity for image quality assessment
+.
+In
+Conference Record of the Thirty-Seventh Asilomar Conference on Signals, Systems and Computers
+,
+Vol.
+2
+,
+Piscataway, NJ, USA
+,
+pp. 1398–1402
+.
+External Links:
+Document
+Cited by:
+§1
+.
+Xue
+et al.
+(2026)
+N. Xue, Z. Jia, J. Li, B. Li, Z. Zheng, Y. Zhang, and Y. Lu
+Single-step diffusion-based video coding with semantic-temporal guidance
+.
+In
+Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+,
+Piscataway, NJ, USA
+,
+pp. 9752–9761
+.
+Cited by:
+§1
+,
+§1
+,
+§2.1
+,
+§3.1
+,
+§3.3
+.
+Xue
+et al.
+(2019a)
+T. Xue, B. Chen, J. Wu, D. Wei, and W. T. Freeman
+Original vimeo links for the Vimeo-90K dataset
+.
+External Links:
+Link
+Cited by:
+§6.1
+.
+Xue
+et al.
+(2019b)
+T. Xue, B. Chen, J. Wu, D. Wei, and W. T. Freeman
+Video enhancement with task-oriented flow
+.
+International Journal of Computer Vision
+127
+(
+8
+),
+pp. 1106–1125
+.
+Cited by:
+§6.1
+,
+§6.1
+.
+Yang
+et al.
+(2022)
+R. Yang, R. Timofte, and L. Van Gool
+Perceptual learned video compression with recurrent conditional GAN
+.
+In
+Proceedings of the International Joint Conference on Artificial Intelligence
+,
+Menlo Park, CA, USA
+,
+pp. 1537–1544
+.
+External Links:
+Document
+Cited by:
+§2.1
+,
+§6.1
+.
+Yu
+et al.
+(2024)
+L. Yu, J. Lezama, N. B. Gundavarapu, L. Versari, K. Sohn, D. Minnen, Y. Cheng, A. Gupta, X. Gu, A. G. Hauptmann, B. Gong, M. Yang, I. Essa, D. A. Ross, and L. Jiang
+Language model beats diffusion - tokenizer is key to visual generation
+.
+In
+The Twelfth International Conference on Learning Representations
+,
+Amherst, MA, USA
+.
+External Links:
+Link
+Cited by:
+§1
+.
+Zhang
+et al.
+(2018)
+R. Zhang, P. Isola, A. A. Efros, E. Shechtman, and O. Wang
+The unreasonable effectiveness of deep features as a perceptual metric
+.
+In
+Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition
+,
+Piscataway, NJ, USA
+,
+pp. 586–595
+.
+External Links:
+Document
+Cited by:
+§4.1
+,
+§6.1
+.
+Zhang
+et al.
+(2026)
+T. Zhang, D. Liu, and C. W. Chen
+Ultra-low bitrate perceptual image compression with shallow encoder
+.
+In
+Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+,
+Piscataway, NJ, USA
+,
+pp. 12118–12128
+.
+Cited by:
+§1
+,
+§3.3
+.
+Experimental support, please
+view the build logs
+for errors. Generated by
+L
+A
+T
+E
+xml
+.
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+      support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+      methods listed below:
+Click the "Report Issue"
+(
+)
+button, located in the page header.
+Tip:
+You can select the relevant text first, to include it in your report.
+Our team has already identified
+the following issues
+. We appreciate your time reviewing and reporting rendering errors we
+      may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+      should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+      all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a
+list of packages that need conversion
+, and welcome
+developer contributions
+.
+We gratefully acknowledge support from our
+major funders
+,
+member institutions
+,
+,
+        and all contributors.
+About
+·
+Help
+·
+Contact
+·
+Subscribe
+·
+Copyright
+·
+Privacy
+·
+Accessibility
+·
+Operational Status
+(opens in new tab)

@@ -1,0 +1,2521 @@
+Integration of physics-derived memristor models with machine learning frameworks
+Skip to main content
+Report GitHub Issue
+×
+Title:
+Content selection saved. Describe the issue below:
+Description:
+Submit without GitHub
+Submit in GitHub
+Why HTML?
+Report Issue
+Back to Abstract
+Download PDF
+Contents
+Reading mode
+Colour theme
+Abstract
+I
+Introduction
+II
+Device Modeling
+II-A
+JART VCM Model
+II-B
+Simplified Model
+II-C
+Conductance Update
+II-D
+Noise Implementation
+III
+Results
+IV
+Conclusion
+References
+License: arXiv.org perpetual non-exclusive license
+arXiv:2403.06746v1 [cs.ET] 11 Mar 2024
+Integration of physics-derived memristor models with machine learning frameworks
+Zhenming Yu
+1
+2
+, Stephan Menzel
+1
+, John Paul Strachan
+1
+2
+, Emre Neftci
+1
+2
+Affiliation:
+Affiliation:
+1
+Fakultät für Elektrotechnik und Informationstechnik, RWTH Aachen, Aachen, 52074, Germany
+Affiliation:
+2
+Peter Grünberg Institut, Forschungszentrum Jülich GmbH, Jülich, 52425, Germany
+Affiliation:
+{z.yu, e.neftci}@fz-juelich.de
+Abstract
+Simulation frameworks such MemTorch
+[
+1
+]
+[
+2
+]
+, DNN+NeuroSim
+[
+3
+]
+[
+4
+]
+, and aihwkit
+[
+5
+]
+are commonly used to facilitate the end-to-end co-design of memristive machine learning (ML) accelerators. These simulators can take device nonidealities into account and are integrated with modern ML frameworks. However, memristors in these simulators are modeled with either lookup tables or simple analytic models with basic nonlinearities. These simple models are unable to capture certain performance-critical aspects of device nonidealities. For example, they ignore the physical cause of switching, which induces errors in switching timings and thus incorrect estimations of conductance states.
+This work aims at bringing physical dynamics into consideration to model nonidealities while being compatible with GPU accelerators. We focus on Valence Change Memory (VCM) cells, where the switching nonlinearity and SET/RESET asymmetry relate tightly with the thermal resistance, ion mobility, Schottky barrier height, parasitic resistance, and other effects
+[
+6
+]
+. The resulting dynamics require solving an ODE that captures changes in oxygen vacancies. We modified a physics-derived SPICE-level VCM model
+[
+7
+]
+[
+8
+]
+, integrated it with the aihwkit
+[
+5
+]
+simulator and tested the performance with the MNIST dataset. Results show that noise that disrupts the SET/RESET matching affects network performance the most. This work serves as a tool for evaluating how physical dynamics in memristive devices affect neural network accuracy and can be used to guide the development of future integrated devices.
+I
+Introduction
+Because of their compact size, non-volatility, and low latency, memristive devices show great potential in ML and neuromorphic engineering. Digital, analog, and stochastic in-memory computing schemes have been developed that utilize the advantages of memristors
+[
+9
+]
+. However, memristors are subject to nonidealities like switching nonlinearity, SET/RESET asymmetry, device-to-device, and cycle-to-cycle variations. Naive training algorithms that don’t take these into account suffer from performance loss.
+[
+10
+]
+To assist in co-designing memristive ML accelerators, simulation frameworks have been developed
+[
+11
+]
+with various memristor models.
+Memristor models can be generally sorted into two categories: behavioral models and physics-derived models. With behavioral models, memristors are treated as black boxes. Experimental observations are fitted with simple equations, and the models are validated and improved in this process. In contrast, physics-derived models formulate physical equations stemming from an analysis of physical phenomena. The derived equations are often simplified and optimized to get the final solution. While physics-derived models that can accurately produce voltage-dependent behaviors have been adopted in circuit design and validations
+[
+12
+]
+[
+13
+]
+, only behavioral models were used in ML simulators like MemTorch
+[
+1
+]
+[
+2
+]
+, DNN+NeuroSim
+[
+3
+]
+[
+4
+]
+, and aihwkit
+[
+5
+]
+.
+Behavioral models can produce faithful results at a rather low compute cost, but they are not able to capture some aspects of device physics, which limits the application of ML simulators. For example, they do not model voltage-dependent switching behaviors, so the effect of different SET and RESET voltages cannot be investigated and optimized. They do not model noise based on variations of device parameters, so the simulation results cannot be used to guild material scientists for optimizing memristive devices. To improve on this situation, we integrated a physics-derived memristor model in an open-source ML simulator aihwkit
+[
+5
+]
+and investigated the effect of device nonidealities. With this approach, we provide a easy access to the voltage configurations as well as physic driven noises, and make it easy to investigate their impact on the network.
+II
+Device Modeling
+II-A
+JART VCM Model
+We choose an accurate physics driven model, the Jülich Aachen Resistive Switching Tools (JART) VCM model
+[
+6
+]
+as our starting point. The model includes device-to-device and cycle-to-cycle noise, and has also been validated with experimental results in
+[
+7
+]
+. In the JART model, the filament region of VCM devices are abstracted as a stack of different materials, and the layers of the stack as then modeled as circuit elements in series. As shown in Fig.
+1
+, the model equivalent circuit consists 4 different parts:
+R
+s
+R_{s}
+,
+R
+p
+R_{p}
+,
+R
+d
+R_{d}
+and
+D
+S
+​
+c
+​
+h
+D_{Sch}
+.
+R
+s
+R_{s}
+represents the series resistance, which consists of a fixed resistance of the titanium oxide layer
+R
+T
+​
+i
+​
+O
+x
+R_{TiO_{x}}
+and a current-dependent line resistance
+R
+l
+R_{l}
+. The detailed expression is shown as:
+R
+s
+=
+R
+T
+​
+i
+​
+O
+x
++
+R
+l
+=
+R
+T
+​
+i
+​
+O
+x
++
+R
+0
+​
+(
+1
++
+α
+l
+​
+R
+0
+​
+I
+M
+2
+​
+R
+t
+​
+h
+,
+l
+)
+R_{s}=R_{TiO_{x}}+R_{l}=R_{TiO_{x}}+R_{0}\left(1+\alpha_{l}R_{0}{I_{M}}^{2}R_{th,l}\right)
+(1)
+where
+R
+0
+R_{0}
+is the line resistance under zero current,
+α
+l
+\alpha_{l}
+is the temperature coefficient of the lines,
+I
+M
+I_{M}
+is the current through the memristor and
+R
+t
+​
+h
+,
+l
+R_{th,l}
+is the thermal resistance of the lines.
+The
+HfO
+2
+{\text{HfO}}_{\text{2}}
+layer is divided into two regions, a plug region with fixed oxygen vacancy concentration
+N
+p
+N_{p}
+, and a disc region where the oxygen vacancy concentration
+N
+d
+N_{d}
+can change. The conductive plug region serves as a reservoir of oxygen vacancies, which can then flow into or out of the disc region under the applied voltages, and change the conductance. The resistances of these layers are expressed as:
+R
+p
+/
+d
+=
+l
+p
+/
+d
+​
+(
+Z
+V
+O
+​
+e
+​
+A
+​
+N
+p
+/
+d
+​
+μ
+n
+)
+R_{p/d}=l_{p/d}\left(Z_{V_{O}}eAN_{p/d}\mu_{n}\right)
+(2)
+where
+l
+p
+/
+d
+l_{p/d}
+is the length of the regions,
+Z
+V
+O
+​
+e
+=
+2
+​
+e
+Z_{V_{O}}e=2e
+is the charge of a oxygen vacancy,
+A
+=
+π
+​
+r
+d
+2
+A=\pi{r_{d}}^{2}
+is the cross section area of the filament area and
+μ
+n
+\mu_{n}
+is the electron mobility.
+Fig. 1:
+Equivalent circuit diagram for the JART memristor model. Details of this device can be found in
+[
+14
+]
+Finally,
+D
+S
+​
+c
+​
+h
+D_{Sch}
+represents the Schottky barrier formed between the disc region and the bottom electrode. The current-voltage relation of the resulting Schottky diode is shown as:
+I
+M
+=
+{
+−
+π
+​
+W
+00
+​
+e
+​
+(
+ϕ
+B
+​
+n
+cosh
+2
+⁡
+(
+W
+00
+k
+B
+​
+T
+)
+−
+V
+S
+​
+c
+​
+h
+)
+⋅
+exp
+(
+−
+e
+​
+ϕ
+B
+​
+n
+W
+0
+)
+⋅
+(
+exp
+⁡
+(
+−
+e
+​
+V
+S
+​
+c
+​
+h
+ϵ
+′
+)
+−
+1
+)
+⋅
+A
+​
+A
+∗
+⋅
+T
+k
+B
+​
+if
+V
+M
+<
+0
+A
+​
+A
+∗
+​
+T
+2
+​
+exp
+⁡
+(
+−
+e
+​
+ϕ
+B
+​
+n
+k
+B
+​
+T
+)
+​
+exp
+⁡
+(
+e
+​
+V
+S
+​
+c
+​
+h
+k
+B
+​
+T
+−
+1
+)
+​
+if
+V
+M
+>
+0
+I_{M}=\begin{cases}-\sqrt{\pi W_{00}e\left(\frac{\phi_{Bn}}{\cosh^{2}{\left(\frac{W_{00}}{k_{B}T}\right)}}-V_{Sch}\right)}\cdot\exp\left(\frac{-e\phi_{Bn}}{W_{0}}\right)\\
+\cdot\left(\exp\left(\frac{-eV_{Sch}}{{\epsilon^{\prime}}}\right)-1\right)\cdot AA^{*}\cdot\frac{T}{k_{B}}\hfill\text{if $V_{M}<0$}\\
+\\
+AA^{*}T^{2}\exp\left(\frac{-e\phi_{Bn}}{k_{B}T}\right)\exp\left(\frac{eV_{Sch}}{k_{B}T}-1\right)\hfill\text{if $V_{M}>0$}\end{cases}
+(3)
+where
+k
+B
+k_{B}
+is the Boltzman’s constant,
+A
+∗
+A^{*}
+is the Richardson’s constant. The local temperature
+T
+T
+is given by:
+T
+=
+{
+I
+M
+​
+(
+V
+d
++
+V
+p
++
+V
+S
+​
+c
+​
+h
+)
+​
+R
+t
+​
+h
+,
+S
+​
+E
+​
+T
++
+T
+0
+​
+if
+V
+M
+<
+0
+I
+M
+​
+(
+V
+d
++
+V
+p
++
+V
+S
+​
+c
+​
+h
+)
+​
+R
+t
+​
+h
+,
+R
+​
+E
+​
+S
+​
+E
+​
+T
++
+T
+0
+if
+V
+M
+>
+0
+T=\begin{cases}I_{M}\left(V_{d}+V_{p}+V_{Sch}\right)R_{th,SET}+T_{0}\hfill\text{if $V_{M}<0$}\\
+I_{M}\left(V_{d}+V_{p}+V_{Sch}\right)R_{th,RESET}+T_{0}\ \ \ \hfill\text{if $V_{M}>0$}\end{cases}
+(4)
+where
+T
+0
+T_{0}
+is the ambient temperature,
+R
+t
+​
+h
+,
+S
+​
+E
+​
+T
+R_{th,SET}
+and
+R
+t
+​
+h
+,
+R
+​
+E
+​
+S
+​
+E
+​
+T
+R_{th,RESET}
+are the thermal resistances of the hafnium oxide layer, and
+W
+00
+W_{00}
+and
+W
+0
+W_{0}
+are expressed as:
+W
+00
+=
+e
+​
+h
+4
+​
+π
+​
+Z
+V
+O
+​
+N
+d
+m
+∗
+​
+ϵ
+,
+W
+0
+=
+W
+00
+tanh
+⁡
+(
+W
+00
+k
+B
+​
+T
+)
+W_{00}=\frac{eh}{4\pi}\sqrt{\frac{Z_{V_{O}}N_{d}}{m^{*}\epsilon}},\ \ \ W_{0}=\frac{W_{00}}{\tanh{\left(\frac{W_{00}}{k_{B}T}\right)}}
+(5)
+and
+ϵ
+′
+\epsilon^{\prime}
+as:
+ϵ
+′
+=
+W
+00
+W
+00
+k
+B
+​
+T
+−
+tanh
+⁡
+(
+W
+00
+k
+B
+​
+T
+)
+\epsilon^{\prime}=\frac{W_{00}}{\frac{W_{00}}{k_{B}T}-\tanh{\left(\frac{W_{00}}{k_{B}T}\right)}}
+(6)
+where
+h
+h
+is the Planck’s constant,
+m
+∗
+m^{*}
+is the electron effective mass and
+ϵ
+\epsilon
+is the static oxide permittivity. The Schottky barrier height
+ϕ
+B
+​
+n
+\phi_{Bn}
+is given by:
+ϕ
+B
+​
+n
+=
+ϕ
+B
+​
+n
+​
+0
+−
+Z
+V
+O
+​
+N
+d
+​
+(
+ϕ
+B
+​
+n
+​
+0
+−
+ϕ
+n
+−
+V
+S
+​
+c
+​
+h
+e
+)
+8
+​
+π
+2
+​
+ϵ
+ϕ
+B
+3
+4
+\phi_{Bn}=\phi_{Bn0}-\sqrt[4]{\frac{Z_{V_{O}}N_{d}\left(\phi_{Bn0}-\phi_{n}-\frac{V_{Sch}}{e}\right)}{8\pi^{2}\epsilon^{3}_{\phi_{B}}}}
+(7)
+where
+ϕ
+B
+​
+n
+​
+0
+\phi_{Bn0}
+is the nominal Schottky barrier height,
+ϕ
+n
+\phi_{n}
+is the energy level difference between the Fermi level and the conduction band edge and
+ϵ
+ϕ
+B
+\epsilon_{\phi_{B}}
+is the hafnium oxide permittivity related to energy barrier lowering.
+II-B
+Simplified Model
+The JART model described in Sec.
+II-A
+is accurate but expensive to compute. The current
+I
+M
+I_{M}
+described in Eq.
+3
+is only related to the voltage drop across the Schottky diode
+V
+S
+​
+c
+​
+h
+V_{Sch}
+. However, other parts of the device are modeled as resistors, where the voltage drop can only be calculated with the current
+I
+M
+I_{M}
+. Together with other effects, Eq.
+1
+-
+7
+form a complex set of nonlinear equations that can only be solved iteratively, which is very hard to parallelize. To solve this issue, we simplified the current calculation with a model
+[
+8
+]
+that is mathematically fitted to the JART model. The simplified model provides an estimation of
+I
+M
+I_{M}
+with the oxygen vacancy concentration in the disc region
+N
+d
+N_{d}
+and the applied voltage across the memristor
+V
+M
+V_{M}
+. If
+V
+M
+<
+0
+V_{M}<0
+:
+I
+M
+=
+−
+a
+−
+b
+(
+1
++
+c
+d
+)
+f
+w
+​
+h
+​
+e
+​
+r
+e
+a
+=
+a
+1
++
+a
+0
+1
++
+e
+−
+V
+M
++
+a
+2
+a
+3
+−
+a
+0
+b
+=
+b
+1
+​
+(
+1
+−
+e
+−
+V
+M
+)
+−
+b
+0
+​
+V
+M
+,
+c
+=
+c
+2
+​
+e
+−
+V
+M
+c
+3
++
+c
+1
+​
+V
+M
+−
+c
+0
+N
+d
+⋅
+10
+−
+26
+d
+=
+d
+2
+​
+e
+−
+V
+M
+d
+3
++
+d
+1
+​
+V
+M
+−
+d
+0
+,
+f
+=
+f
+0
++
+f
+1
+−
+f
+0
+1
++
+(
+−
+V
+M
+f
+2
+)
+f
+3
+\begin{split}I_{M}=-a-\frac{b}{\left(1+c^{d}\right)^{f}}\ \ wher&e\ \ a=\frac{a_{1}+a_{0}}{1+e^{-\frac{V_{M}+a_{2}}{a_{3}}}}-a_{0}\\
+b=b_{1}\left(1-e^{-V_{M}}\right)-b_{0}V_{M}\ \ &,\ \ c=\frac{c_{2}e^{-\frac{V_{M}}{c_{3}}}+c_{1}V_{M}-c_{0}}{N_{d}\cdot 10^{-26}}\\
+d=d_{2}e^{-\frac{V_{M}}{d_{3}}}+d_{1}V_{M}-d_{0}\ \ &,\ \ f=f_{0}+\frac{f_{1}-f_{0}}{1+\left(\frac{-V_{M}}{f_{2}}\right)^{f_{3}}}\end{split}
+(8)
+where
+a
+x
+a_{x}
+,
+b
+x
+b_{x}
+,
+c
+x
+c_{x}
+,
+d
+x
+d_{x}
+and
+f
+x
+f_{x}
+are fitting coefficients.
+If
+V
+M
+>
+0
+V_{M}>0
+:
+I
+M
+=
+−
+g
+0
+​
+(
+e
+−
+g
+1
+​
+V
+M
+−
+1
+)
+(
+1
++
+(
+h
+0
++
+h
+1
+​
+V
+M
++
+h
+2
+​
+e
+−
+h
+3
+​
+V
+M
+)
+​
+(
+N
+d
+N
+d
+,
+m
+​
+i
+​
+n
+)
+−
+j
+0
+)
+1
+k
+0
+I_{M}=-\frac{g_{0}\left(e^{-g_{1}V_{M}}-1\right)}{\left(1+\left(h_{0}+h_{1}V_{M}+h_{2}e^{-h_{3}V_{M}}\right)\left(\frac{N_{d}}{N_{d},min}\right)^{-j_{0}}\right)^{\frac{1}{k_{0}}}}
+(9)
+where
+g
+x
+g_{x}
+,
+h
+x
+h_{x}
+,
+j
+x
+j_{x}
+and
+k
+x
+k_{x}
+are fitting coefficients.
+Using this simplified model, we can directly calculate
+I
+M
+I_{M}
+, and assign the voltage drop across the resistance layers with Eq.
+1
+-
+2
+. The
+V
+S
+​
+c
+​
+h
+V_{Sch}
+can then be calculated as:
+V
+S
+​
+c
+​
+h
+=
+V
+M
+−
+V
+s
+−
+V
+p
+−
+V
+d
+V_{Sch}=V_{M}-V_{s}-V_{p}-V_{d}
+(10)
+The updates can then be calculated with these voltages.
+II-C
+Conductance Update
+The conductance update is calculated with the original JART model
+[
+6
+]
+[
+7
+]
+. The conductance change is caused by changing oxygen vacancy concentration in the disc region
+N
+d
+N_{d}
+, which is described by an ordinary differential equation:
+d
+​
+N
+d
+d
+​
+t
+=
+−
+I
+i
+​
+o
+​
+n
+Z
+V
+O
+​
+e
+​
+A
+​
+l
+d
+\frac{dN_{d}}{dt}=-\frac{I_{ion}}{Z_{V_{O}}eAl_{d}}
+(11)
+where the ionic current
+I
+i
+​
+o
+​
+n
+I_{ion}
+is given by:
+I
+i
+​
+o
+​
+n
+=
+Z
+V
+O
+​
+e
+​
+A
+​
+c
+V
+O
+​
+α
+​
+ν
+0
+​
+F
+l
+​
+i
+​
+m
+​
+i
+​
+t
+​
+(
+N
+d
+)
+⋅
+(
+exp
+⁡
+(
+−
+Δ
+​
+W
+A
+f
+k
+B
+​
+T
+)
+−
+exp
+⁡
+(
+−
+Δ
+​
+W
+A
+r
+k
+B
+​
+T
+)
+)
+I_{ion}=Z_{V_{O}}eAc_{V_{O}}\alpha\nu_{0}F_{limit}\left(N_{d}\right)\\
+\cdot\left(\exp{\left(-\frac{\Delta W_{A_{f}}}{k_{B}T}\right)}-\exp{\left(-\frac{\Delta W_{A_{r}}}{k_{B}T}\right)}\right)
+(12)
+α
+\alpha
+is the ion hopping distance,
+ν
+0
+\nu_{0}
+is the attempt frequency and
+c
+V
+O
+c_{V_{O}}
+is the average vacancy concentration:
+c
+V
+O
+=
+N
+p
++
+N
+d
+2
+c_{V_{O}}=\frac{N_{p}+N_{d}}{2}
+(13)
+Function
+F
+l
+​
+i
+​
+m
+​
+i
+​
+t
+​
+(
+N
+d
+)
+F_{limit}\left(N_{d}\right)
+scales the update, and limits
+N
+d
+N_{d}
+within the specified range between
+N
+d
+,
+m
+​
+a
+​
+x
+N_{d,max}
+and
+N
+d
+,
+m
+​
+i
+​
+n
+N_{d,min}
+:
+F
+l
+​
+i
+​
+m
+​
+i
+​
+t
+​
+(
+N
+d
+)
+=
+{
+1
+−
+(
+N
+d
+N
+d
+,
+m
+​
+a
+​
+x
+)
+10
+if
+V
+M
+<
+0
+1
+−
+(
+N
+d
+,
+m
+​
+i
+​
+n
+N
+d
+)
+10
+if
+V
+M
+>
+0
+.
+F_{limit}\left(N_{d}\right)=\begin{cases}1-\left(\frac{N_{d}}{N_{d,max}}\right)^{10}\ \ \ \ \ \hfill\text{if $V_{M}<0$}\\
+1-\left(\frac{N_{d,min}}{N_{d}}\right)^{10}\ \ \ \ \ \hfill\text{if $V_{M}>0$}\end{cases}.
+(14)
+And the energy barriers for ion hopping are described as:
+Δ
+​
+W
+A
+f
+/
+r
+=
+Δ
+​
+W
+A
+​
+(
+1
+−
+γ
+2
+∓
+γ
+​
+π
+2
++
+γ
+​
+arcsin
+⁡
+(
+γ
+)
+)
+\Delta W_{A_{f/r}}=\Delta W_{A}\left(\sqrt{1-\gamma^{2}}\mp\gamma\frac{\pi}{2}+\gamma\arcsin{(\gamma)}\right)
+(15)
+γ
+=
+e
+​
+Z
+V
+O
+​
+α
+​
+E
+i
+​
+o
+​
+n
+Δ
+​
+W
+A
+​
+π
+\gamma=\frac{eZ_{V_{O}}\alpha E_{ion}}{\Delta W_{A}\pi}
+(16)
+E
+i
+​
+o
+​
+n
+=
+{
+V
+d
+/
+l
+d
+if
+V
+M
+<
+0
+(
+V
+p
++
+V
+d
++
+V
+S
+​
+c
+​
+h
+)
+/
+l
+c
+if
+V
+M
+>
+0
+E_{ion}=\begin{cases}V_{d}/l_{d}\ \ \ \ \ \hfill\text{if $V_{M}<0$}\\
+\left(V_{p}+V_{d}+V_{Sch}\right)/l_{c}\ \ \ \ \ \hfill\text{if $V_{M}>0$}\end{cases}
+(17)
+where
+Δ
+​
+W
+A
+\Delta W_{A}
+is the activation energy,
+l
+d
+l_{d}
+is the thickness of the disc region and
+l
+c
+l_{c}
+is the thickness of the hafnium oxide layer.
+Fig. 2:
+Simulation results of the memristor model in Python.
+(a)
+: Changing pulse length with fixed pulse amplitude.
+(b)
+: Changing pulse amplitude with fixed pulse length for the SET direction(i.e.
+V
+M
+<
+0
+V_{M}<0
+).
+(c)
+: Changing pulse amplitude with fixed pulse length for the RESET direction(i.e.
+V
+M
+>
+0
+V_{M}>0
+).
+(d)
+: Hand-tuned SET and RESET matching.
+With this physics-derived model, we can freely adjust the pulse length and the pulse amplitude to get various switching behaviour in both directions. As shown in Fig.
+2
+(a-c), higher pulse amplitudes and longer pulse length can make the device switch faster, but the intermediate states becomes less accessible. Lower pulse amplitudes can give us better accessibility to the intermediate states, but at the cost of switching delays. We matched the SET and RESET curves by hand tuning the voltages, and the results shown in Fig.
+2
+(d) are almost identical.
+To ease the use of the device in a on-chip learning scenario where the weights are first trained for task A and later adjusted for task B, we need to control the conductance range. If the conductance range is not controlled, a device might be pushed too far off towards the extreme. In this situation, it which will be hard to move back into the fast-switching region, with the low voltages that grant us access to the intermediate states. This could be implemented by control circuits that checks the device conductance, and skip some of the applied pulses that further push deice conductance beyond the specified range.
+II-D
+Noise Implementation
+To account for stochasticity, we implement variations selectively on parameters that are physically noisy. However, as described in Sec.
+II-B
+, in the simplified model, physical values are hidden behind the fitting parameters
+a
+x
+a_{x}
+-
+k
+x
+k_{x}
+in Eq.
+8
+-
+9
+. So we only induced noise with conductance update described in Sec
+II-C
+. In the original JART model
+[
+7
+]
+, noise are introduced in the oxygen vacancy boundaries:
+N
+d
+,
+m
+​
+a
+​
+x
+N_{d,max}
+,
+N
+d
+,
+m
+​
+i
+​
+n
+N_{d,min}
+and the filament geometry parameters:
+r
+d
+r_{d}
+,
+l
+d
+l_{d}
+. Because we introduced peripheral circuits that control the conductance ranges, we also added device-to-device noise on the conductance boundaries set by the control circuits:
+G
+m
+​
+a
+​
+x
+G_{max}
+,
+G
+m
+​
+i
+​
+n
+G_{min}
+.
+In
+[
+7
+]
+, device-to-device noise are introduced upon initialization, by drawing from a Gaussian distribution with variance scaled by the mean:
+X
+d
+​
+2
+​
+d
+∼
+𝒩
+⁡
+(
+X
+m
+​
+e
+​
+a
+​
+n
+,
+X
+m
+​
+e
+​
+a
+​
+n
+⋅
+σ
+)
+X_{d2d}\sim\mathcal{N}\left(X_{mean},X_{mean}\cdot\sigma\right)
+(18)
+and cycle-to-cycle noise is implemented as a random walk starting from the device-to-device initialization values, i.e.
+X
+0
+=
+X
+d
+​
+2
+​
+d
+X_{0}=X_{d2d}
+. For
+N
+d
+,
+m
+​
+a
+​
+x
+N_{d,max}
+and
+N
+d
+,
+m
+​
+i
+​
+n
+N_{d,min}
+, cycle-to-cycle noise were directly inserted:
+X
+t
++
+1
+=
+X
+t
++
+Ω
+⋅
+X
+t
+⋅
+σ
+,
+Ω
+∼
+U
+⁡
+(
+−
+1
+,
+1
+)
+X_{t+1}=X_{t}+\Omega\cdot X_{t}\cdot\sigma,\ \ \ \Omega\sim U\left(-1,1\right)
+(19)
+and for the filament geometry parameters
+r
+d
+r_{d}
+,
+l
+d
+l_{d}
+, the cycle-to-cycle noise is scaled by the update magnitude. This produces more noise when a larger update is applied, and less noise otherwise. However, with our ML use case, most weight updates occur in the first few epochs. As learning progresses, the updates become small and the cycle-to-cycle noise becomes negligible. So we added another additive cycle-to-cycle noise to the JART implementation:
+X
+t
++
+1
+=
+{
+X
+t
+⋅
+(
+1
++
+Ω
+1
+​
+σ
+a
+​
+d
+​
+d
++
+Ω
+2
+​
+σ
+m
+​
+u
+​
+l
+​
+t
+​
+(
+N
+d
+−
+N
+d
+,
+o
+​
+l
+​
+d
+N
+d
+,
+m
+​
+a
+​
+x
+−
+N
+d
+,
+o
+​
+l
+​
+d
+)
+)
+if
+V
+M
+<
+0
+X
+t
+⋅
+(
+1
++
+Ω
+1
+​
+σ
+a
+​
+d
+​
+d
++
+Ω
+2
+​
+σ
+m
+​
+u
+​
+l
+​
+t
+​
+(
+N
+d
+,
+o
+​
+l
+​
+d
+−
+N
+d
+N
+d
+,
+o
+​
+l
+​
+d
+−
+N
+d
+,
+m
+​
+i
+​
+n
+)
+)
+if
+V
+M
+>
+0
+Ω
+1
+,
+Ω
+2
+∼
+U
+⁡
+(
+−
+1
+,
+1
+)
+.
+\begin{split}X_{t+1}=\begin{cases}X_{t}\cdot\left(1+\Omega_{1}\sigma_{add}+\Omega_{2}\sigma_{mult}\left(\frac{N_{d}-N_{d,old}}{N_{d,max}-N_{d,old}}\right)\right)\\
+\hfill\text{if $V_{M}<0$}\\
+X_{t}\cdot\left(1+\Omega_{1}\sigma_{add}+\Omega_{2}\sigma_{mult}\left(\frac{N_{d,old}-N_{d}}{N_{d,old}-N_{d,min}}\right)\right)\\
+\hfill\text{if $V_{M}>0$}\end{cases}\\
+\Omega_{1},\ \Omega_{2}\sim U\left(-1,1\right).\end{split}
+(20)
+This additive noise accounts for the diffusion in the filament area, which happens with or without external stimulation.
+Optional boundaries can be specified to truncate the device-to-device noise to reasonable ranges or to limit the cycle-to-cycle random walk process during training.
+III
+Results
+We integrated the model described in Sec.
+II
+with the IBM aihwkit simulator
+[
+5
+]
+and tested the results on MNIST dataset
+[
+15
+]
+1
+1
+1
+The code for the modified aihwkit simulator with JART model integration and the test scripts used for this work are publicly available on GitHub at
+https://github.com/ZhenmingYu/aihwkit
+.
+. The model is integrated into a 3-layer fully connected network with sigmoid activation between the layers. We trained the network with stochastic gradient descent and a scheduler that decreases the learning rate by
+50
+%
+50\%
+for every 10 epochs. This is necessary because our device model has a very sharp transition in the middle of the conductance range (Fig.
+2
+). If a constant learning rate is used, the network parameters oscillate towards the end of the training, which damages the performance.
+Fig. 3:
+MNIST simulation results of
+accuracy
+(a)
+and loss
+(b)
+for simulations with realistic mixed noise, without any noise, and with floating point weights. Accuracy of device-to-device noise at the same scale
+(c)
+and based on realistic estimation
+(d)
+. Accuracy of cycle-to-cycle noise on
+N
+d
+,
+m
+​
+a
+​
+x
+N_{d,max}
+,
+N
+d
+,
+m
+​
+i
+​
+n
+N_{d,min}
+(e)
+and on
+l
+d
+l_{d}
+. Accuracy
+(f)
+and loss
+(g)
+for cycle-to-cycle noise on
+r
+d
+r_{d}
+.
+As shown in Fig.
+3
+(a), with the same network architecture, learning rate, and scheduler configuration, floating point weights achieved an accuracy of
+95
+%
+95\%
+. Our device model achieved an accuracy of
+93.8
+%
+93.8\%
+without any noise being applied, and with noise fitted experimentally in
+[
+7
+]
+, we can get a performance of
+88.3
+%
+88.3\%
+.
+From equations
+11
+-
+17
+, we can derive that noise on different parameters have different effects. Noise on
+N
+d
+,
+m
+​
+a
+​
+x
+N_{d,max}
+,
+N
+d
+,
+m
+​
+i
+​
+n
+N_{d,min}
+, and
+l
+d
+l_{d}
+only affect the update magnitude, they don’t change the sign of the update, so in the end they only affect the learning rate. Noise on
+r
+d
+r_{d}
+however, can affect the matching between the increment and decrement update steps. This is mainly due to the asymmetric change in
+E
+i
+​
+o
+​
+n
+E_{ion}
+and
+T
+T
+with variable
+r
+d
+r_{d}
+. As shown in Eq.
+17
+, with SET pulses,
+E
+i
+​
+o
+​
+n
+E_{ion}
+is related with
+r
+d
+r_{d}
+:
+E
+i
+​
+o
+​
+n
+=
+V
+d
+l
+d
+=
+I
+M
+⋅
+R
+d
+l
+d
+=
+I
+M
+⋅
+l
+d
+​
+(
+Z
+V
+O
+​
+e
+​
+A
+​
+N
+d
+​
+μ
+n
+)
+l
+d
+=
+I
+M
+​
+Z
+V
+O
+​
+e
+​
+N
+d
+​
+μ
+n
+​
+π
+​
+r
+d
+2
+.
+\begin{split}E_{ion}&=\frac{V_{d}}{l_{d}}=\frac{I_{M}\cdot R_{d}}{l_{d}}\\
+&=\frac{I_{M}\cdot l_{d}\left(Z_{V_{O}}eAN_{d}\mu_{n}\right)}{l_{d}}\\
+&=I_{M}Z_{V_{O}}eN_{d}\mu_{n}\pi r_{d}^{2}.\end{split}
+(21)
+However, with RESET pulses,
+E
+i
+​
+o
+​
+n
+E_{ion}
+is only related to noise-free parameters:
+E
+i
+​
+o
+​
+n
+=
+V
+p
++
+V
+d
++
+V
+S
+​
+c
+​
+h
+l
+c
+=
+V
+M
+−
+V
+s
+l
+c
+=
+V
+M
+−
+I
+M
+⋅
+(
+R
+T
+​
+i
+​
+O
+x
++
+R
+0
+​
+(
+1
++
+α
+l
+​
+R
+0
+​
+I
+M
+2
+​
+R
+t
+​
+h
+,
+l
+)
+)
+l
+c
+.
+\begin{split}E_{ion}&=\frac{V_{p}+V_{d}+V_{Sch}}{l_{c}}=\frac{V_{M}-V_{s}}{l_{c}}\\
+&=\frac{V_{M}-I_{M}\cdot\left(R_{TiO_{x}}+R_{0}\left(1+\alpha_{l}R_{0}{I_{M}}^{2}R_{th,l}\right)\right)}{l_{c}}.\end{split}
+(22)
+Noise in
+r
+d
+r_{d}
+also affects the local temperature
+T
+T
+through thermal resistances, and Eq.
+4
+becomes:
+T
+=
+{
+I
+M
+​
+(
+V
+M
+−
+V
+s
+)
+​
+R
+t
+​
+h
+,
+S
+​
+E
+​
+T
+⋅
+r
+d
+2
+r
+d
+,
+N
+​
+o
+​
+i
+​
+s
+​
+y
+2
++
+T
+0
+​
+if
+V
+M
+<
+0
+I
+M
+​
+(
+V
+M
+−
+V
+s
+)
+​
+R
+t
+​
+h
+,
+R
+​
+E
+​
+S
+​
+E
+​
+T
+⋅
+r
+d
+2
+r
+d
+,
+N
+​
+o
+​
+i
+​
+s
+​
+y
+2
++
+T
+0
+​
+if
+V
+M
+>
+0
+.
+T=\begin{cases}I_{M}\left(V_{M}-V_{s}\right)R_{th,SET}\cdot\frac{r_{d}^{2}}{r_{d,Noisy}^{2}}+T_{0}\hfill\text{if $V_{M}<0$}\\
+I_{M}\left(V_{M}-V_{s}\right)R_{th,RESET}\cdot\frac{r_{d}^{2}}{r_{d,Noisy}^{2}}+T_{0}\ \hfill\text{if $V_{M}>0$}\end{cases}.
+(23)
+where
+R
+t
+​
+h
+,
+S
+​
+E
+​
+T
+R_{th,SET}
+and
+R
+t
+​
+h
+,
+R
+​
+E
+​
+S
+​
+E
+​
+T
+R_{th,RESET}
+are different values. As a result, the local temperature will scale differently during SET and RESET for the same
+r
+d
+,
+N
+​
+o
+​
+i
+​
+s
+​
+y
+r_{d,Noisy}
+, and will then affect the switching behaviour in different ways.
+The effect of different noise can also be seen in the results. Fig.
+3
+(c) and (d) show the accuracy of the network with device-to-device noise. When the device-to-device noise are scaled to the same extent of
+30
+%
+30\%
+, noise on most parameters don’t affect the performance as much, and the network achieved accuracy close to the noise-free baseline. With device-to-device noise on
+r
+d
+r_{d}
+however, the network performance decreases significantly to about
+89.2
+%
+89.2\%
+. Using
+r
+d
+r_{d}
+noise based on a realistic estimation, where
+r
+d
+r_{d}
+is allowed a smaller spread, the performance is slightly increased to about
+90.7
+%
+90.7\%
+. Similar results can be seen with cycle-to-cycle noise. As shown in Fig.
+3
+(e) and (f), noise on
+N
+d
+,
+m
+​
+a
+​
+x
+N_{d,max}
+,
+N
+d
+,
+m
+​
+i
+​
+n
+N_{d,min}
+and
+l
+d
+l_{d}
+don’t affect performance much. The results are quite different for the cycle-to-cycle noise on
+r
+d
+r_{d}
+: The network is crippled with a large
+30
+%
+30\%
+noise directly applied in the random walk. The loss will not go down during training (Fig.
+3
+(h)), and an accuracy of only
+13.7
+%
+13.7\%
+is achieved (Fig.
+3
+(g)). However, with a small
+1
+%
+1\%
+noise directly applied, it becomes easier for the network to get out of local minima, and an accuracy beyond the baseline is achieved. Multiplicative noise scaled by the update have very little impact on the network performance, as they become negligible after a few training epochs.
+Because we used the simplified fit model (Sec.
+II-B
+) for current calculation, the voltage estimation across different layers will not change with noise on the disc region length
+l
+d
+l_{d}
+. As a result, noise on
+l
+d
+l_{d}
+appear to have little impact on the network performance in our tests. However, in reality,
+l
+d
+l_{d}
+should also be able to affect the network by changing the voltage drop across different layers, as shown in Eq.
+1
+-
+3
+. Nonetheless, we are still able to conclude that the matching between increment and decrement update steps is the most important property for training neural networks on memristors. This finding is also in line with previous publication
+[
+10
+]
+[
+16
+]
+.
+IV
+Conclusion
+We built a memristive machine learning simulator with physics-derived model and investigated the effect of noise from various sources based on it.
+This simulator unlocks many possibilities for the community. It opens up access to the pulse configurations, which enables us to explore better ways to match the performance-critical SET and RESET behaviours. It also exposes nonidealities rooted in different physical sources, which grants the ML community chances to develop new algorithms that target these nonidealities directly. On the other hand, it also gives material scientists a tool to evaluate the effect of different noise sources, which can guild them in developing novel device structures that alleviates noise on performance-critical parameters. With the random walk based cycle-to-cycle noise implementation, we can also disable the boundaries and train the model on different tasks. The parameters would then stray away from their original values, causing the device behavior to change after the training. This allow us to study the effect of device aging, and try to prevent performance loss while operating the devices.
+Acknowledgment
+This work was sponsored by the Federal Ministry of Education, Germany (project NEUROTEC-II grant no. 16ME0398K and 16ME0399). We thank Vasileios Ntinas for his help with the simplified model
+[
+8
+]
+, and Malte J. Rasch for his generous support on aihwkit
+[
+5
+]
+.
+Copyright
+© 2022 IEEE. Personal use of this material is permitted. Permission from IEEE must be obtained for all other uses, in any current or future media, including reprinting/republishing this material for advertising or promotional purposes, creating new collective works, for resale or redistribution to servers or lists, or reuse of any copyrighted component of this work in other works.
+References
+[1]
+C. Lammie and M. R. Azghadi, “Memtorch: A simulation framework for deep memristive cross-bar architectures,” in
+2020 IEEE international symposium on circuits and systems (ISCAS)
+. IEEE, 2020, pp. 1–5.
+[2]
+C. Lammie, W. Xiang, B. Linares-Barranco, and M. R. Azghadi, “Memtorch: An open-source simulation framework for memristive deep learning systems,”
+Neurocomputing
+, vol. 485, pp. 124–133, 2022.
+[3]
+X. Peng, S. Huang, H. Jiang, A. Lu, and S. Yu, “Dnn+ neurosim v2. 0: An end-to-end benchmarking framework for compute-in-memory accelerators for on-chip training,”
+IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems
+, vol. 40, no. 11, pp. 2306–2319, 2020.
+[4]
+S. Yu, H. Jiang, S. Huang, X. Peng, and A. Lu, “Compute-in-memory chips for deep learning: Recent trends and prospects,”
+IEEE Circuits and Systems Magazine
+, vol. 21, no. 3, pp. 31–56, 2021.
+[5]
+M. J. Rasch, D. Moreda, T. Gokmen, M. Le Gallo, F. Carta, C. Goldberg, K. El Maghraoui, A. Sebastian, and V. Narayanan, “A flexible and fast pytorch toolkit for simulating training and inference on analog crossbar arrays,” in
+2021 IEEE 3rd international conference on artificial intelligence circuits and systems (AICAS)
+. IEEE, 2021, pp. 1–4.
+[6]
+F. Cüppers, S. Menzel, C. Bengel, A. Hardtdegen, M. Von Witzleben, U. Böttger, R. Waser, and S. Hoffmann-Eifert, “Exploiting the switching dynamics of hfo2-based reram devices for reliable analog memristive behavior,”
+APL materials
+, vol. 7, no. 9, p. 091105, 2019.
+[7]
+C. Bengel, A. Siemon, F. Cüppers, S. Hoffmann-Eifert, A. Hardtdegen, M. von Witzleben, L. Hellmich, R. Waser, and S. Menzel, “Variability-aware modeling of filamentary oxide-based bipolar resistive switching cells using spice level compact models,”
+IEEE Transactions on Circuits and Systems I: Regular Papers
+, vol. 67, no. 12, pp. 4618–4630, 2020.
+[8]
+V. Ntinas, A. Ascoli, I. Messaris, Y. Wang, V. Rana, S. Menzel, and R. Tetzlaff, “Towards simplified physics-based memristor modeling of valence change mechanism devices,”
+IEEE Transactions on Circuits and Systems II: Express Briefs
+, 2022.
+[9]
+D. Ielmini and H.-S. P. Wong, “In-memory computing with resistive switching devices,”
+Nature electronics
+, vol. 1, no. 6, pp. 333–343, 2018.
+[10]
+C. Lee, K. Noh, W. Ji, T. Gokmen, and S. Kim, “Impact of asymmetric weight update on neural network training with tiki-taka algorithm,”
+Frontiers in neuroscience
+, p. 1554, 2022.
+[11]
+C. Lammie, W. Xiang, and M. R. Azghadi, “Modeling and simulating in-memory memristive deep learning systems: An overview of current efforts,”
+Array
+, p. 100116, 2021.
+[12]
+X. Fu, Q. Li, W. Wang, H. Xu, Y. Wang, W. Wang, H. Yu, and Z. Li, “High speed memristor-based ripple carry adders in 1t1r array structure,”
+IEEE Transactions on Circuits and Systems II: Express Briefs
+, 2022.
+[13]
+M. Mayahinia, A. Singh, C. Bengel, S. Wiefels, M. A. Lebdeh, S. Menzel, D. J. Wouters, A. Gebregiorgis, R. Bishnoi, R. Joshi
+et al.
+, “A voltage-controlled, oscillation-based adc design for computation-in-memory architectures using emerging rerams,”
+ACM Journal on Emerging Technologies in Computing Systems (JETC)
+, vol. 18, no. 2, pp. 1–25, 2022.
+[14]
+A. Hardtdegen, C. La Torre, F. Cüppers, S. Menzel, R. Waser, and S. Hoffmann-Eifert, “Improved switching stability and the effect of an internal series resistor in hfo 2/tio x bilayer reram cells,”
+IEEE transactions on electron devices
+, vol. 65, no. 8, pp. 3229–3236, 2018.
+[15]
+Y. LeCun and C. Cortes, “The mnist database of handwritten digits,” 2005.
+[16]
+T. Gokmen and W. Haensch, “Algorithm for training neural networks on resistive device arrays,”
+Frontiers in Neuroscience
+, vol. 14, p. 103, 2020.
+Experimental support, please
+view the build logs
+for errors. Generated by
+L
+A
+T
+E
+xml
+.
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+      support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+      methods listed below:
+Click the "Report Issue"
+(
+)
+button, located in the page header.
+Tip:
+You can select the relevant text first, to include it in your report.
+Our team has already identified
+the following issues
+. We appreciate your time reviewing and reporting rendering errors we
+      may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+      should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+      all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a
+list of packages that need conversion
+, and welcome
+developer contributions
+.
+We gratefully acknowledge support from our
+major funders
+,
+member institutions
+,
+,
+        and all contributors.
+About
+·
+Help
+·
+Contact
+·
+Subscribe
+·
+Copyright
+·
+Privacy
+·
+Accessibility
+·
+Operational Status
+(opens in new tab)

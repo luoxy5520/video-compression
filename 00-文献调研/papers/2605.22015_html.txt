@@ -1,0 +1,1376 @@
+ORBIS: Output-Guided Token Reduction with Distribution-Aware Matching for Video Diffusion Acceleration
+Skip to main content
+Report GitHub Issue
+×
+Title:
+Content selection saved. Describe the issue below:
+Description:
+Submit without GitHub
+Submit in GitHub
+Why HTML?
+Report Issue
+Back to Abstract
+Download PDF
+Contents
+Reading mode
+Colour theme
+Abstract.
+1
+Introduction
+2
+Background & Motivation
+2.1
+Diffusion Model and Token Reduction Approach
+2.2
+Limitations of Existing Input-Guided Approach
+2.3
+Limitations of Existing Matching Algorithm
+3
+ORBIS’s SW-HW Co-Design Strategy
+3.1
+Output-Guided Token Reduction Approach
+3.2
+Distribution-Aware Token Matching Algorithm
+3.3
+ORBIS’s Hardware Design
+4
+Evaluation
+4.1
+Accuracy Evaluation
+4.2
+Performance Evaluation
+5
+Conclusion
+6
+Acknowledgement
+References
+License: arXiv.org perpetual non-exclusive license
+arXiv:2605.22015v1 [cs.CV] 21 May 2026
+ORBIS: Output-Guided Token Reduction with Distribution-Aware Matching for Video Diffusion Acceleration
+Conference:
+63rd ACM/IEEE Design Automation Conference; July 26–29, 2026; Long Beach, CA, USA
+63rd ACM/IEEE Design Automation Conference (DAC ’26), July 26–29, 2026, Long Beach, CA, USA
+DOI:
+10.1145/3770743.3804346
+ISBN:
+979-8-4007-2254-7/2026/07
+CCS:
+Computer systems organization Architectures
+CCS:
+Computing methodologies Computer vision
+Hangyeol Lee
+Affiliation:
+KAIST
+,
+Daejeon
+,
+South Korea
+email:
+lhg4294@kaist.ac.kr
+and
+Joo-Young Kim
+Affiliation:
+KAIST
+,
+Daejeon
+,
+South Korea
+email:
+jooyoung1203@kaist.ac.kr
+Note:
+Corresponding author.
+©
+cc
+Abstract.
+Diffusion Transformer (DiT) has emerged as a powerful model architecture for generating high-quality images and videos. In the case of video DiT, 3D Spatio-Temporal Attention increases token length in proportion to the number of frames, sharply increasing computational cost. Token reduction methods mitigate this cost by exploiting spatial redundancy, but existing approaches rely on inaccurate similarity estimates and lightweight matching algorithms, resulting in poor matching quality and only marginal acceleration.
+To overcome these limitations, we propose ORBIS, an SW–HW co-designed accelerator for video DiT. ORBIS leverages the output activation from the previous timestep to obtain more accurate inter-token similarity, substantially improving matching quality and enabling a higher token reduction ratio. We further introduce a Distribution-Aware Token Matching (DATM) algorithm that captures global token distribution and explicitly minimizes token-pair loss for additional gains.
+To fully hide DATM latency, we design specialized, deeply pipelined hardware and minimize its hardware cost through quantization, occupying only 2.4% of total area with negligible accuracy loss. Extensive experiments show that ORBIS achieves about 2
+×
+\times
+higher token reduction ratio than the state-of-the-art approach, AsymRnR, while delivering up to 4.5
+×
+\times
+speedup and 79.3% energy reduction compared to an NVIDIA A100 GPU.
+Keywords:
+Diffusion Model, Token Reduction Approach, SW-HW Co-Design
+†
+†
+cc-license:
+by
+1.
+Introduction
+Figure 1.
+Execution timeline of four scenarios. For illustration, the diffusion process is simplified to two timesteps with three layers each.
+Recent progress in image
+(
+Rombach et al., 2022
+;
+Peebles and Xie, 2023
+;
+Chen et al., 2024a
+)
+and video generation
+(
+Kong et al., 2024
+;
+Yang et al., 2024
+;
+Wan et al., 2025
+;
+Team, 2024
+;
+Lin et al., 2024
+)
+has been primarily driven by innovations in diffusion models, which generate samples through an iterative denoising process over multiple timesteps. Building on this foundation, Diffusion Transformer (DiT)
+(
+Peebles and Xie, 2023
+)
+backbone further advances performance by effectively modeling global dependencies and scaling efficiently with model size. In video DiT, the model adopts 3D Spatio-Temporal Attention to extend image DiT into the temporal domain, ensuring temporal coherence. However, the introduction of 3D Attention substantially increases computational cost, as the token length scales proportionally with the number of frames. Combined with the quadratic complexity of the attention mechanism, this scaling substantially increases the computational workload of video DiT, resulting in substantial energy use and prolonged inference times. For instance, generating a 129-frame 544p video with the HunyuanVideo model
+(
+Kong et al., 2024
+)
+takes over 0.5 hours on an NVIDIA A100 GPU
+(
+NVIDIA Corporation, 2022
+)
+, showing the heavy computational burden of video DiT.
+To address the computational challenges of video DiT, several acceleration approaches have been proposed. Distillation-based approaches
+(
+Meng et al., 2023
+;
+Sauer et al., 2024
+;
+Luo et al., 2023b
+)
+aim to reduce the number of sampling steps and overall network complexity. However, these approaches typically require extensive retraining, resulting in significant training costs. Meanwhile, training-free caching approaches
+(
+Selvaraju et al., 2024
+;
+Zhao et al., 2025
+;
+Chen et al., 2024b
+;
+Liu et al., 2025b
+;
+Kahatapitiya et al., 2024
+;
+Lv et al., 2025
+;
+Zou et al., 2025
+;
+Liu et al., 2025a
+)
+skip redundant computations by reusing activations from previous timesteps, leveraging the temporal redundancy inherent in the diffusion model. However, these methods suffer from high memory demand, as all data to be reused for subsequent timesteps must be stored, and this burden becomes more severe in video DiT, where the number of tokens and activation size increase proportionally with the number of frames.
+For example, applying ToCa
+(
+Zou et al., 2025
+)
+or AdaCache
+(
+Kahatapitiya et al., 2024
+)
+to the HunyuanVideo model at 129 frames and 544p incurs an additional 77 GB of memory. Given a base requirement of 45 GB, this results in a substantial total of approximately 122 GB, which is about 2.7
+×
+\times
+the baseline. Moreover, this memory overhead is expected to exacerbate with model and spatiotemporal scaling, posing a significant bottleneck for future large-scale video DiTs.
+In contrast to caching approaches, token reduction approaches
+(
+Bolya and Hoffman, 2023
+;
+Sun et al., 2025
+;
+Lu et al., 2025
+)
+reduce computational cost by leveraging spatial redundancy among tokens within each timestep. Notably, these approaches incur only negligible memory overhead, since redundancy is represented by compact token index pairs rather than full activation tensors.
+These token index pairs are the core of the token reduction approach, as they determine which tokens are reduced and how the reduced tokens are reconstructed, thereby directly tied to its overall performance. However, prior studies have struggled to effectively determine these token index pairs, resulting in only marginal improvements in practical acceleration.
+As illustrated in Fig.
+1
+(b), existing token reduction approaches suffer from two fundamental limitations that ultimately degrade their overall performance.
+(1)
+They perform token matching based on the layer’s input activation (input-guiding). However, this activation provides only an inherently inaccurate approximation of the ground-truth output-token similarity, resulting in poor matching quality, leading to low reduction ratios and consequently limited speedup.
+(2)
+This input-guided matching forces these methods to adopt lightweight token matching algorithms.
+However, such lightweight designs incur substantial token-pair losses and further degrade matching quality.
+This constraint arises because matching must be initiated immediately before the layer where token reduction is applied. As it cannot overlap with the diffusion process, its latency becomes fully exposed, and only low-latency lightweight algorithms remain viable.
+As a result, these two limitations jointly degrade the matching quality, forcing the use of low reduction ratios, which in turn leads to limited speedup.
+To address these two limitations, we propose ORBIS, which consists of three main designs: Output-Guided Matching (OGM) for more accurate token similarity estimation, Distribution-Aware Token Matching (DATM) that explicitly minimizes token-pair loss, and a specialized hardware accelerator for fully hiding the execution latency of the DATM pipeline.
+OGM leverages the previous timestep’s output activation of the target layer for token matching. This provides a much closer approximation of the true output-token similarity than input-guided matching, consequently achieving a higher reduction ratio. Moreover, this output-guided design also allows the matching process to be initiated in the previous timestep, partially hiding its latency, making it viable to employ more sophisticated matching algorithms. Building on this opportunity, we propose DATM, which accounts for the global token distribution and progressively minimizes token-pair loss, thereby delivering additional performance gains. As shown in Fig.
+1
+(c), the combination of OGM and DATM achieves a significantly higher token reduction ratio compared to Fig.
+1
+(b). However, although OGM allows the matching process to overlap with the diffusion process, the matching latency of DATM remains high because it requires repeated large-scale vector processing for loss computation. As a result, its latency cannot be fully hidden, which in turn limits the attainable speedup. To address this, we design specialized hardware with a deeply pipelined datapath tailored to DATM’s vector-processing pattern. In addition, we apply quantization to significantly reduce the hardware cost with negligible impact on accuracy. This hardware fully hides the latency of DATM and maximizes the attainable speedup (Fig.
+1
+(d)).
+Our main contributions are summarized as follows:
+•
+We are the first to propose an output-guided token reduction approach, which provides more accurate token similarity estimation, thereby enabling a higher reduction ratio.
+•
+We propose a Distribution-Aware Token Matching (DATM) algorithm that jointly considers global token distribution and explicitly minimizes token-pair loss, yielding additional performance improvements.
+•
+We develop a specialized hardware accelerator for the DATM algorithm that introduces only minimal hardware overhead, while fully hiding its latency and thereby maximizing the attainable speedup.
+•
+ORBIS achieves approximately 2
+×
+\times
+higher token reduction ratio than the prior software-based method AsymRnR
+(
+Sun et al., 2025
+)
+, while also delivering up to 4.5
+×
+\times
+speedup and 79.3% energy reduction compared to an NVIDIA A100 GPU.
+2.
+Background & Motivation
+2.1.
+Diffusion Model and Token Reduction Approach
+Figure 2.
+(a) The structure of MMDiT block. (b) The process of the token reduction approach
+In diffusion models, the generation process begins with pure noise and progressively removes it over multiple denoising steps to produce the target sample (e.g., images or videos). Recently, DiT has become the predominant backbone for the denoising network due to its scalability and high-quality output. Building on DiT, modern diffusion models adopt Multi-Modal DiT (MMDiT), replacing the traditional separation between self-attention and cross-attention with unified attention over a concatenated token sequence. As shown in Fig.
+2
+(a), visual and text tokens are concatenated and jointly projected into Q, K, and V, then processed by a Scaled Dot-Product Attention (SDPA) followed by a Feed-Forward Network (FFN). These MMDiT blocks are stacked to form the denoising network, which is executed repeatedly over dozens of timesteps and thus incurs substantial computational cost.
+The token reduction approach is an effective way to reduce computational cost by exploiting spatial redundancy among tokens within each timestep. Unlike caching methods, which store activations for reuse across timesteps, token reduction records only token index pairs, incurring negligible memory overhead.
+Fig
+2
+(b) illustrates the pipeline of existing token reduction approaches
+(
+Bolya and Hoffman, 2023
+;
+Sun et al., 2025
+)
+, which proceeds as follows:
+(1)
+Token Index Matching:
+Given the input tensor, perform token matching based on its inter-token similarity to generate token index pairs.
+(2)
+Reduce:
+Apply the pairs to shorten the token sequence.
+(3)
+Compute:
+Process the reduced tokens with the target compute block (e.g., SDPA, FFN, etc.).
+(4)
+Restore:
+Apply the pairs to reconstruct the full-length output from the reduced result.
+These token index pairs play a central role in the Reduce and Restore processes, specifying which tokens are reduced and how the reduced tokens are reconstructed. Thus, their quality directly impacts the overall performance of token reduction methods. In the following sections, we discuss two key factors that degrade this quality and consequently limit the overall performance.
+Figure 3.
+Inter-token similarity heatmaps of the output activation versus (a) Input and (b) Previous output. (c) Cosine similarity between the output inter-token similarity map and those of the input and previous output.
+2.2.
+Limitations of Existing Input-Guided Approach
+Conventional input-guided matching fails to approximate the output inter-token similarity, which is the ground-truth input required for accurate token index pair construction.
+The ideal way to construct token index pairs is to use the inter-token similarity within the output activation, because token reduction inherently aims to skip redundant computations across spatially similar output tokens. However, since this ground-truth (GT) output activation is unavailable before processing, the pairs must instead be constructed using a substitute that closely approximates its inter-token similarity.
+As shown in Fig.
+2
+(b), prior studies have mainly used the input activation as this substitute input, but the heatmap in Fig.
+3
+(a) shows that its inter-token similarity differs significantly from that of the GT output activation.
+We observe strong temporal consistency in output activations across adjacent timesteps, and hypothesize their similarity maps are likewise consistent. As shown in Fig.
+3
+(b), the similarity map of the previous output closely resembles that of the GT output. This trend is further confirmed by the cosine similarity between the GT output similarity map and those derived from the input and previous output across all layers (Fig.
+3
+(c)). Consistent with the visualization results, the previous output similarity achieved a high correlation of 0.953, far exceeding the input’s 0.782. Based on this, we propose an output-guided token matching approach that leverages the previous timestep’s output similarity to predict the current timestep’s output similarity, thereby overcoming the limitations of input-guided matching and improving matching quality, which in turn leads to higher overall performance.
+Figure 4.
+Token matching algorithm: (a) Random-based. (b) Distribution-aware.
+2.3.
+Limitations of Existing Matching Algorithm
+Existing token reduction often relies on lightweight matching algorithms to minimize overhead, but such lightweight designs inevitably incur large matching losses and degrade the quality of the resulting token pairs. This reliance on lightweight matching arises from the structural limitation of input-guided matching: because it uses the input activation as the matching input, the matching process must be executed immediately before the reduce block. Since this matching occurs in a non-overlappable, pre-processing stage, its latency directly accrues to the end-to-end inference time and cannot be hidden by parallelism. A representative lightweight method is Bipartite Soft Matching (BSM)
+(
+Bolya and Hoffman, 2023
+)
+, shown in Fig.
+4
+(a), which randomly partitions tokens into destination
+(dst)
+and source
+(src)
+sets and then forms token pairs based on similarity, retaining only the top-k pairs according to the predefined reduction ratio.
+However, BSM inherently leads to large token-pair losses as its randomly selected
+dst
+tokens often fail to represent the overall token distribution. For high accuracy, the
+dst
+tokens must be representative so that each
+src
+token can find an appropriate reference while keeping the token-pair loss small. However, BSM selects
+dst
+tokens without considering the global distribution; thus, the references are frequently mismatched, the pair loss is not explicitly controlled, and the resulting pairs are inaccurate and unreliable. As shown in Fig.
+4
+(a), random selection may exclude a proper reference, forcing a yellow
+src
+to pair with a red
+dst
+and incurring large loss. In contrast, Fig.
+4
+(b) shows that selecting
+dst
+tokens to reflect the global distribution enables closer matches, yielding more uniform coverage and substantially smaller pair loss. Motivated by this, we introduce a distribution-aware matching algorithm that accounts for the global token distribution and progressively minimizes the token-pair loss, further improving overall performance.
+3.
+ORBIS’s SW-HW Co-Design Strategy
+3.1.
+Output-Guided Token Reduction Approach
+Based on the observation in Sec.
+2.2
+, we propose an output-guided token reduction approach that performs token matching using the previous timestep’s output activation, which significantly improves matching quality and overall performance. Accordingly, we divide the denoising timesteps into Full Computation (FC) steps and Reduced Computation (RC) steps. As illustrated in Fig.
+5
+, during FC timesteps, the model performs the main diffusion process and, in parallel, executes token index matching to generate index pairs for the upcoming RC timesteps, where these pairs are immediately used to apply token reduction. Given that Scaled Dot-Product Attention (SDPA) accounts for the majority of the total computation in video DiT, we apply token reduction only to SDPA.
+In the FC timesteps, the original DiT layers run without token reduction, while token index matching is performed in parallel at every layer using the SDPA output activations to generate index pairs. These pairs are stored in external memory and later consumed in the subsequent RC timesteps to apply token reduction. Because the matching results are used in the RC timesteps, the matching process can overlap with the main diffusion process in the FC timestep, allowing its latency to be hidden.
+On the other hand, in the RC timesteps, token reduction is applied by inserting additional reduce and restore blocks before and after SDPA, respectively. The index pairs generated during the FC timestep are fetched from the external memory and directly used by these blocks.
+Although this design superficially resembles caching-based approaches in that it preserves information from the previous timestep for the next, our method stores only compact index metadata rather than full activation tensors, resulting in negligible memory overhead. In practice, we schedule multiple RC timesteps after each FC timestep and reuse the identical index pairs across a short sequence of RC steps. Empirically, reusing the pairs for three RC timesteps provided the best trade-off, and we adopt this configuration throughout our design.
+Figure 5.
+ORBIS’s diffusion process. Each denoising timestep is divided into (a) Full-Computation and (b) Reduced-Computation timesteps.
+In summary, by exploiting the temporal consistency—using the previous timestep’s output activation as the input of token matching—our design fully leverages the inherent properties of the diffusion process. This yields far more accurate matching than input-guided approaches, enabling more aggressive token reduction while maintaining accuracy and ultimately delivering higher overall performance.
+This output-guided design stands in clear contrast to existing input-guided approaches, where matching must occur immediately before the compute block, fully exposing its latency. In our approach, the matching process can overlap with the FC timestep, allowing its latency to be partially hidden and creating headroom to employ more sophisticated matching algorithms. Building on this opportunity, the next section introduces our distribution-aware token matching algorithm, which further improves the matching quality and, in turn, delivers additional performance gains.
+3.2.
+Distribution-Aware Token Matching Algorithm
+In Sec.
+2.3
+, we identified that existing random-based token matching leads to large token-pair loss as it ignores the global token distribution and often selects unrepresentative destination (
+dst
+) tokens. To address this limitation, we propose a Distribution-Aware Token Matching (DATM) algorithm that explicitly incorporates global distribution information by clustering similar tokens and selecting representative tokens in each cluster as
+dst
+tokens. Specifically, DATM updates the
+dst
+tokens to explicitly minimize the global token-pair loss and performs this optimization iteratively to continuously refine the token correspondence. Through this loss-driven refinement, DATM significantly improves the quality of the resulting token index pairs, leading to overall performance.
+Algorithm 1
+Distribution-Aware Token Matching Algorithm
+Input:
+Input tensor
+𝐗
+N
+×
+D
+\mathbf{X}^{N\times D}
+;
+Number of Dst tokens
+K
+K
+;
+Convergence pair-loss threshold
+ε
+\varepsilon
+;
+Top-k ratio
+r
+∈
+(
+0
+,
+1
+]
+r\in(0,1]
+Output:
+Dst–Src token index pairs
+𝒫
+=
+{
+(
+i
+dst
+,
+j
+src
+)
+}
+\mathcal{P}=\{(i_{\text{dst}},j_{\text{src}})\}
+Step-1) Dst&Src Initialization.
+𝐃𝐬𝐭
+K
+×
+D
+←
+RandomSample
+⁡
+(
+𝐗
+,
+K
+)
+\mathbf{Dst}^{K\times D}\leftarrow\mathrm{RandomSample}(\mathbf{X},K)
+𝐒𝐫𝐜
+(
+N
+−
+K
+)
+×
+D
+←
+RemainingTokens
+⁡
+(
+𝐗
+,
+𝐃𝐬𝐭
+)
+\mathbf{Src}^{(N-K)\times D}\leftarrow\mathrm{RemainingTokens}(\mathbf{X},\mathbf{Dst})
+repeat
+Step-2) Dst-Src Pairing.
+Distance
+​
+[
+K
+,
+N
+−
+K
+]
+←
+L2loss
+⁡
+(
+𝐃𝐬𝐭
+,
+𝐒𝐫𝐜
+)
+\text{Distance}[K,N-K]\leftarrow\mathrm{L2loss}(\mathbf{Dst},\mathbf{Src})
+ClosestDist
+[
+N
+−
+K
+]
+,
+ClosestIdx
+[
+N
+−
+K
+]
+←
+min
+k
+Distance
+[
+k
+,
+:
+]
+\text{ClosestDist}[N-K],\;\text{ClosestIdx}[N-K]\leftarrow\min_{k}\text{Distance}[k,:]
+IdxPairs
+←
+{
+(
+ClosestIdx
+[
+n
+]
+,
+n
+)
+∣
+n
+=
+0
+.
+.
+N
+−
+K
+−
+1
+}
+\text{IdxPairs}\leftarrow\{(\text{ClosestIdx}[n],\,n)\mid n=0..N-K-1\}
+Step-3) Convergence Check.
+Loss
+←
+Average
+⁡
+(
+ClosestDist
+)
+\text{Loss}\leftarrow\mathrm{Average}(\text{ClosestDist})
+⊳
+\triangleright
+Loss : Token-Pair Loss
+if
+​
+(
+PrevLoss
+−
+Loss
+<
+ε
+)
+​
+then
+break
+\text{if }(\text{PrevLoss}-\text{Loss}<\varepsilon)\text{ then {break}}
+PrevLoss
+←
+Loss
+\text{PrevLoss}\leftarrow\text{Loss}
+Step-4) Dst Update.
+𝐔𝐩𝐝𝐚𝐭𝐞𝐝𝐃𝐬𝐭
+[
+𝐤
+]
+←
+Average
+{
+𝐗
+[
+𝐧
+]
+∣
+(
+k
+,
+n
+)
+∈
+IdxPairs
+}
+,
+k
+=
+0
+.
+.
+K
+−
+1
+\mathbf{UpdatedDst[k]}\leftarrow\mathrm{Average}\{\mathbf{X[n]}\mid(k,n)\in\text{IdxPairs}\},\;k=0..K-1
+𝐔𝐩𝐝𝐚𝐭𝐞𝐝𝐃𝐬𝐭
+←
+NearestToken
+⁡
+(
+𝐗
+,
+𝐔𝐩𝐝𝐚𝐭𝐞𝐝𝐃𝐬𝐭
+)
+\mathbf{UpdatedDst}\leftarrow\mathrm{NearestToken}(\mathbf{X},\mathbf{UpdatedDst})
+𝐃𝐬𝐭
+←
+𝐔𝐩𝐝𝐚𝐭𝐞𝐝𝐃𝐬𝐭
+\mathbf{Dst}\leftarrow\mathbf{UpdatedDst}
+𝐒𝐫𝐜
+←
+RemainingTokens
+⁡
+(
+𝐗
+,
+𝐃𝐬𝐭
+)
+\mathbf{Src}\leftarrow\mathrm{RemainingTokens}(\mathbf{X},\mathbf{Dst})
+Step-5) Top-k Selection.
+𝒫
+←
+Topk
+⁡
+(
+IdxPairs
+,
+ClosestDist
+,
+r
+)
+\mathcal{P}\leftarrow\mathrm{Topk}(\text{IdxPairs},\text{ClosestDist},r)
+⊳
+\triangleright
+𝒫
+\mathcal{P}
+: Final Dst-Src Token Indx Pair
+DATM proceeds as follows (Algorithm
+1
+). First, it randomly selects
+K
+K
+tokens from
+X
+X
+to form the initial
+dst
+set, while assigning all remaining tokens to the
+src
+set
+(Dst
+&
+\&
+Src Init.)
+. Next, it computes the pairwise L2 loss between all
+dst
+and
+src
+tokens and assigns each
+src
+token to its nearest
+dst
+token
+(Dst–Src Pairing)
+. It then averages the overall token-pair L2 loss and checks whether the change from the previous iteration is smaller than
+ϵ
+\epsilon
+(Convergence Check)
+. If the convergence criterion is met, the iterative process ends. Otherwise, it updates each
+dst
+token by computing the mean of its
+dst–src
+group and selecting the token closest to this mean
+(Dst Update)
+, after which the algorithm repeats the sequence of
+Dst–Src Pairing
+,
+Convergence Check
+, and
+Dst Update
+until convergence. Once the iterations finish, the algorithm produces the final
+dst–src
+index pairs, applies top-k selection based on a predefined ratio, and uses the resulting pairs for token reduction
+(Top-k Selection)
+. Through this iterative process, our proposed algorithm progressively updates the
+dst
+tokens to explicitly minimize the token-pair loss, thereby improving the quality of token matching and enabling a higher token reduction ratio.
+However, this matching algorithm requires a substantial amount of vector processing due to large-scale loss computations and reduction operations. As a result, it is inefficient on conventional GPU architectures, suffers from excessive latency, and its runtime cannot be fully hidden behind the main diffusion process. These limitations motivate the need for a specialized hardware design tailored to the characteristics of DATM.
+To reduce hardware cost, we apply 4-bit channel-wise quantization to DATM. The resulting accuracy degradation is negligible because the algorithm relies on relative token relationships rather than absolute feature values; small perturbations in individual values have little effect on the similarity ordering among tokens. Furthermore, the iterative refinement process reduces the token-pair loss by a much larger margin than the minor quantization-induced perturbations, effectively compensating for quantization errors and preserving both matching quality and overall performance. In the next section, we describe the hardware architecture that implements ORBIS’s diffusion process.
+3.3.
+ORBIS’s Hardware Design
+Fig.
+6
+illustrates the overall ORBIS’s hardware architecture, which consists of three main components: Diffusion Execution Engine (DXE), Quantization Engine (QE), and DATM Engine. The DXE performs the main diffusion process and is composed of a Systolic Array (SA) and a Vector Processing Unit (VPU). The QE performs 4-bit channel-wise quantization to produce quantized activations, and the DATM Engine operates on these quantized activations through a deeply pipelined datapath optimized for the vector-processing pattern of the proposed DATM algorithm. These components work together to translate ORBIS’s algorithm-driven high token reduction ratio into real end-to-end speedup by fully hiding the token-matching latency behind the main diffusion process, while incurring minimal hardware overhead.
+The ORBIS’s diffusion process proceeds as follows. During the FC timestep, DXE performs the original diffusion process. Once the SDPA output is available, QE computes per-channel scale factors and performs 4-bit quantization using the VPU inside DXE, while SA continues its computation in parallel.
+After quantization, the DATM Engine receives the quantized activations and executes the DATM algorithm. The Distance Accumulation Unit (DAU) and Min Tree module jointly perform the
+Dst–Src Pairing
+stage through a deeply pipelined datapath, applying scale factors, accumulating distances, and performing on-the-fly reductions. This fully pipelined structure drastically shortens DATM latency, allowing it to be completely hidden behind the diffusion computation. The remaining stages—
+Dst Update
+and
+Convergence Check
+—are handled by vector units in the DATM engine.
+Finally,
+Top-k Selection
+is performed via a bitonic sorting network
+(
+Batcher, 1968
+)
+implemented with comparator arrays. Once the final token index pairs are generated, they are stored in external memory for all layers and directly used for token reduction and restoration during RC timesteps.
+Figure 6.
+The overview of ORBIS’s hardware architecture
+4.
+Evaluation
+4.1.
+Accuracy Evaluation
+Experimental setup.
+We employ two representative video diffusion models: CogVideoX
+(
+Yang et al., 2024
+)
+and HunyuanVideo
+(
+Kong et al., 2024
+)
+. CogVideoX is evaluated on 49-frame videos at a resolution of 480
+×
+\times
+720, while HunyuanVideo is evaluated on 129-frame videos at a resolution of 544
+×
+\times
+960. Both models are evaluated using the VBench dataset
+(
+Huang et al., 2023
+)
+. Video fidelity is measured by the VBench score, and perceptual reconstruction quality is evaluated using PSNR
+(
+Huynh-Thu and Ghanbari, 2008
+)
+, SSIM
+(
+Wang et al., 2004
+)
+, and LPIPS
+(
+Zhang et al., 2018
+)
+relative to the vanilla model’s output.
+For comparison, we benchmark ORBIS against the state-of-the-art algorithm AsymRnR
+(
+Sun et al., 2025
+)
+, based on its officially released implementation.
+Accuracy.
+Table
+1
+reports model accuracy and the average token reduction ratio. Compared with AsymRnR, ORBIS achieves both higher accuracy and a substantially larger reduction ratio. This is enabled by our output-guided and distribution-aware design, which improves token-pair quality to simultaneously attain high accuracy and reduction levels beyond prior methods.
+Table
+2
+presents the ablation study on model accuracy and shows that the impact of quantization is negligible. This robustness arises because DATM’s iterative refinement reduces token-pair loss by a margin far exceeding these minor perturbations, effectively neutralizing quantization errors and maintaining matching quality.
+4.2.
+Performance Evaluation
+Experimental setup.
+We implement a custom cycle-level simulator with Ramulator 2.0
+(
+Luo et al., 2023a
+)
+. We use the NVIDIA A100 80GB PCIe
+(
+NVIDIA Corporation, 2022
+)
+as the comparison baseline, and measure its latency and power using NVIDIA Nsight System
+(
+NVIDIA, 2024
+)
+and NVIDIA-SMI
+(
+NVIDIA, n.d.
+)
+. For a fair comparison, we scale ORBIS’s hardware to 38 instances to match the A100’s FP16 peak compute performance and memory bandwidth, and set its global memory to 40 MB to match the A100’s L2 cache capacity
+(
+, 2020
+)
+. To measure the area and power of ORBIS’s hardware, we implement the design in SystemVerilog and synthesize it using Synopsys Design Compiler
+(
+Synopsys, n.d.
+)
+under a 28nm technology node targeting 1GHz. For energy estimation, we assume a dram energy cost of 3.9 pJ/bit
+(
+O’Connor et al., 2017
+)
+.
+Table 1.
+Evaluation of model accuracy
+Table 2.
+Ablation study on model accuracy
+Configurations.
+We compare ORBIS with the state-of-the-art token reduction approach AsymRnR (on A100 GPU) and evaluate four configurations: ORBIS
+BASE
+, ORBIS
+OGM
+, ORBIS
+OGM+DATM
+, and ORBIS
+ALL
+.
+On the hardware side, the first three configurations use only the Diffusion Execution Engine (DXE), whereas ORBIS
+ALL
+uses the full ORBIS’s hardware, including the Quantization Engine (QE) and the DATM engine.
+On the software side, ORBIS
+BASE
+runs the vanilla model; ORBIS
+OGM
+applies only OGM with conventional input-guided matching; ORBIS
+OGM+DATM
+adds the non-quantized DATM algorithm; Finally, ORBIS
+ALL
+applies all proposed software techniques—including the quantized DATM algorithm.
+Speedup.
+Fig.
+7
+(a) shows the normalized speedup of the two models relative to the A100 GPU. AsymRnR achieves only 1.1
+×
+\times
+–1.2
+×
+\times
+speedup due to its limited token reduction ratio. ORBIS
+BASE
+reaches 2.7
+×
+\times
+–2.9
+×
+\times
+thanks to ORBIS’s hardware specialization for diffusion workloads. Incorporating OGM further improves the speedup to 3.2
+×
+\times
+–3.7
+×
+\times
+in ORBIS
+OGM
+. In contrast, ORBIS
+OGM+DATM
+drops to 0.3
+×
+\times
+–0.6
+×
+\times
+as the DXE alone lacks the vector-processing capability required by DATM. Finally, ORBIS
+ALL
+achieves a 3.5
+×
+\times
+–4.5
+×
+\times
+speedup by leveraging the specialized DATM engine with a deeply pipelined datapath, clearly demonstrating the necessity of hardware support.
+Figure 7.
+Evaluation of normalized (a) Speedup, (b) Energy consumption
+Figure 8.
+(a) Area, (b) Power breakdown of ORBIS’s hardware
+Energy Consumption.
+Fig.
+7
+(b) shows the normalized energy consumption relative to the A100 GPU. AsymRnR achieves only a 9.1%–16.7% reduction in energy. ORBIS
+BASE
+attains a 61.7%–65.3% reduction thanks to the specialized ORBIS hardware, and adding OGM further improves the savings to 66.6%–72.5% in ORBIS
+OGM
+. Notably, ORBIS
+OGM+DATM
+attains 68.7%–76.0% despite its low speed-up, since energy is determined by total computation rather than latency.
+Finally, ORBIS
+ALL
+reaches the highest 71.2%–79.3%, as running quantized DATM on the specialized engine further decreases energy consumption.
+Area and power breakdown.
+Fig.
+8
+summarizes the area and power breakdown of ORBIS’s hardware, which occupies 470.9mm
+2
+/ 332.1W in 28nm process and scales to 14.8mm
+2
+/124.5W at 7nm
+(
+Sarangi and Baas, 2021
+)
+. The corresponding 7nm A100 GPU measures 596.8mm
+2
+and 300W, indicating that ORBIS’s hardware offers substantially higher area and power efficiency. The systolic array accounts for the majority of resources, while the additional hardware introduced for DATM —the DATM engine and the quantization engine—occupies only a negligible fraction of the total area and power. This minimal overhead results from our 4-bit quantization scheme, which greatly reduces the size of each processing unit and enables the DATM algorithm to be implemented with minimal hardware cost.
+5.
+Conclusion
+ORBIS combines an output-guided token reduction approach and the Distribution-Aware Token Matching algorithm with specialized hardware that fully hides matching latency while incurring minimal area overhead and negligible accuracy degradation. ORBIS achieves almost 2
+×
+\times
+higher token reduction ratio than the state-of-the-art method, AsymRnR, and delivers up to 4.5
+×
+\times
+speedup and 79.3% energy reduction compared to an NVIDIA A100 GPU.
+6.
+Acknowledgement
+This work was supported by the Institute of Information & Communications Technology Planning & Evaluation (IITP) through the Graduate School of AI Semiconductor(IITP-2026-RS-2023-00256472), and the IITP-ITRC program(IITP-2026-RS-2020-II201847), all funded by the Korea government(MSIT). The EDA tool was supported by the IC Design Education Center(IDEC), Korea.
+References
+Batcher (1968)
+K. E. Batcher
+Sorting networks and their applications
+.
+In
+Proceedings of the April 30–May 2, 1968, Spring Joint Computer Conference
+,
+pp.
+307–314
+.
+Cited by:
+§3.3
+.
+Bolya and Hoffman (2023)
+D. Bolya and J. Hoffman
+Token merging for fast stable diffusion
+.
+In
+Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)
+,
+pp.
+4599–4603
+.
+External Links:
+Link
+Cited by:
+§1
+,
+§2.1
+,
+§2.3
+.
+Chen
+et al.
+(2024a)
+J. Chen, C. Ge, E. Xie, Y. Wu, L. Yao, X. Ren, Z. Wang, P. Luo, H. Lu, and Z. Li
+Pixart-
+σ
+\sigma
+weak-to-strong training of diffusion transformer for 4k text-to-image generation
+.
+arXiv preprint arXiv:2403.04692
+.
+Cited by:
+§1
+.
+Chen
+et al.
+(2024b)
+P. Chen, M. Shen, P. Ye, J. Cao, C. Tu, C. Bouganis, Y. Zhao, and T. Chen
+Delta-dit: a training-free acceleration method tailored for diffusion transformers
+.
+arXiv preprint arXiv:2406.01125
+.
+External Links:
+Link
+Cited by:
+§1
+.
+Huang
+et al.
+(2023)
+Z. Huang, Y. Wang, X. Yang, W. Wang, X. Wu, T. Zhang, Y. Qiao, Y. Li, and J. Dai
+VBench: comprehensive benchmark suite for video generative models
+.
+In
+Advances in Neural Information Processing Systems (NeurIPS)
+,
+Cited by:
+§4.1
+.
+Huynh-Thu and Ghanbari (2008)
+Q. Huynh-Thu and M. Ghanbari
+A study of the psnr metric for image quality assessment
+.
+EURASIP Journal on Image and Video Processing
+,
+pp.
+1–7
+.
+Cited by:
+§4.1
+.
+Kahatapitiya
+et al.
+(2024)
+K. Kahatapitiya, H. Liu, S. He, D. Liu, M. Jia, C. Zhang, M. S. Ryoo, and T. Xie
+Adaptive caching for faster video generation with diffusion transformers
+.
+arXiv preprint arXiv:2411.02397
+.
+External Links:
+Link
+Cited by:
+§1
+.
+Kong
+et al.
+(2024)
+W. Kong, Q. Tian, Z. Zhang, R. Min, Z. Dai, J. Zhou, J. Xiong, X. Li, B. Wu, J. Zhang,
+et al.
+Hunyuanvideo: a systematic framework for large video generative models
+.
+arXiv preprint arXiv:2412.03603
+.
+Cited by:
+§1
+,
+§4.1
+.
+Lin
+et al.
+(2024)
+B. Lin, Y. Ge, X. Cheng, Z. Li, B. Zhu, S. Wang, X. He, Y. Ye, S. Yuan, L. Chen,
+et al.
+Open-sora plan: open-source large video generation model
+.
+arXiv preprint arXiv:2412.00131
+.
+Cited by:
+§1
+.
+Liu
+et al.
+(2025a)
+H. Liu, Y. Cheng, W. Miao, Z. Liu, A. Chen, J. Lin, Y. Yao, C. Chen, J. Leng, Y. Feng, and M. Guo
+Astraea: a token-wise acceleration framework for video diffusion transformers
+.
+arXiv preprint arXiv:2506.05096
+.
+External Links:
+Link
+Cited by:
+§1
+.
+Liu
+et al.
+(2025b)
+H. Liu, W. Zhang, J. Xie, F. Faccio, M. Xu, T. Xiang, M. Z. Shou, J. Perez-Rua, and J. Schmidhuber
+Faster diffusion via temporal attention decomposition
+.
+Transactions on Machine Learning Research (TMLR)
+.
+Note:
+Accepted to TMLR
+External Links:
+Link
+Cited by:
+§1
+.
+Lu
+et al.
+(2025)
+W. Lu, S. Zheng, Y. Xia, and S. Wang
+ToMA: token merge with attention for diffusion models
+.
+In
+Forty-second International Conference on Machine Learning
+,
+External Links:
+Link
+Cited by:
+§1
+.
+Luo
+et al.
+(2023a)
+H. Luo, Y. C. Tuğrul, F. N. Bostancı, A. Olgun, A. G. Yağlıkçı, and O. Mutlu
+Ramulator 2.0: a modern, modular, and extensible dram simulator
+.
+External Links:
+2308.11030
+,
+Link
+Cited by:
+§4.2
+.
+Luo
+et al.
+(2023b)
+S. Luo, Y. Tan, S. Patil, D. Gu, P. von Platen, A. Passos, L. Huang, J. Li, and H. Zhao
+LCM-lora: a universal stable-diffusion acceleration module
+.
+arXiv preprint arXiv:2311.05556
+.
+External Links:
+Link
+Cited by:
+§1
+.
+Lv
+et al.
+(2025)
+Z. Lv, C. Si, J. Song, Z. Yang, Y. Qiao, Z. Liu, and K. K. Wong
+FasterCache: training-free video diffusion model acceleration with high quality
+.
+In
+Proceedings of the International Conference on Learning Representations (ICLR)
+,
+Note:
+ICLR 2025
+External Links:
+Link
+Cited by:
+§1
+.
+Meng
+et al.
+(2023)
+C. Meng, R. Rombach, R. Gao, D. P. Kingma, S. Ermon, J. Ho, and T. Salimans
+On distillation of guided diffusion models
+.
+In
+Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+,
+pp.
+14297–14306
+.
+Cited by:
+§1
+.
+[17]
+(2020)
+NVIDIA ampere architecture in-depth
+.
+Technical report
+NVIDIA Corporation
+.
+Note:
+Whitepaper
+External Links:
+Link
+Cited by:
+§4.2
+.
+NVIDIA Corporation (2022)
+NVIDIA Corporation
+NVIDIA a100 tensor core gpu datasheet
+.
+Note:
+https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/a100/pdf/nvidia-a100-datasheet-nvidia-us-2188504-web.pdf
+Cited by:
+§1
+,
+§4.2
+.
+NVIDIA (2024)
+NVIDIA
+NVIDIA nsight systems
+.
+Note:
+https://developer.nvidia.com/nsight-systems
+Cited by:
+§4.2
+.
+NVIDIA (n.d.)
+NVIDIA
+System management interface (nvidia-smi)
+.
+Note:
+https://developer.nvidia.com/system-management-interface
+Cited by:
+§4.2
+.
+O’Connor
+et al.
+(2017)
+M. O’Connor, N. Chatterjee, A. Agrawal, D. Lee, S. W. Keckler, J. Wilson, and W. J. Dally
+Fine-grained dram: energy-efficient dram for extreme bandwidth systems
+.
+In
+MICRO-50: 50th Annual IEEE/ACM International Symposium on Microarchitecture
+,
+pp.
+41–54
+.
+Cited by:
+§4.2
+.
+Peebles and Xie (2023)
+W. Peebles and S. Xie
+Scalable diffusion models with transformers
+.
+In
+Proceedings of the IEEE/CVF International Conference on Computer Vision
+,
+pp.
+4195–4205
+.
+Cited by:
+§1
+.
+Rombach
+et al.
+(2022)
+R. Rombach, A. Blattmann, D. Lorenz, P. Esser, and B. Ommer
+High-resolution image synthesis with latent diffusion models
+.
+In
+Proceedings of the IEEE/CVF conference on computer vision and pattern recognition
+,
+pp.
+10684–10695
+.
+Cited by:
+§1
+.
+Sarangi and Baas (2021)
+S. Sarangi and B. Baas
+DeepScaleTool: a tool for the accurate estimation of technology scaling in the deep-submicron era
+.
+In
+Proceedings of the 2021 IEEE International Symposium on Circuits and Systems (ISCAS)
+,
+pp.
+1–5
+.
+Cited by:
+§4.2
+.
+Sauer
+et al.
+(2024)
+A. Sauer, D. Lorenz, A. Blattmann, and R. Rombach
+Adversarial diffusion distillation
+.
+In
+European Conference on Computer Vision (ECCV)
+,
+Lecture Notes in Computer Science
+, Vol.
+15144
+,
+pp.
+87–103
+.
+Cited by:
+§1
+.
+Selvaraju
+et al.
+(2024)
+P. Selvaraju, T. Ding, T. Chen, I. Zharkov, and L. Liang
+FORA: fast-forward caching in diffusion transformer acceleration
+.
+arXiv preprint arXiv:2407.01425
+.
+External Links:
+Link
+Cited by:
+§1
+.
+Sun
+et al.
+(2025)
+W. Sun, R. Tu, J. Liao, Z. Jin, and D. Tao
+AsymRnR: video diffusion transformers acceleration with asymmetric reduction and restoration
+.
+In
+Proceedings of the 42nd International Conference on Machine Learning (ICML)
+,
+Vol.
+267
+,
+pp.
+57694–57711
+.
+Cited by:
+4th item
+,
+§1
+,
+§2.1
+,
+§4.1
+.
+Synopsys (n.d.)
+Synopsys
+Design compiler
+.
+Note:
+https://www.synopsys.com/implementation-and-signoff/rtl-synthesis-test/dc-ultra.html
+Cited by:
+§4.2
+.
+Team (2024)
+G. Team
+Mochi 1
+.
+GitHub
+.
+Note:
+https://github.com/genmoai/models
+Cited by:
+§1
+.
+Wan
+et al.
+(2025)
+T. Wan, A. Wang, B. Ai, B. Wen, C. Mao, C. Xie, D. Chen, F. Yu, H. Zhao, J. Yang, J. Zeng, J. Wang, J. Zhang, J. Zhou, J. Wang, J. Chen, K. Zhu, K. Zhao, K. Yan, L. Huang, M. Feng, N. Zhang, P. Li, P. Wu, R. Chu, R. Feng, S. Zhang, S. Sun, T. Fang, T. Wang, T. Gui, T. Weng, T. Shen, W. Lin, W. Wang, W. Wang, W. Zhou, W. Wang, W. Shen, W. Yu, X. Shi, X. Huang, X. Xu, Y. Kou, Y. Lv, Y. Li, Y. Liu, Y. Wang, Y. Zhang, Y. Huang, Y. Li, Y. Wu, Y. Liu, Y. Pan, Y. Zheng, Y. Hong, Y. Shi, Y. Feng, Z. Jiang, Z. Han, Z. Wu, and Z. Liu
+Wan: open and advanced large-scale video generative models
+.
+arXiv preprint arXiv:2503.20314
+.
+Cited by:
+§1
+.
+Wang
+et al.
+(2004)
+Z. Wang, A. C. Bovik, H. R. Sheikh, and E. P. Simoncelli
+Image quality assessment: from error visibility to structural similarity
+.
+IEEE Transactions on Image Processing
+13
+(
+4
+),
+pp.
+600–612
+.
+Cited by:
+§4.1
+.
+Yang
+et al.
+(2024)
+Z. Yang, J. Teng, W. Zheng, M. Ding, S. Huang, J. Xu, Y. Yang, W. Hong, X. Zhang, G. Feng,
+et al.
+CogVideoX: text-to-video diffusion models with an expert transformer
+.
+arXiv preprint arXiv:2408.06072
+.
+Cited by:
+§1
+,
+§4.1
+.
+Zhang
+et al.
+(2018)
+R. Zhang, P. Isola, A. A. Efros, E. Shechtman, and O. Wang
+The unreasonable effectiveness of deep features as a perceptual metric
+.
+In
+Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)
+,
+pp.
+586–595
+.
+Cited by:
+§4.1
+.
+Zhao
+et al.
+(2025)
+X. Zhao, X. Jin, K. Wang, and Y. You
+Real-time video generation with pyramid attention broadcast
+.
+In
+Proceedings of the International Conference on Learning Representations (ICLR)
+,
+Note:
+ICLR 2025
+External Links:
+Link
+Cited by:
+§1
+.
+Zou
+et al.
+(2025)
+C. Zou, X. Liu, T. Liu, S. Huang, and L. Zhang
+Accelerating diffusion transformers with token-wise feature caching
+.
+In
+Proceedings of the International Conference on Learning Representations (ICLR)
+,
+Note:
+ICLR 2025
+External Links:
+Link
+Cited by:
+§1
+.
+Experimental support, please
+view the build logs
+for errors. Generated by
+L
+A
+T
+E
+xml
+.
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+      support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+      methods listed below:
+Click the "Report Issue"
+(
+)
+button, located in the page header.
+Tip:
+You can select the relevant text first, to include it in your report.
+Our team has already identified
+the following issues
+. We appreciate your time reviewing and reporting rendering errors we
+      may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+      should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+      all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a
+list of packages that need conversion
+, and welcome
+developer contributions
+.
+We gratefully acknowledge support from our
+major funders
+,
+member institutions
+,
+,
+        and all contributors.
+About
+·
+Help
+·
+Contact
+·
+Subscribe
+·
+Copyright
+·
+Privacy
+·
+Accessibility
+·
+Operational Status
+(opens in new tab)
