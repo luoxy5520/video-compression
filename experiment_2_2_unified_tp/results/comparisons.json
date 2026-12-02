@@ -1,0 +1,50 @@
+{
+  "comparisons": [
+    {
+      "base": "G0",
+      "lambda_z": 16,
+      "delta_psnr_y_mean": null,
+      "delta_coverage": 0,
+      "byte_saving_mean_percent": -94.19203978251413,
+      "saving_coverage": 3
+    },
+    {
+      "base": "G0",
+      "lambda_z": 128,
+      "delta_psnr_y_mean": null,
+      "delta_coverage": 0,
+      "byte_saving_mean_percent": -97.47277890327832,
+      "saving_coverage": 3
+    },
+    {
+      "base": "G1",
+      "lambda_z": 16,
+      "delta_psnr_y_mean": 1.1625497812283438,
+      "delta_coverage": 3,
+      "byte_saving_mean_percent": -2.9342118994265864,
+      "saving_coverage": 4
+    },
+    {
+      "base": "G1",
+      "lambda_z": 128,
+      "delta_psnr_y_mean": 1.0531850100132392,
+      "delta_coverage": 9,
+      "byte_saving_mean_percent": 1.175286414848889,
+      "saving_coverage": 4
+    }
+  ],
+  "h264": [
+    {
+      "lambda_z": 16,
+      "coverage": 0,
+      "median_byte_ratio": null,
+      "mean_byte_ratio": null
+    },
+    {
+      "lambda_z": 128,
+      "coverage": 0,
+      "median_byte_ratio": null,
+      "mean_byte_ratio": null
+    }
+  ]
+}

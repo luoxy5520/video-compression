@@ -1,0 +1,80 @@
+[
+  {
+    "method": "G0_lambda16",
+    "parameters": 88208,
+    "steps": 2000,
+    "actual_bytes": 21959.555555555555,
+    "main_bytes": 21234.222222222223,
+    "hyper_bytes": 283.3333333333333,
+    "metadata_bytes": 442.0,
+    "latent_mse": 0.1084055465956529,
+    "psnr_y": 21.01259284851299,
+    "psnr_rgb": 19.242052974433694,
+    "ssim_rgb": 0.5718108779854245
+  },
+  {
+    "method": "G0_lambda128",
+    "parameters": 88208,
+    "steps": 2000,
+    "actual_bytes": 48511.5,
+    "main_bytes": 47444.0,
+    "hyper_bytes": 619.7777777777778,
+    "metadata_bytes": 447.72222222222223,
+    "latent_mse": 0.080977413803339,
+    "psnr_y": 21.35477274762481,
+    "psnr_rgb": 19.77017369926047,
+    "ssim_rgb": 0.6080328242646323
+  },
+  {
+    "method": "G1_lambda16",
+    "parameters": 184752,
+    "steps": 2000,
+    "actual_bytes": 59268.166666666664,
+    "main_bytes": 53142.444444444445,
+    "hyper_bytes": 5672.666666666667,
+    "metadata_bytes": 453.05555555555554,
+    "latent_mse": 0.1492921074645387,
+    "psnr_y": 19.92407630484482,
+    "psnr_rgb": 17.811907737379013,
+    "ssim_rgb": 0.514762813018428
+  },
+  {
+    "method": "G1_lambda128",
+    "parameters": 184752,
+    "steps": 2000,
+    "actual_bytes": 63870.833333333336,
+    "main_bytes": 57285.333333333336,
+    "hyper_bytes": 6130.444444444444,
+    "metadata_bytes": 455.05555555555554,
+    "latent_mse": 0.11556550446483824,
+    "psnr_y": 20.570489565669124,
+    "psnr_rgb": 18.6788812002595,
+    "ssim_rgb": 0.5577369017733468
+  },
+  {
+    "method": "G2_lambda16",
+    "parameters": 184752,
+    "steps": 2000,
+    "actual_bytes": 63602.833333333336,
+    "main_bytes": 57760.444444444445,
+    "hyper_bytes": 5388.222222222223,
+    "metadata_bytes": 454.1666666666667,
+    "latent_mse": 0.11504330982764562,
+    "psnr_y": 20.758906212840373,
+    "psnr_rgb": 18.989533552961984,
+    "ssim_rgb": 0.5683938297960494
+  },
+  {
+    "method": "G2_lambda128",
+    "parameters": 184752,
+    "steps": 2000,
+    "actual_bytes": 63430.88888888889,
+    "main_bytes": 57001.11111111111,
+    "hyper_bytes": 5975.555555555556,
+    "metadata_bytes": 454.22222222222223,
+    "latent_mse": 0.11798632393280666,
+    "psnr_y": 20.930405833841533,
+    "psnr_rgb": 18.925619076512547,
+    "ssim_rgb": 0.5582500721017519
+  }
+]

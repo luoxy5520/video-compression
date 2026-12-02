@@ -1,0 +1,25 @@
+{
+  "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+  "platform": "Linux-6.17.0-29-generic-x86_64-with-glibc2.39",
+  "packages": {
+    "torch": "2.7.1+cu128",
+    "compressai": "1.2.8",
+    "numpy": "1.26.4",
+    "matplotlib": "3.9.4",
+    "pytorch-msssim": "1.0.0"
+  },
+  "sources": {
+    "experiment_2_2_unified_tp/archive_provenance.py": "7c28306b2a7543debb0a13c205b34c2984968f20925f392bcdbc45ea0a9e5e77",
+    "experiment_2_2_unified_tp/smoke_test.py": "7c2168289603c18f83ef161ca10353be3062e20ef0a64b0ecb605aaee0926789",
+    "experiment_2_2_unified_tp/verify_controls.py": "9379dc9cb413899b388676e75a6a2e0933323ebc48fc31683d902b10664190fd",
+    "experiment_2_2_unified_tp/train_temporal.py": "b030d91507539d35749ad459108da1f3e5c09c641e37a589c74e156ef04574eb",
+    "experiment_2_2_unified_tp/run.py": "3151fe23ce170f9c633f8408a06f8839093cd2edf50324b8c34908cd918a25bb",
+    "experiment_2_2_unified_tp/build_report.py": "00e83f9dae9a207ba726715240434aaa9db5944b2c651fea6d9e656044abfdbd",
+    "experiment_2_2_unified_tp/eval_temporal.py": "dcebb1d543e630cf5f7f8c83008836883551747e205e76d51ba949fdf202dbb0",
+    "experiment_2_2_unified_tp/codec_temporal.py": "7931dde6b4451d5ae52781942813fb32bcb69f1836c8b01d6c6d46c9a39607ca",
+    "experiment_2/codec.py": "7a4393f739372327a9ae3ede86025be94b72ecb0424152381140736a69c3be3d",
+    "experiment_2/dataset_manifest.json": "41293f7e48b4ddd62dc64f1e838295786cde76960eb5713fadc600daf5c5ecc7",
+    "experiment_2/requirements-lock.txt": "ca66eec1450c1b8865075e94ab5e03b18b73f6b1ee57117570630e6f6ccd41de"
+  },
+  "scope": "only 42 training and 18 historical development records; no sealed test access"
+}

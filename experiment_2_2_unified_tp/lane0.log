@@ -1,0 +1,312 @@
+G0_lambda16 {"step": 100, "loss": 4.252466201782227, "latent_mse": 0.2226106971502304, "rate": 0.6906949877738953, "seconds": 2.8811352252960205}
+G0_lambda16 {"step": 200, "loss": 6.355998992919922, "latent_mse": 0.3544342815876007, "rate": 0.6850503087043762, "seconds": 4.942492723464966}
+G0_lambda16 {"step": 300, "loss": 3.815802574157715, "latent_mse": 0.20749568939208984, "rate": 0.4958716332912445, "seconds": 6.991218328475952}
+G0_lambda16 {"step": 400, "loss": 3.395826578140259, "latent_mse": 0.1820104867219925, "rate": 0.48365887999534607, "seconds": 9.057823896408081}
+G0_lambda16 {"step": 500, "loss": 2.948129415512085, "latent_mse": 0.157037153840065, "rate": 0.4355349838733673, "seconds": 11.131372451782227}
+G0_lambda16 {"step": 600, "loss": 3.5163445472717285, "latent_mse": 0.18669477105140686, "rate": 0.5292280912399292, "seconds": 13.210371494293213}
+G0_lambda16 {"step": 700, "loss": 3.655748128890991, "latent_mse": 0.19757458567619324, "rate": 0.4945547878742218, "seconds": 15.30225920677185}
+G0_lambda16 {"step": 800, "loss": 2.763784646987915, "latent_mse": 0.14261683821678162, "rate": 0.48191529512405396, "seconds": 17.39919090270996}
+G0_lambda16 {"step": 900, "loss": 1.8080083131790161, "latent_mse": 0.08729927986860275, "rate": 0.4112198054790497, "seconds": 19.4721417427063}
+G0_lambda16 {"step": 1000, "loss": 3.8949577808380127, "latent_mse": 0.21155697107315063, "rate": 0.5100463032722473, "seconds": 21.575239896774292}
+G0_lambda16 {"step": 1100, "loss": 2.1299211978912354, "latent_mse": 0.10827939957380295, "rate": 0.39745086431503296, "seconds": 23.68646550178528}
+G0_lambda16 {"step": 1200, "loss": 2.1134192943573, "latent_mse": 0.11022651940584183, "rate": 0.34979507327079773, "seconds": 25.77975559234619}
+G0_lambda16 {"step": 1300, "loss": 2.1414315700531006, "latent_mse": 0.11006832867860794, "rate": 0.38033828139305115, "seconds": 27.776044368743896}
+G0_lambda16 {"step": 1400, "loss": 2.306236982345581, "latent_mse": 0.11573651432991028, "rate": 0.45445266366004944, "seconds": 29.863433599472046}
+G0_lambda16 {"step": 1500, "loss": 2.7070815563201904, "latent_mse": 0.13819189369678497, "rate": 0.4960111975669861, "seconds": 31.962974786758423}
+G0_lambda16 {"step": 1600, "loss": 2.795185089111328, "latent_mse": 0.1446007341146469, "rate": 0.4815734326839447, "seconds": 34.05244851112366}
+G0_lambda16 {"step": 1700, "loss": 2.2996811866760254, "latent_mse": 0.11538580805063248, "rate": 0.45350828766822815, "seconds": 36.085338830947876}
+G0_lambda16 {"step": 1800, "loss": 1.5922293663024902, "latent_mse": 0.07723596692085266, "rate": 0.3564538359642029, "seconds": 38.07578921318054}
+G0_lambda16 {"step": 1900, "loss": 1.1765968799591064, "latent_mse": 0.05316080525517464, "rate": 0.3260239362716675, "seconds": 40.072880029678345}
+G0_lambda16 {"step": 2000, "loss": 1.7153241634368896, "latent_mse": 0.08211588114500046, "rate": 0.40147003531455994, "seconds": 42.0899453163147}
+/home/luoxiangyu/Wan2.1/wan/modules/model.py:31: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  @amp.autocast(enabled=False)
+/home/luoxiangyu/Wan2.1/wan/modules/model.py:42: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  @amp.autocast(enabled=False)
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G0_lambda16 0 25.391165350306878
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G0_lambda16 1 15.989464169863702
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G0_lambda16 2 17.377941532481795
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G0_lambda16 3 16.957437358080238
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G0_lambda16 4 15.77876018451115
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G0_lambda16 5 22.223283305158322
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G0_lambda16 6 26.432869011397678
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G0_lambda16 7 25.442476939913416
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G0_lambda16 8 23.167874082492197
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G0_lambda16 9 22.803065366160816
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G0_lambda16 10 23.341501802024055
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G0_lambda16 11 21.844837031691092
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G0_lambda16 12 23.707188994122284
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G0_lambda16 13 22.97249251455218
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G0_lambda16 14 18.063185801254335
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G0_lambda16 15 17.305776731780217
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G0_lambda16 16 19.271564621341604
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G0_lambda16 17 20.15578647610178
+G0_lambda128 {"step": 100, "loss": 28.442703247070312, "latent_mse": 0.2156960517168045, "rate": 0.8336086869239807, "seconds": 2.6449496746063232}
+G0_lambda128 {"step": 200, "loss": 32.08348083496094, "latent_mse": 0.24418139457702637, "rate": 0.8282616138458252, "seconds": 4.650683164596558}
+G0_lambda128 {"step": 300, "loss": 51.446075439453125, "latent_mse": 0.3953913748264313, "rate": 0.8359779119491577, "seconds": 6.629755973815918}
+G0_lambda128 {"step": 400, "loss": 16.763322830200195, "latent_mse": 0.12492430955171585, "rate": 0.7730112075805664, "seconds": 8.607872724533081}
+G0_lambda128 {"step": 500, "loss": 10.112235069274902, "latent_mse": 0.0738309696316719, "rate": 0.6618708372116089, "seconds": 10.583117485046387}
+G0_lambda128 {"step": 600, "loss": 20.770553588867188, "latent_mse": 0.15644893050193787, "rate": 0.7450897693634033, "seconds": 12.554450511932373}
+G0_lambda128 {"step": 700, "loss": 21.301729202270508, "latent_mse": 0.16026152670383453, "rate": 0.7882533073425293, "seconds": 14.476073980331421}
+G0_lambda128 {"step": 800, "loss": 15.43649673461914, "latent_mse": 0.11450203508138657, "rate": 0.7802364230155945, "seconds": 16.432077169418335}
+G0_lambda128 {"step": 900, "loss": 12.413390159606934, "latent_mse": 0.09189406037330627, "rate": 0.6509504914283752, "seconds": 18.50896644592285}
+G0_lambda128 {"step": 1000, "loss": 19.485355377197266, "latent_mse": 0.1451297402381897, "rate": 0.9087479114532471, "seconds": 20.51159119606018}
+G0_lambda128 {"step": 1100, "loss": 19.434608459472656, "latent_mse": 0.14672186970710754, "rate": 0.6542086601257324, "seconds": 21.809152364730835}
+G0_lambda128 {"step": 1200, "loss": 12.895395278930664, "latent_mse": 0.09553959220647812, "rate": 0.666327714920044, "seconds": 23.749976873397827}
+G0_lambda128 {"step": 1300, "loss": 14.59105396270752, "latent_mse": 0.10898065567016602, "rate": 0.6415302753448486, "seconds": 25.740500688552856}
+G0_lambda128 {"step": 1400, "loss": 14.440176963806152, "latent_mse": 0.10709470510482788, "rate": 0.7320550680160522, "seconds": 27.713558197021484}
+G0_lambda128 {"step": 1500, "loss": 14.940704345703125, "latent_mse": 0.11029888689517975, "rate": 0.8224472403526306, "seconds": 29.72928500175476}
+G0_lambda128 {"step": 1600, "loss": 14.884313583374023, "latent_mse": 0.11034775525331497, "rate": 0.7598011493682861, "seconds": 31.748801231384277}
+G0_lambda128 {"step": 1700, "loss": 13.678140640258789, "latent_mse": 0.10058517009019852, "rate": 0.8032384514808655, "seconds": 33.78686308860779}
+G0_lambda128 {"step": 1800, "loss": 7.971673488616943, "latent_mse": 0.05717182531952858, "rate": 0.6536797881126404, "seconds": 35.82920217514038}
+G0_lambda128 {"step": 1900, "loss": 6.395426273345947, "latent_mse": 0.04532584175467491, "rate": 0.5937183499336243, "seconds": 37.87259769439697}
+G0_lambda128 {"step": 2000, "loss": 9.05200481414795, "latent_mse": 0.06475122272968292, "rate": 0.763848066329956, "seconds": 39.90137434005737}
+/home/luoxiangyu/Wan2.1/wan/modules/model.py:31: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  @amp.autocast(enabled=False)
+/home/luoxiangyu/Wan2.1/wan/modules/model.py:42: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  @amp.autocast(enabled=False)
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G0_lambda128 0 26.198085144195016
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G0_lambda128 1 16.205694350481377
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G0_lambda128 2 17.152862921487763
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G0_lambda128 3 16.883226988141544
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G0_lambda128 4 15.825024901329341
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G0_lambda128 5 23.41438154990478
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G0_lambda128 6 26.6643697911758
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G0_lambda128 7 25.6415960240075
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G0_lambda128 8 23.762033097079307
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G0_lambda128 9 23.28367057567008
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G0_lambda128 10 23.943008509929214
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G0_lambda128 11 22.140128278018256
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G0_lambda128 12 24.515355959600402
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G0_lambda128 13 23.479598423619642
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G0_lambda128 14 18.117195656800856
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G0_lambda128 15 17.42331937270702
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G0_lambda128 16 19.325234938769363
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G0_lambda128 17 20.411122974329324
+G2_lambda16 {"step": 100, "loss": 5.497129440307617, "latent_mse": 0.2897472083568573, "rate": 0.8611742854118347, "seconds": 6.589994668960571}
+G2_lambda16 {"step": 200, "loss": 8.585577964782715, "latent_mse": 0.4737412929534912, "rate": 1.0057176351547241, "seconds": 12.553701877593994}
+G2_lambda16 {"step": 300, "loss": 3.379260301589966, "latent_mse": 0.14960598945617676, "rate": 0.9855644702911377, "seconds": 18.603160858154297}
+G2_lambda16 {"step": 400, "loss": 6.165306091308594, "latent_mse": 0.33669084310531616, "rate": 0.7782527804374695, "seconds": 23.58904528617859}
+G2_lambda16 {"step": 500, "loss": 2.4728102684020996, "latent_mse": 0.10151523351669312, "rate": 0.8485665917396545, "seconds": 28.961289882659912}
+G2_lambda16 {"step": 600, "loss": 6.59321928024292, "latent_mse": 0.36063605546951294, "rate": 0.8230424523353577, "seconds": 34.967326164245605}
+G2_lambda16 {"step": 700, "loss": 5.739989757537842, "latent_mse": 0.2939089834690094, "rate": 1.0374459028244019, "seconds": 40.67544722557068}
+G2_lambda16 {"step": 800, "loss": 4.92266321182251, "latent_mse": 0.2492666393518448, "rate": 0.9343969821929932, "seconds": 46.37592434883118}
+G2_lambda16 {"step": 900, "loss": 2.842327117919922, "latent_mse": 0.1270519644021988, "rate": 0.8094956874847412, "seconds": 52.19438147544861}
+G2_lambda16 {"step": 1000, "loss": 4.189988136291504, "latent_mse": 0.18864069879055023, "rate": 1.171736717224121, "seconds": 57.87068438529968}
+G2_lambda16 {"step": 1100, "loss": 2.6917309761047363, "latent_mse": 0.11216519773006439, "rate": 0.897087812423706, "seconds": 63.598594665527344}
+G2_lambda16 {"step": 1200, "loss": 2.7476415634155273, "latent_mse": 0.1108458936214447, "rate": 0.9741073846817017, "seconds": 69.16584086418152}
+G2_lambda16 {"step": 1300, "loss": 2.939591884613037, "latent_mse": 0.13248896598815918, "rate": 0.819768488407135, "seconds": 74.8835813999176}
+G2_lambda16 {"step": 1400, "loss": 2.9025678634643555, "latent_mse": 0.12296269088983536, "rate": 0.935164749622345, "seconds": 80.75569295883179}
+G2_lambda16 {"step": 1500, "loss": 3.339892864227295, "latent_mse": 0.15070576965808868, "rate": 0.9286004900932312, "seconds": 86.64800596237183}
+G2_lambda16 {"step": 1600, "loss": 3.0697879791259766, "latent_mse": 0.12433797866106033, "rate": 1.0803804397583008, "seconds": 92.53642129898071}
+G2_lambda16 {"step": 1700, "loss": 2.839822769165039, "latent_mse": 0.11257658898830414, "rate": 1.0385974645614624, "seconds": 98.49857354164124}
+G2_lambda16 {"step": 1800, "loss": 2.3111863136291504, "latent_mse": 0.0863325223326683, "rate": 0.9298660159111023, "seconds": 104.17298007011414}
+G2_lambda16 {"step": 1900, "loss": 1.3795559406280518, "latent_mse": 0.039042383432388306, "rate": 0.7548778057098389, "seconds": 109.88491415977478}
+G2_lambda16 {"step": 2000, "loss": 2.2884163856506348, "latent_mse": 0.08481059223413467, "rate": 0.9314467906951904, "seconds": 115.58408093452454}
+/home/luoxiangyu/Wan2.1/wan/modules/model.py:31: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  @amp.autocast(enabled=False)
+/home/luoxiangyu/Wan2.1/wan/modules/model.py:42: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  @amp.autocast(enabled=False)
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G2_lambda16 0 26.074170193452044
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G2_lambda16 1 16.348688572248697
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G2_lambda16 2 17.14485453215771
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G2_lambda16 3 17.039952922235294
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G2_lambda16 4 15.577844067510496
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G2_lambda16 5 21.359998813441642
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G2_lambda16 6 26.41311304964693
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G2_lambda16 7 24.965152032451144
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G2_lambda16 8 22.600188949749963
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G2_lambda16 9 22.482387358174428
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G2_lambda16 10 21.926248701620988
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G2_lambda16 11 20.787114100191584
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G2_lambda16 12 23.985188594238515
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G2_lambda16 13 22.001991718969073
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G2_lambda16 14 17.99015570390037
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G2_lambda16 15 17.370129978600556
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G2_lambda16 16 19.464735997908733
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G2_lambda16 17 20.12839654462843
+G2_lambda128 {"step": 100, "loss": 36.47361755371094, "latent_mse": 0.27823081612586975, "rate": 0.8600727319717407, "seconds": 6.245672225952148}
+G2_lambda128 {"step": 200, "loss": 58.14777374267578, "latent_mse": 0.44511741399765015, "rate": 1.1727466583251953, "seconds": 12.114288091659546}
+G2_lambda128 {"step": 300, "loss": 22.052539825439453, "latent_mse": 0.16589947044849396, "rate": 0.8174074292182922, "seconds": 17.389917135238647}
+G2_lambda128 {"step": 400, "loss": 26.033069610595703, "latent_mse": 0.19726067781448364, "rate": 0.7837023735046387, "seconds": 23.27157735824585}
+G2_lambda128 {"step": 500, "loss": 9.885004997253418, "latent_mse": 0.07010768353939056, "rate": 0.9112212657928467, "seconds": 29.16021203994751}
+G2_lambda128 {"step": 600, "loss": 36.4220085144043, "latent_mse": 0.2776345908641815, "rate": 0.8847806453704834, "seconds": 35.048484563827515}
+G2_lambda128 {"step": 700, "loss": 33.58641815185547, "latent_mse": 0.2554760277271271, "rate": 0.8854882717132568, "seconds": 40.9248251914978}
+G2_lambda128 {"step": 800, "loss": 25.020000457763672, "latent_mse": 0.18738330900669098, "rate": 1.0349369049072266, "seconds": 46.78861618041992}
+G2_lambda128 {"step": 900, "loss": 14.826269149780273, "latent_mse": 0.10979215055704117, "rate": 0.7728740572929382, "seconds": 52.653486013412476}
+G2_lambda128 {"step": 1000, "loss": 22.936622619628906, "latent_mse": 0.16948215663433075, "rate": 1.2429068088531494, "seconds": 58.55453133583069}
+G2_lambda128 {"step": 1100, "loss": 14.644672393798828, "latent_mse": 0.10699918121099472, "rate": 0.9487771391868591, "seconds": 64.42382001876831}
+G2_lambda128 {"step": 1200, "loss": 14.784379959106445, "latent_mse": 0.10806339979171753, "rate": 0.9522649049758911, "seconds": 70.28206586837769}
+G2_lambda128 {"step": 1300, "loss": 16.77522087097168, "latent_mse": 0.12493497878313065, "rate": 0.7835433483123779, "seconds": 76.00913262367249}
+G2_lambda128 {"step": 1400, "loss": 18.807514190673828, "latent_mse": 0.1395639181137085, "rate": 0.9433323740959167, "seconds": 81.88590002059937}
+G2_lambda128 {"step": 1500, "loss": 19.16118621826172, "latent_mse": 0.14212602376937866, "rate": 0.9690555930137634, "seconds": 87.78756403923035}
+G2_lambda128 {"step": 1600, "loss": 26.641691207885742, "latent_mse": 0.19957967102527618, "rate": 1.095494031906128, "seconds": 93.70953059196472}
+G2_lambda128 {"step": 1700, "loss": 21.473901748657227, "latent_mse": 0.15916085243225098, "rate": 1.1013131141662598, "seconds": 99.636873960495}
+G2_lambda128 {"step": 1800, "loss": 8.397697448730469, "latent_mse": 0.05867844447493553, "rate": 0.8868564963340759, "seconds": 105.57162857055664}
+G2_lambda128 {"step": 1900, "loss": 11.303640365600586, "latent_mse": 0.08222668617963791, "rate": 0.7786247730255127, "seconds": 111.50859189033508}
+G2_lambda128 {"step": 2000, "loss": 11.93238639831543, "latent_mse": 0.08566975593566895, "rate": 0.9666578769683838, "seconds": 117.40213322639465}
+/home/luoxiangyu/Wan2.1/wan/modules/model.py:31: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  @amp.autocast(enabled=False)
+/home/luoxiangyu/Wan2.1/wan/modules/model.py:42: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  @amp.autocast(enabled=False)
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G2_lambda128 0 27.382894154917988
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G2_lambda128 1 16.74658611708665
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G2_lambda128 2 16.934180497548475
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G2_lambda128 3 17.7476563953849
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G2_lambda128 4 15.972153538792451
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G2_lambda128 5 22.400224104030272
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G2_lambda128 6 26.276631900757334
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G2_lambda128 7 24.50880664767095
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G2_lambda128 8 22.32294940525587
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G2_lambda128 9 21.94066182868135
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G2_lambda128 10 23.706376731137468
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G2_lambda128 11 21.347857834462474
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G2_lambda128 12 23.171677721592964
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G2_lambda128 13 22.28497090431206
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G2_lambda128 14 18.350767822808255
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G2_lambda128 15 17.417967211322505
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G2_lambda128 16 18.554742936673517
+/home/luoxiangyu/Wan2.1/wan/modules/vae.py:658: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(dtype=self.dtype):
+G2_lambda128 17 19.680199256712104

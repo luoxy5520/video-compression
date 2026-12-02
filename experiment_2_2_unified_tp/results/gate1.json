@@ -1,0 +1,85 @@
+{
+  "pass_gate": true,
+  "actual_bytes": 67320,
+  "main_bytes": 58200,
+  "hyper_bytes": 8664,
+  "metadata_bytes": 456,
+  "slices": [
+    {
+      "t": 0,
+      "main_bytes": 8960,
+      "hyper_bytes": 1724
+    },
+    {
+      "t": 1,
+      "main_bytes": 11488,
+      "hyper_bytes": 1732
+    },
+    {
+      "t": 2,
+      "main_bytes": 12424,
+      "hyper_bytes": 1736
+    },
+    {
+      "t": 3,
+      "main_bytes": 12692,
+      "hyper_bytes": 1736
+    },
+    {
+      "t": 4,
+      "main_bytes": 12636,
+      "hyper_bytes": 1736
+    }
+  ],
+  "stream_sha256": "6f02344447e0e53974469511bdb32f6ca545f148d927d7c987de3b3bd4d481c7",
+  "torch_equal": false,
+  "max_error": 9.5367431640625e-07,
+  "independent_process": true,
+  "gradients": {
+    "ctx_net.0.weight": 63.18329620361328,
+    "ctx_net.0.bias": 25.24671745300293,
+    "intra_in.0.weight": 0.40419986844062805,
+    "intra_in.0.bias": 0.48182612657546997,
+    "inter_in.0.weight": 23.288976669311523,
+    "inter_in.0.bias": 12.907184600830078,
+    "ga_shared.weight": 10.613341331481934,
+    "ga_shared.bias": 8.383262634277344,
+    "ctx_prior.weight": 15.588366508483887,
+    "ctx_prior.bias": 8.655136108398438,
+    "ha.0.weight": 0.01746460050344467,
+    "ha.0.bias": 0.009167111478745937,
+    "ha.2.weight": 0.012079497799277306,
+    "ha.2.bias": 0.009457536041736603,
+    "hs.0.weight": 0.0048970384523272514,
+    "hs.0.bias": 0.009058523923158646,
+    "hs.2.weight": 0.003911197651177645,
+    "hs.2.bias": 0.015534323640167713,
+    "prior_fusion.0.weight": 0.02247713692486286,
+    "prior_fusion.0.bias": 0.017005307599902153,
+    "prior_fusion.2.weight": 0.018455931916832924,
+    "prior_fusion.2.bias": 0.04404529929161072,
+    "gs_intra_in.weight": 0.26761454343795776,
+    "gs_intra_in.bias": 0.2977917194366455,
+    "gs_inter_in.weight": 8.244958877563477,
+    "gs_inter_in.bias": 4.8637261390686035,
+    "gs_shared.0.weight": 12.635287284851074,
+    "gs_shared.0.bias": 14.95029354095459,
+    "gs_shared.2.weight": 29.533004760742188,
+    "gs_shared.2.bias": 18.833972930908203,
+    "eb.quantiles": 0.00010992853640345857,
+    "eb.matrices.0": 0.0004584280541166663,
+    "eb.matrices.1": 0.00016479511396028101,
+    "eb.matrices.2": 0.0001752539537847042,
+    "eb.matrices.3": 0.00017317963647656143,
+    "eb.matrices.4": 0.000474256812594831,
+    "eb.biases.0": 0.00016558991046622396,
+    "eb.biases.1": 0.00022175227059051394,
+    "eb.biases.2": 0.00029757129959762096,
+    "eb.biases.3": 0.00044963264372199774,
+    "eb.biases.4": 0.0007126189302653074,
+    "eb.factors.0": 0.0005018330411985517,
+    "eb.factors.1": 0.0005127774784341455,
+    "eb.factors.2": 0.0005324193625710905,
+    "eb.factors.3": 0.0005371356382966042
+  }
+}
