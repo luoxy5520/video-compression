@@ -1,0 +1,11 @@
+{
+  "encoder": {
+    "rate_control": "constant QP28; equal I/P/B base-QP factors; actual settings archived from encoder log",
+    "implementation": "FFmpeg libx264",
+    "preset": "medium",
+    "qp": 28,
+    "frame_structure": "native x264 adaptive I/P/B, no P16-only or single-reference restriction",
+    "x264_params": "ipratio=1:pbratio=1:threads=1:lookahead-threads=1",
+    "profile": "high"
+  }
+}
