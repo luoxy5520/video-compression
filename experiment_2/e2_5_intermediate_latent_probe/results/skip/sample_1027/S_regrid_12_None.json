@@ -1,0 +1,30 @@
+{
+  "sample": "sample_1027",
+  "method": "S_regrid",
+  "effective_steps": 12,
+  "skip_steps": [],
+  "random_seed": null,
+  "latent_mse": 0.35189348459243774,
+  "dit_forward_calls": 24,
+  "denoising_ms": 9063.406040892005,
+  "step_ms": [
+    750.4851301200688,
+    755.1562348380685,
+    756.1517911963165,
+    756.5061561763287,
+    754.8532960936427,
+    755.6716948747635,
+    756.8305768072605,
+    755.7034171186388,
+    755.1067899912596,
+    755.5024158209562,
+    756.4776800572872,
+    754.9608577974141
+  ],
+  "psnr_y": 17.00950365779056,
+  "psnr_rgb": 15.47120886928175,
+  "ssim": 0.6999068715993095,
+  "lpips": 0.47056865341523113,
+  "delta_selection": "offline full-trajectory oracle; cost excluded, not online adaptive acceleration",
+  "timing_scope": "one run; GPU synchronized; CFG has 2 DiT forwards/step; not warmed repeated benchmark"
+}

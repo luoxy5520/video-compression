@@ -1,0 +1,2114 @@
+[
+  {
+    "model": "Temporal",
+    "point": 1.5,
+    "video": 0,
+    "category": "low_motion",
+    "actual_bytes": 12544,
+    "main_bytes": 12044,
+    "hyper_bytes": 0,
+    "metadata_bytes": 500,
+    "estimated_main_bits": 96821.181640625,
+    "slices": [
+      {
+        "main_bytes": 2696,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 2596,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 2088,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 1784,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 2880,
+        "hyper_bytes": 0
+      }
+    ],
+    "psnr_y": 27.26958164693025,
+    "psnr_rgb": 25.35710070851653,
+    "ssim": 0.8544604778289795,
+    "lpips_alex": 0.17385032422402324,
+    "dists": 0.20545666358050177,
+    "temporal_mse": 0.0004183473938610405,
+    "per_frame_psnr_y": [
+      25.292233571536364,
+      27.27817359120985,
+      27.259580145557436,
+      27.035016703186766,
+      26.965604635748008,
+      27.808192323200824,
+      27.653331031141235,
+      27.467297836342468,
+      27.20880866585255,
+      27.82235422978374,
+      27.602645212080787,
+      27.514431917074937,
+      27.333327460808356,
+      27.9407246733747,
+      27.620114806415334,
+      27.363050291173767,
+      27.135330122310094
+    ],
+    "last_minus_first_psnr_y": 1.8430965507737298,
+    "latent_mse": 0.06413308531045914,
+    "pixel_bpp": 0.01478129713423831,
+    "bitrate_kbps": 94.4489411764706,
+    "independent_process": true,
+    "entropy_trace_equal": true,
+    "encode_with_validation_seconds": 0.1057946290820837,
+    "checkpoint_sha256": "23ef16625860938894c398aa902d14643ab38dd2f48c4da99ad3f38a3f6b6035"
+  },
+  {
+    "model": "Temporal",
+    "point": 1.5,
+    "video": 1,
+    "category": "low_motion",
+    "actual_bytes": 13444,
+    "main_bytes": 12944,
+    "hyper_bytes": 0,
+    "metadata_bytes": 500,
+    "estimated_main_bits": 105151.78125,
+    "slices": [
+      {
+        "main_bytes": 2560,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 2532,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 2120,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 1988,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 3744,
+        "hyper_bytes": 0
+      }
+    ],
+    "psnr_y": 23.984375227453555,
+    "psnr_rgb": 21.561877202652173,
+    "ssim": 0.7144562602043152,
+    "lpips_alex": 0.3891252770143397,
+    "dists": 0.28660181340049296,
+    "temporal_mse": 0.000970162102021277,
+    "per_frame_psnr_y": [
+      21.734043354391027,
+      23.9425518478517,
+      24.208751414635607,
+      24.164547533085056,
+      24.119453144520495,
+      24.717083842976994,
+      24.33369542176143,
+      24.165832740405694,
+      24.003348325497154,
+      24.698132261155816,
+      24.53679378703359,
+      24.50350244390296,
+      24.382122346356706,
+      24.634809235492774,
+      23.956474276269763,
+      23.4933298356305,
+      23.210933030274866
+    ],
+    "last_minus_first_psnr_y": 1.4768896758838395,
+    "latent_mse": 0.06970234215259552,
+    "pixel_bpp": 0.01584181749622926,
+    "bitrate_kbps": 101.22541176470588,
+    "independent_process": true,
+    "entropy_trace_equal": true,
+    "encode_with_validation_seconds": 0.09844493633136153,
+    "checkpoint_sha256": "23ef16625860938894c398aa902d14643ab38dd2f48c4da99ad3f38a3f6b6035"
+  },
+  {
+    "model": "Temporal",
+    "point": 1.5,
+    "video": 2,
+    "category": "low_motion",
+    "actual_bytes": 15832,
+    "main_bytes": 15332,
+    "hyper_bytes": 0,
+    "metadata_bytes": 500,
+    "estimated_main_bits": 125094.32421875,
+    "slices": [
+      {
+        "main_bytes": 3108,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 2900,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 2320,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 2420,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 4584,
+        "hyper_bytes": 0
+      }
+    ],
+    "psnr_y": 27.085067348198244,
+    "psnr_rgb": 24.642608978171175,
+    "ssim": 0.7665716409683228,
+    "lpips_alex": 0.2960289944620693,
+    "dists": 0.2650000908795525,
+    "temporal_mse": 0.0007852112175896764,
+    "per_frame_psnr_y": [
+      25.243001534412706,
+      27.027237027491843,
+      27.209936554664836,
+      27.131571022785522,
+      27.108776635669933,
+      27.91142270895367,
+      27.745221387342212,
+      27.57002205386486,
+      27.405478206522492,
+      27.783586202537638,
+      27.574753843243638,
+      27.38884811101616,
+      27.1598969909628,
+      27.437912118199318,
+      26.938917747219083,
+      26.53953766186288,
+      26.138225355193953
+    ],
+    "last_minus_first_psnr_y": 0.8952238207812471,
+    "latent_mse": 0.07367867231369019,
+    "pixel_bpp": 0.018655731523378582,
+    "bitrate_kbps": 119.20564705882353,
+    "independent_process": true,
+    "entropy_trace_equal": true,
+    "encode_with_validation_seconds": 0.09897719789296389,
+    "checkpoint_sha256": "23ef16625860938894c398aa902d14643ab38dd2f48c4da99ad3f38a3f6b6035"
+  },
+  {
+    "model": "Temporal",
+    "point": 1.5,
+    "video": 3,
+    "category": "low_motion",
+    "actual_bytes": 12444,
+    "main_bytes": 11944,
+    "hyper_bytes": 0,
+    "metadata_bytes": 500,
+    "estimated_main_bits": 97363.501953125,
+    "slices": [
+      {
+        "main_bytes": 2628,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 2580,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 1956,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 1768,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 3012,
+        "hyper_bytes": 0
+      }
+    ],
+    "psnr_y": 24.138058567395774,
+    "psnr_rgb": 22.58889185949878,
+    "ssim": 0.8823840022087097,
+    "lpips_alex": 0.2272353619337082,
+    "dists": 0.23945232699899113,
+    "temporal_mse": 0.0007760782609693706,
+    "per_frame_psnr_y": [
+      22.280861322809557,
+      23.87616611603353,
+      24.029920143045373,
+      23.995492065622088,
+      23.91638597079993,
+      24.701253112173085,
+      24.518849721094643,
+      24.403126890439957,
+      24.256117442233514,
+      24.597981014740903,
+      24.475396131511744,
+      24.394380730620554,
+      24.314814171698238,
+      24.631805667168724,
+      24.345665522489718,
+      24.190725883378953,
+      24.037290841312135
+    ],
+    "last_minus_first_psnr_y": 1.7564295185025784,
+    "latent_mse": 0.061538320034742355,
+    "pixel_bpp": 0.014663461538461538,
+    "bitrate_kbps": 93.69600000000001,
+    "independent_process": true,
+    "entropy_trace_equal": true,
+    "encode_with_validation_seconds": 0.09856746392324567,
+    "checkpoint_sha256": "23ef16625860938894c398aa902d14643ab38dd2f48c4da99ad3f38a3f6b6035"
+  },
+  {
+    "model": "Temporal",
+    "point": 1.5,
+    "video": 4,
+    "category": "low_motion",
+    "actual_bytes": 13596,
+    "main_bytes": 13096,
+    "hyper_bytes": 0,
+    "metadata_bytes": 500,
+    "estimated_main_bits": 106355.193359375,
+    "slices": [
+      {
+        "main_bytes": 2608,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 2616,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 2544,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 2316,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 3012,
+        "hyper_bytes": 0
+      }
+    ],
+    "psnr_y": 24.06937563668231,
+    "psnr_rgb": 22.61982268810849,
+    "ssim": 0.7343366742134094,
+    "lpips_alex": 0.3295629690675175,
+    "dists": 0.2583160154959735,
+    "temporal_mse": 0.0013045730302110314,
+    "per_frame_psnr_y": [
+      22.528914852040316,
+      24.48354338264011,
+      24.54314071427309,
+      24.35369842639443,
+      24.248238924335258,
+      25.01132680548382,
+      24.431173996832865,
+      24.027041499636738,
+      23.766542699885534,
+      24.437599835512863,
+      24.12186698415516,
+      24.01475011513382,
+      23.875141499911415,
+      24.51003660808222,
+      24.128179038187145,
+      23.75461632867292,
+      23.51999830441752
+    ],
+    "last_minus_first_psnr_y": 0.9910834523772039,
+    "latent_mse": 0.06809882074594498,
+    "pixel_bpp": 0.016020927601809953,
+    "bitrate_kbps": 102.36988235294118,
+    "independent_process": true,
+    "entropy_trace_equal": true,
+    "encode_with_validation_seconds": 0.09786942321807146,
+    "checkpoint_sha256": "23ef16625860938894c398aa902d14643ab38dd2f48c4da99ad3f38a3f6b6035"
+  },
+  {
+    "model": "Temporal",
+    "point": 1.5,
+    "video": 5,
+    "category": "low_motion",
+    "actual_bytes": 15860,
+    "main_bytes": 15360,
+    "hyper_bytes": 0,
+    "metadata_bytes": 500,
+    "estimated_main_bits": 125797.677734375,
+    "slices": [
+      {
+        "main_bytes": 3180,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 2512,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 2492,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 3740,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 3436,
+        "hyper_bytes": 0
+      }
+    ],
+    "psnr_y": 22.136229879233245,
+    "psnr_rgb": 18.8967602446569,
+    "ssim": 0.599114716053009,
+    "lpips_alex": 0.3004012809080236,
+    "dists": 0.30117204610039205,
+    "temporal_mse": 0.002851638710126281,
+    "per_frame_psnr_y": [
+      21.475574515374767,
+      23.42620435611982,
+      23.396416628062386,
+      22.93819469976588,
+      22.87426131474286,
+      23.60107531463559,
+      23.47726019362301,
+      23.13464303821754,
+      23.057997869474306,
+      23.12994845993949,
+      22.16437111901704,
+      21.681476356476143,
+      21.131881647602583,
+      21.38085738576301,
+      20.898002643513514,
+      20.583216642904723,
+      20.35036575486697
+    ],
+    "last_minus_first_psnr_y": -1.125208760507796,
+    "latent_mse": 0.1483689695596695,
+    "pixel_bpp": 0.018688725490196078,
+    "bitrate_kbps": 119.41647058823528,
+    "independent_process": true,
+    "entropy_trace_equal": true,
+    "encode_with_validation_seconds": 0.09881188999861479,
+    "checkpoint_sha256": "23ef16625860938894c398aa902d14643ab38dd2f48c4da99ad3f38a3f6b6035"
+  },
+  {
+    "model": "Temporal",
+    "point": 1.5,
+    "video": 6,
+    "category": "high_motion",
+    "actual_bytes": 17080,
+    "main_bytes": 16580,
+    "hyper_bytes": 0,
+    "metadata_bytes": 500,
+    "estimated_main_bits": 134528.166015625,
+    "slices": [
+      {
+        "main_bytes": 3332,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 2864,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 3108,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 3236,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 4040,
+        "hyper_bytes": 0
+      }
+    ],
+    "psnr_y": 22.611051333305,
+    "psnr_rgb": 20.31001970484134,
+    "ssim": 0.7733582258224487,
+    "lpips_alex": 0.2581396313274608,
+    "dists": 0.2841278665206012,
+    "temporal_mse": 0.009117156267166138,
+    "per_frame_psnr_y": [
+      21.378734346441615,
+      22.773979571841974,
+      22.09832240227831,
+      23.24411817480634,
+      23.003360039649287,
+      22.88524472553671,
+      22.857988243899364,
+      22.967331991961927,
+      22.741410447414125,
+      22.761336384768775,
+      23.161786521336253,
+      22.97652186596569,
+      22.373331731344088,
+      22.40283769015769,
+      22.056689516651076,
+      22.789791046279504,
+      22.34642191139683
+    ],
+    "last_minus_first_psnr_y": 0.9676875649552166,
+    "latent_mse": 0.08101290464401245,
+    "pixel_bpp": 0.0201263197586727,
+    "bitrate_kbps": 128.60235294117646,
+    "independent_process": true,
+    "entropy_trace_equal": true,
+    "encode_with_validation_seconds": 0.09863889310508966,
+    "checkpoint_sha256": "23ef16625860938894c398aa902d14643ab38dd2f48c4da99ad3f38a3f6b6035"
+  },
+  {
+    "model": "Temporal",
+    "point": 1.5,
+    "video": 7,
+    "category": "high_motion",
+    "actual_bytes": 18912,
+    "main_bytes": 18412,
+    "hyper_bytes": 0,
+    "metadata_bytes": 500,
+    "estimated_main_bits": 150107.142578125,
+    "slices": [
+      {
+        "main_bytes": 2716,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 3444,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 4116,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 3916,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 4220,
+        "hyper_bytes": 0
+      }
+    ],
+    "psnr_y": 23.817420534003656,
+    "psnr_rgb": 22.24197026802684,
+    "ssim": 0.602859377861023,
+    "lpips_alex": 0.4326020987594829,
+    "dists": 0.331582437543308,
+    "temporal_mse": 0.005327570252120495,
+    "per_frame_psnr_y": [
+      23.468028799829938,
+      24.2338152258776,
+      23.28320641448251,
+      23.81841654333445,
+      23.452369499236863,
+      23.502707945706454,
+      23.660551073577402,
+      24.073046748505817,
+      23.82360388297665,
+      23.866834624749146,
+      23.893154514227337,
+      24.109088196968145,
+      23.390628803720134,
+      24.29869089931044,
+      24.144615322727514,
+      24.242483800111025,
+      23.83072376911395
+    ],
+    "last_minus_first_psnr_y": 0.3626949692840107,
+    "latent_mse": 0.07068406045436859,
+    "pixel_bpp": 0.022285067873303168,
+    "bitrate_kbps": 142.39623529411764,
+    "independent_process": true,
+    "entropy_trace_equal": true,
+    "encode_with_validation_seconds": 0.09830441791564226,
+    "checkpoint_sha256": "23ef16625860938894c398aa902d14643ab38dd2f48c4da99ad3f38a3f6b6035"
+  },
+  {
+    "model": "Temporal",
+    "point": 1.5,
+    "video": 8,
+    "category": "high_motion",
+    "actual_bytes": 20480,
+    "main_bytes": 19980,
+    "hyper_bytes": 0,
+    "metadata_bytes": 500,
+    "estimated_main_bits": 161034.4765625,
+    "slices": [
+      {
+        "main_bytes": 2956,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 4388,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 3692,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 4308,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 4636,
+        "hyper_bytes": 0
+      }
+    ],
+    "psnr_y": 22.632814812658992,
+    "psnr_rgb": 20.861897717901442,
+    "ssim": 0.6458621025085449,
+    "lpips_alex": 0.4665650865610908,
+    "dists": 0.36081865605186014,
+    "temporal_mse": 0.010067243129014969,
+    "per_frame_psnr_y": [
+      23.407510786170022,
+      23.703820562345737,
+      21.259074897215363,
+      22.133788013549246,
+      21.99467752658356,
+      22.737138741803967,
+      21.346838714959166,
+      23.852387609007764,
+      23.077383189604333,
+      22.36427717539305,
+      20.87702142147719,
+      22.884820250343374,
+      22.104798063266216,
+      22.80322059325136,
+      24.17625913932623,
+      24.276576410129813,
+      23.77448407635434
+    ],
+    "last_minus_first_psnr_y": 0.366973290184319,
+    "latent_mse": 0.08954959362745285,
+    "pixel_bpp": 0.024132730015082957,
+    "bitrate_kbps": 154.20235294117649,
+    "independent_process": true,
+    "entropy_trace_equal": true,
+    "encode_with_validation_seconds": 0.09836931573227048,
+    "checkpoint_sha256": "23ef16625860938894c398aa902d14643ab38dd2f48c4da99ad3f38a3f6b6035"
+  },
+  {
+    "model": "Temporal",
+    "point": 1.5,
+    "video": 9,
+    "category": "high_motion",
+    "actual_bytes": 19688,
+    "main_bytes": 19188,
+    "hyper_bytes": 0,
+    "metadata_bytes": 500,
+    "estimated_main_bits": 158909.4296875,
+    "slices": [
+      {
+        "main_bytes": 2432,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 3688,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 3692,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 3604,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 5772,
+        "hyper_bytes": 0
+      }
+    ],
+    "psnr_y": 19.830648401980287,
+    "psnr_rgb": 18.40092416302673,
+    "ssim": 0.3963826298713684,
+    "lpips_alex": 0.4908401107086855,
+    "dists": 0.35645117479212146,
+    "temporal_mse": 0.016310255974531174,
+    "per_frame_psnr_y": [
+      19.64843952807055,
+      20.119545271835484,
+      20.30919200324814,
+      20.451260383402055,
+      20.190286636516532,
+      19.722535270851154,
+      19.767077965202773,
+      20.3515783794348,
+      19.915872965239302,
+      19.58536041608876,
+      19.457860257599688,
+      19.897952402295658,
+      19.03705704806176,
+      19.56809801374701,
+      19.964268573691847,
+      19.852925497372095,
+      19.531779951767856
+    ],
+    "last_minus_first_psnr_y": -0.11665957630269475,
+    "latent_mse": 0.0774640366435051,
+    "pixel_bpp": 0.02319947209653092,
+    "bitrate_kbps": 148.2390588235294,
+    "independent_process": true,
+    "entropy_trace_equal": true,
+    "encode_with_validation_seconds": 0.09776322497054935,
+    "checkpoint_sha256": "23ef16625860938894c398aa902d14643ab38dd2f48c4da99ad3f38a3f6b6035"
+  },
+  {
+    "model": "Temporal",
+    "point": 1.5,
+    "video": 10,
+    "category": "high_motion",
+    "actual_bytes": 17000,
+    "main_bytes": 16500,
+    "hyper_bytes": 0,
+    "metadata_bytes": 500,
+    "estimated_main_bits": 136857.9609375,
+    "slices": [
+      {
+        "main_bytes": 2652,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 2800,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 3108,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 3016,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 4924,
+        "hyper_bytes": 0
+      }
+    ],
+    "psnr_y": 22.094994157795398,
+    "psnr_rgb": 20.439678757579856,
+    "ssim": 0.6927507519721985,
+    "lpips_alex": 0.3589040847385631,
+    "dists": 0.2970884267021628,
+    "temporal_mse": 0.0050765699706971645,
+    "per_frame_psnr_y": [
+      20.886471086380695,
+      21.950918357309924,
+      22.211372595338815,
+      22.177686517275692,
+      22.10391594909727,
+      22.72910912445946,
+      22.49396781737696,
+      22.30730989130921,
+      22.185882472752514,
+      22.70630097570708,
+      22.58064293375775,
+      22.653315369517646,
+      22.529573490370232,
+      22.529268231211603,
+      21.615112945222453,
+      21.382236712181488,
+      21.168647957763042
+    ],
+    "last_minus_first_psnr_y": 0.28217687138234737,
+    "latent_mse": 0.07290773838758469,
+    "pixel_bpp": 0.020032051282051284,
+    "bitrate_kbps": 128.0,
+    "independent_process": true,
+    "entropy_trace_equal": true,
+    "encode_with_validation_seconds": 0.09888050891458988,
+    "checkpoint_sha256": "23ef16625860938894c398aa902d14643ab38dd2f48c4da99ad3f38a3f6b6035"
+  },
+  {
+    "model": "Temporal",
+    "point": 1.5,
+    "video": 11,
+    "category": "high_motion",
+    "actual_bytes": 20496,
+    "main_bytes": 19996,
+    "hyper_bytes": 0,
+    "metadata_bytes": 500,
+    "estimated_main_bits": 163795.998046875,
+    "slices": [
+      {
+        "main_bytes": 2972,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 3740,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 4272,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 4576,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 4436,
+        "hyper_bytes": 0
+      }
+    ],
+    "psnr_y": 20.185191570771458,
+    "psnr_rgb": 18.251905967082905,
+    "ssim": 0.5352039933204651,
+    "lpips_alex": 0.44435802452704487,
+    "dists": 0.3179042619817397,
+    "temporal_mse": 0.013533145189285278,
+    "per_frame_psnr_y": [
+      20.17879597021444,
+      20.221085378571768,
+      20.00331896911135,
+      20.79844288063953,
+      19.916761105012217,
+      18.465148685388147,
+      19.403220496413553,
+      20.781802907637058,
+      20.05748619840505,
+      19.21483672589251,
+      20.607580228036287,
+      20.96089236596251,
+      19.67234401018934,
+      20.959259072049477,
+      21.14915532508341,
+      21.138463562514577,
+      20.70530234424421
+    ],
+    "last_minus_first_psnr_y": 0.5265063740297684,
+    "latent_mse": 0.07414140552282333,
+    "pixel_bpp": 0.02415158371040724,
+    "bitrate_kbps": 154.32282352941175,
+    "independent_process": true,
+    "entropy_trace_equal": true,
+    "encode_with_validation_seconds": 0.0973642710596323,
+    "checkpoint_sha256": "23ef16625860938894c398aa902d14643ab38dd2f48c4da99ad3f38a3f6b6035"
+  },
+  {
+    "model": "Temporal",
+    "point": 1.5,
+    "video": 12,
+    "category": "high_motion",
+    "actual_bytes": 23612,
+    "main_bytes": 23112,
+    "hyper_bytes": 0,
+    "metadata_bytes": 500,
+    "estimated_main_bits": 191784.87109375,
+    "slices": [
+      {
+        "main_bytes": 3916,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 3948,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 4700,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 4984,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 5564,
+        "hyper_bytes": 0
+      }
+    ],
+    "psnr_y": 21.454786170673344,
+    "psnr_rgb": 17.602022676428362,
+    "ssim": 0.6744627356529236,
+    "lpips_alex": 0.28088680260321675,
+    "dists": 0.22920101881027222,
+    "temporal_mse": 0.012949444353580475,
+    "per_frame_psnr_y": [
+      21.26971132368235,
+      22.81353672302493,
+      21.056943079221483,
+      21.82532716986797,
+      21.924742673279166,
+      21.788462336502896,
+      20.908794511075875,
+      21.545897926748964,
+      21.0349040263471,
+      21.098961069788032,
+      20.94826591668395,
+      21.381161704243166,
+      20.827567328663807,
+      21.850883746460006,
+      21.592267796127814,
+      21.85289706406015,
+      21.46725319023318
+    ],
+    "last_minus_first_psnr_y": 0.19754186655082862,
+    "latent_mse": 0.14189234375953674,
+    "pixel_bpp": 0.02782334087481146,
+    "bitrate_kbps": 177.78447058823528,
+    "independent_process": true,
+    "entropy_trace_equal": true,
+    "encode_with_validation_seconds": 0.09947451110929251,
+    "checkpoint_sha256": "23ef16625860938894c398aa902d14643ab38dd2f48c4da99ad3f38a3f6b6035"
+  },
+  {
+    "model": "Temporal",
+    "point": 1.5,
+    "video": 13,
+    "category": "high_motion",
+    "actual_bytes": 15820,
+    "main_bytes": 15320,
+    "hyper_bytes": 0,
+    "metadata_bytes": 500,
+    "estimated_main_bits": 123498.88671875,
+    "slices": [
+      {
+        "main_bytes": 2588,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 3012,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 3084,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 3080,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 3556,
+        "hyper_bytes": 0
+      }
+    ],
+    "psnr_y": 22.73565817360422,
+    "psnr_rgb": 20.264810856281265,
+    "ssim": 0.6151548624038696,
+    "lpips_alex": 0.3747270668254179,
+    "dists": 0.29409116857192097,
+    "temporal_mse": 0.010246493853628635,
+    "per_frame_psnr_y": [
+      21.895326452817297,
+      23.334734187960557,
+      22.722912585888388,
+      22.88863828121638,
+      22.869460822719287,
+      23.098324560979172,
+      22.401672533719932,
+      22.27887388373736,
+      22.718513379224486,
+      23.142580903650018,
+      22.458849707404944,
+      22.525312761844294,
+      22.864973694931905,
+      23.086279467178162,
+      23.037257834684915,
+      22.711963055955444,
+      22.71307005187913
+    ],
+    "last_minus_first_psnr_y": 0.8177435990618314,
+    "latent_mse": 0.07643412053585052,
+    "pixel_bpp": 0.01864159125188537,
+    "bitrate_kbps": 119.11529411764707,
+    "independent_process": true,
+    "entropy_trace_equal": true,
+    "encode_with_validation_seconds": 0.09847661526873708,
+    "checkpoint_sha256": "23ef16625860938894c398aa902d14643ab38dd2f48c4da99ad3f38a3f6b6035"
+  },
+  {
+    "model": "Temporal",
+    "point": 1.5,
+    "video": 14,
+    "category": "texture",
+    "actual_bytes": 20604,
+    "main_bytes": 20104,
+    "hyper_bytes": 0,
+    "metadata_bytes": 500,
+    "estimated_main_bits": 163426.650390625,
+    "slices": [
+      {
+        "main_bytes": 3716,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 4052,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 4428,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 3836,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 4072,
+        "hyper_bytes": 0
+      }
+    ],
+    "psnr_y": 13.318149370857409,
+    "psnr_rgb": 11.128996849341746,
+    "ssim": 0.10649222135543823,
+    "lpips_alex": 0.7662377637975356,
+    "dists": 0.45975639188990874,
+    "temporal_mse": 0.09644561260938644,
+    "per_frame_psnr_y": [
+      14.214904159967192,
+      13.954551706059064,
+      13.541791883175225,
+      13.91505911781418,
+      13.531867127714383,
+      12.738354535259424,
+      12.654093983090577,
+      13.35821694826113,
+      13.073644193838643,
+      12.711014171720818,
+      13.05345509032366,
+      13.411691276098235,
+      13.074713324016896,
+      13.01912179728122,
+      13.64405342828341,
+      13.566965843687026,
+      13.317305305550967
+    ],
+    "last_minus_first_psnr_y": -0.8975988544162252,
+    "latent_mse": 0.11951560527086258,
+    "pixel_bpp": 0.024278846153846154,
+    "bitrate_kbps": 155.136,
+    "independent_process": true,
+    "entropy_trace_equal": true,
+    "encode_with_validation_seconds": 0.09891117783263326,
+    "checkpoint_sha256": "23ef16625860938894c398aa902d14643ab38dd2f48c4da99ad3f38a3f6b6035"
+  },
+  {
+    "model": "Temporal",
+    "point": 1.5,
+    "video": 15,
+    "category": "texture",
+    "actual_bytes": 19204,
+    "main_bytes": 18704,
+    "hyper_bytes": 0,
+    "metadata_bytes": 500,
+    "estimated_main_bits": 149890.68359375,
+    "slices": [
+      {
+        "main_bytes": 4444,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 3980,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 2980,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 3348,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 3952,
+        "hyper_bytes": 0
+      }
+    ],
+    "psnr_y": 17.060352690076407,
+    "psnr_rgb": 15.132908898255321,
+    "ssim": 0.46406853199005127,
+    "lpips_alex": 0.4968774231041179,
+    "dists": 0.3430041986353257,
+    "temporal_mse": 0.012514675967395306,
+    "per_frame_psnr_y": [
+      15.638916934570396,
+      16.774304315981674,
+      16.901240135565846,
+      16.913929776607663,
+      16.958688124398996,
+      17.463410441265708,
+      17.405723541584184,
+      17.352517430075764,
+      17.25513738059605,
+      17.451774531232378,
+      17.425856216855045,
+      17.504075992862028,
+      17.27166429038911,
+      16.58242143407873,
+      17.14250279890954,
+      17.45414067577353,
+      16.95728349606484
+    ],
+    "last_minus_first_psnr_y": 1.318366561494443,
+    "latent_mse": 0.09686379879713058,
+    "pixel_bpp": 0.022629147812971342,
+    "bitrate_kbps": 144.59482352941177,
+    "independent_process": true,
+    "entropy_trace_equal": true,
+    "encode_with_validation_seconds": 0.09738333988934755,
+    "checkpoint_sha256": "23ef16625860938894c398aa902d14643ab38dd2f48c4da99ad3f38a3f6b6035"
+  },
+  {
+    "model": "Temporal",
+    "point": 1.5,
+    "video": 16,
+    "category": "texture",
+    "actual_bytes": 20940,
+    "main_bytes": 20440,
+    "hyper_bytes": 0,
+    "metadata_bytes": 500,
+    "estimated_main_bits": 167555.015625,
+    "slices": [
+      {
+        "main_bytes": 3452,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 4144,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 4380,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 4192,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 4272,
+        "hyper_bytes": 0
+      }
+    ],
+    "psnr_y": 18.267833830459203,
+    "psnr_rgb": 16.80239753527724,
+    "ssim": 0.381761372089386,
+    "lpips_alex": 0.3668794088503894,
+    "dists": 0.32790281141505523,
+    "temporal_mse": 0.01740727201104164,
+    "per_frame_psnr_y": [
+      17.852668671214428,
+      18.680381868868068,
+      18.389903938091766,
+      18.405499227305555,
+      18.100768436490807,
+      18.296846516582214,
+      18.34155697873719,
+      18.379369236237977,
+      18.097155771323344,
+      18.490371876384575,
+      18.494625889825716,
+      18.48435144222922,
+      17.65944249322144,
+      18.461185676196752,
+      18.259867632663685,
+      18.297390860003574,
+      17.988834373627384
+    ],
+    "last_minus_first_psnr_y": 0.13616570241295634,
+    "latent_mse": 0.09035620838403702,
+    "pixel_bpp": 0.024674773755656108,
+    "bitrate_kbps": 157.6658823529412,
+    "independent_process": true,
+    "entropy_trace_equal": true,
+    "encode_with_validation_seconds": 0.0980812800116837,
+    "checkpoint_sha256": "23ef16625860938894c398aa902d14643ab38dd2f48c4da99ad3f38a3f6b6035"
+  },
+  {
+    "model": "Temporal",
+    "point": 1.5,
+    "video": 17,
+    "category": "texture",
+    "actual_bytes": 18296,
+    "main_bytes": 17796,
+    "hyper_bytes": 0,
+    "metadata_bytes": 500,
+    "estimated_main_bits": 144812.630859375,
+    "slices": [
+      {
+        "main_bytes": 2888,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 3284,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 4172,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 3860,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 3592,
+        "hyper_bytes": 0
+      }
+    ],
+    "psnr_y": 19.058092258471802,
+    "psnr_rgb": 17.76568841735775,
+    "ssim": 0.4415542185306549,
+    "lpips_alex": 0.4833132572033826,
+    "dists": 0.35278239670921774,
+    "temporal_mse": 0.011736107058823109,
+    "per_frame_psnr_y": [
+      18.290301503253737,
+      19.59523432787413,
+      19.229599379895976,
+      19.386600211389478,
+      19.136865640968132,
+      19.373855105131877,
+      19.02278224733023,
+      18.815168701217488,
+      18.60086374156626,
+      19.44475347112966,
+      19.134276086949665,
+      19.074439594510647,
+      18.717253650910767,
+      19.33825819280663,
+      19.170097587909673,
+      18.999311318426653,
+      18.867296152291452
+    ],
+    "last_minus_first_psnr_y": 0.5769946490377151,
+    "latent_mse": 0.08852151036262512,
+    "pixel_bpp": 0.02155920060331825,
+    "bitrate_kbps": 137.7581176470588,
+    "independent_process": true,
+    "entropy_trace_equal": true,
+    "encode_with_validation_seconds": 0.09913827572017908,
+    "checkpoint_sha256": "23ef16625860938894c398aa902d14643ab38dd2f48c4da99ad3f38a3f6b6035"
+  },
+  {
+    "model": "Temporal",
+    "point": 1.5,
+    "video": 18,
+    "category": "texture",
+    "actual_bytes": 19420,
+    "main_bytes": 18920,
+    "hyper_bytes": 0,
+    "metadata_bytes": 500,
+    "estimated_main_bits": 153221.337890625,
+    "slices": [
+      {
+        "main_bytes": 3288,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 3840,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 3984,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 3640,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 4168,
+        "hyper_bytes": 0
+      }
+    ],
+    "psnr_y": 17.448577473722214,
+    "psnr_rgb": 15.528989377034288,
+    "ssim": 0.26127779483795166,
+    "lpips_alex": 0.47090056889197407,
+    "dists": 0.29848960217307596,
+    "temporal_mse": 0.017066538333892822,
+    "per_frame_psnr_y": [
+      16.67068822715755,
+      17.955009030788347,
+      18.00021905901142,
+      18.1662393426268,
+      17.74835081277914,
+      17.957753305918583,
+      17.61289898746304,
+      17.063920319501467,
+      16.931170523190026,
+      17.381561233385874,
+      17.312243707607465,
+      17.174024732580648,
+      17.104479587939725,
+      17.476251842228507,
+      17.555675314865216,
+      17.475511479903975,
+      17.351653102850683
+    ],
+    "last_minus_first_psnr_y": 0.6809648756931317,
+    "latent_mse": 0.12618114054203033,
+    "pixel_bpp": 0.02288367269984917,
+    "bitrate_kbps": 146.22117647058826,
+    "independent_process": true,
+    "entropy_trace_equal": true,
+    "encode_with_validation_seconds": 0.09774957597255707,
+    "checkpoint_sha256": "23ef16625860938894c398aa902d14643ab38dd2f48c4da99ad3f38a3f6b6035"
+  },
+  {
+    "model": "Temporal",
+    "point": 1.5,
+    "video": 19,
+    "category": "texture",
+    "actual_bytes": 12724,
+    "main_bytes": 12224,
+    "hyper_bytes": 0,
+    "metadata_bytes": 500,
+    "estimated_main_bits": 98637.38671875,
+    "slices": [
+      {
+        "main_bytes": 2456,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 2636,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 2328,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 2360,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 2444,
+        "hyper_bytes": 0
+      }
+    ],
+    "psnr_y": 20.001229769579556,
+    "psnr_rgb": 18.638080160585886,
+    "ssim": 0.35860392451286316,
+    "lpips_alex": 0.4444363765856799,
+    "dists": 0.3201569494079141,
+    "temporal_mse": 0.010711349546909332,
+    "per_frame_psnr_y": [
+      19.962202034290847,
+      20.929471245301002,
+      20.817749383065003,
+      20.65776405489297,
+      20.573746311268795,
+      20.72769780425924,
+      19.644934006257905,
+      19.397363796721272,
+      19.128045706631426,
+      19.521804313061534,
+      19.698829092394668,
+      19.729805131580463,
+      19.52943288369913,
+      19.968657953497164,
+      20.102006700987847,
+      20.186069526177732,
+      19.982692394815064
+    ],
+    "last_minus_first_psnr_y": 0.020490360524217266,
+    "latent_mse": 0.06347290426492691,
+    "pixel_bpp": 0.014993401206636501,
+    "bitrate_kbps": 95.80423529411765,
+    "independent_process": true,
+    "entropy_trace_equal": true,
+    "encode_with_validation_seconds": 0.09624285716563463,
+    "checkpoint_sha256": "23ef16625860938894c398aa902d14643ab38dd2f48c4da99ad3f38a3f6b6035"
+  },
+  {
+    "model": "Temporal",
+    "point": 1.5,
+    "video": 20,
+    "category": "texture",
+    "actual_bytes": 15332,
+    "main_bytes": 14832,
+    "hyper_bytes": 0,
+    "metadata_bytes": 500,
+    "estimated_main_bits": 119344.806640625,
+    "slices": [
+      {
+        "main_bytes": 3080,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 2648,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 3124,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 2956,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 3024,
+        "hyper_bytes": 0
+      }
+    ],
+    "psnr_y": 18.93683517982859,
+    "psnr_rgb": 17.589290263691893,
+    "ssim": 0.3903485834598541,
+    "lpips_alex": 0.43440111945657167,
+    "dists": 0.28867316596648274,
+    "temporal_mse": 0.005041360389441252,
+    "per_frame_psnr_y": [
+      18.068738250925875,
+      18.57837922423223,
+      18.846532730075317,
+      18.934491256650173,
+      18.870018684689356,
+      19.254579077287822,
+      19.097499939949675,
+      19.000785283451258,
+      18.964898191129727,
+      19.37631406972011,
+      19.35488990950226,
+      19.274216226312852,
+      19.132445450193366,
+      19.15647561052632,
+      18.84842548419512,
+      18.731511420497167,
+      18.640126477602617
+    ],
+    "last_minus_first_psnr_y": 0.571388226676742,
+    "latent_mse": 0.07382005453109741,
+    "pixel_bpp": 0.018066553544494723,
+    "bitrate_kbps": 115.44094117647059,
+    "independent_process": true,
+    "entropy_trace_equal": true,
+    "encode_with_validation_seconds": 0.09726873179897666,
+    "checkpoint_sha256": "23ef16625860938894c398aa902d14643ab38dd2f48c4da99ad3f38a3f6b6035"
+  },
+  {
+    "model": "Temporal",
+    "point": 1.5,
+    "video": 21,
+    "category": "texture",
+    "actual_bytes": 20672,
+    "main_bytes": 20172,
+    "hyper_bytes": 0,
+    "metadata_bytes": 500,
+    "estimated_main_bits": 162473.3671875,
+    "slices": [
+      {
+        "main_bytes": 4460,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 3940,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 3864,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 3836,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 4072,
+        "hyper_bytes": 0
+      }
+    ],
+    "psnr_y": 18.70639187777995,
+    "psnr_rgb": 16.709015421426972,
+    "ssim": 0.5789336562156677,
+    "lpips_alex": 0.3174876447986154,
+    "dists": 0.2594427746884963,
+    "temporal_mse": 0.008826136589050293,
+    "per_frame_psnr_y": [
+      17.820570551634315,
+      18.395885300079296,
+      18.70799931405092,
+      18.850415912088295,
+      18.761102479086254,
+      18.99982220904354,
+      18.725690115469625,
+      18.686186874015526,
+      18.555584880526034,
+      19.286845112284034,
+      18.60595222171972,
+      18.98726429788153,
+      18.670712408210832,
+      19.025593733803902,
+      18.949853372025853,
+      18.687970107509898,
+      18.485740617211423
+    ],
+    "last_minus_first_psnr_y": 0.665170065577108,
+    "latent_mse": 0.11934023350477219,
+    "pixel_bpp": 0.02435897435897436,
+    "bitrate_kbps": 155.648,
+    "independent_process": true,
+    "entropy_trace_equal": true,
+    "encode_with_validation_seconds": 0.12691143434494734,
+    "checkpoint_sha256": "23ef16625860938894c398aa902d14643ab38dd2f48c4da99ad3f38a3f6b6035"
+  },
+  {
+    "model": "Temporal",
+    "point": 1.5,
+    "video": 22,
+    "category": "occlusion",
+    "actual_bytes": 16688,
+    "main_bytes": 16188,
+    "hyper_bytes": 0,
+    "metadata_bytes": 500,
+    "estimated_main_bits": 131775.318359375,
+    "slices": [
+      {
+        "main_bytes": 3344,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 3440,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 3096,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 3036,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 3272,
+        "hyper_bytes": 0
+      }
+    ],
+    "psnr_y": 21.082904157927594,
+    "psnr_rgb": 19.574510197204916,
+    "ssim": 0.6289501786231995,
+    "lpips_alex": 0.2667304365073933,
+    "dists": 0.2843801414265352,
+    "temporal_mse": 0.005700068082660437,
+    "per_frame_psnr_y": [
+      19.841544062222315,
+      20.989993684992363,
+      20.964152486981153,
+      21.304217184742754,
+      21.14876484612605,
+      21.14259453354959,
+      21.331836556931655,
+      21.388775983172323,
+      21.065816523307813,
+      20.995452167139447,
+      21.2463974806648,
+      21.388033829093867,
+      20.42375072699443,
+      21.41814387776243,
+      21.601516744330848,
+      21.48510482491883,
+      21.023416880845556
+    ],
+    "last_minus_first_psnr_y": 1.1818728186232406,
+    "latent_mse": 0.08116057515144348,
+    "pixel_bpp": 0.019664404223227752,
+    "bitrate_kbps": 125.65082352941175,
+    "independent_process": true,
+    "entropy_trace_equal": true,
+    "encode_with_validation_seconds": 0.10014365101233125,
+    "checkpoint_sha256": "23ef16625860938894c398aa902d14643ab38dd2f48c4da99ad3f38a3f6b6035"
+  },
+  {
+    "model": "Temporal",
+    "point": 1.5,
+    "video": 23,
+    "category": "occlusion",
+    "actual_bytes": 21892,
+    "main_bytes": 21392,
+    "hyper_bytes": 0,
+    "metadata_bytes": 500,
+    "estimated_main_bits": 174380.62890625,
+    "slices": [
+      {
+        "main_bytes": 3452,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 3888,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 4588,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 4708,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 4756,
+        "hyper_bytes": 0
+      }
+    ],
+    "psnr_y": 18.14560243340197,
+    "psnr_rgb": 16.67252115822235,
+    "ssim": 0.3393291234970093,
+    "lpips_alex": 0.4567861451822169,
+    "dists": 0.4025320060112897,
+    "temporal_mse": 0.01809845119714737,
+    "per_frame_psnr_y": [
+      17.650828336853557,
+      18.30044306809926,
+      18.555857279279675,
+      18.74265198267423,
+      18.502208110829287,
+      18.052467768694452,
+      18.291605487462682,
+      18.460405402232066,
+      17.927119951555266,
+      17.502138213479363,
+      17.85930349296982,
+      18.188734925034872,
+      17.325576427684158,
+      18.334685387301683,
+      18.45515597060191,
+      18.45736593411768,
+      18.161409545266594
+    ],
+    "last_minus_first_psnr_y": 0.5105812084130363,
+    "latent_mse": 0.12087336927652359,
+    "pixel_bpp": 0.02579656862745098,
+    "bitrate_kbps": 164.83388235294117,
+    "independent_process": true,
+    "entropy_trace_equal": true,
+    "encode_with_validation_seconds": 0.09929341403767467,
+    "checkpoint_sha256": "23ef16625860938894c398aa902d14643ab38dd2f48c4da99ad3f38a3f6b6035"
+  },
+  {
+    "model": "Temporal",
+    "point": 1.5,
+    "video": 24,
+    "category": "occlusion",
+    "actual_bytes": 22504,
+    "main_bytes": 22004,
+    "hyper_bytes": 0,
+    "metadata_bytes": 500,
+    "estimated_main_bits": 182416.4921875,
+    "slices": [
+      {
+        "main_bytes": 3280,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 3772,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 4536,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 4876,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 5540,
+        "hyper_bytes": 0
+      }
+    ],
+    "psnr_y": 20.94637228424244,
+    "psnr_rgb": 19.054559222449935,
+    "ssim": 0.5958493947982788,
+    "lpips_alex": 0.3387264030821183,
+    "dists": 0.255364411017474,
+    "temporal_mse": 0.010412255302071571,
+    "per_frame_psnr_y": [
+      20.446197026881606,
+      21.7395435739391,
+      21.33990001934121,
+      21.662326043797098,
+      21.144556195232678,
+      20.990708969601627,
+      20.709707542603347,
+      21.27495942412122,
+      20.420567093676596,
+      20.8699470593262,
+      20.760911158617294,
+      21.02695162814021,
+      20.405966265443517,
+      21.114514749309592,
+      21.113330009126408,
+      20.983230283564826,
+      20.39628612175121
+    ],
+    "last_minus_first_psnr_y": -0.04991090513039609,
+    "latent_mse": 0.09673599153757095,
+    "pixel_bpp": 0.026517722473604826,
+    "bitrate_kbps": 169.44188235294118,
+    "independent_process": true,
+    "entropy_trace_equal": true,
+    "encode_with_validation_seconds": 0.09822745807468891,
+    "checkpoint_sha256": "23ef16625860938894c398aa902d14643ab38dd2f48c4da99ad3f38a3f6b6035"
+  },
+  {
+    "model": "Temporal",
+    "point": 1.5,
+    "video": 25,
+    "category": "occlusion",
+    "actual_bytes": 17944,
+    "main_bytes": 17444,
+    "hyper_bytes": 0,
+    "metadata_bytes": 500,
+    "estimated_main_bits": 148410.951171875,
+    "slices": [
+      {
+        "main_bytes": 2304,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 2188,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 5128,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 3712,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 4112,
+        "hyper_bytes": 0
+      }
+    ],
+    "psnr_y": 24.67455001366252,
+    "psnr_rgb": 22.933426662476762,
+    "ssim": 0.875872790813446,
+    "lpips_alex": 0.2245389889268314,
+    "dists": 0.26941488770877614,
+    "temporal_mse": 0.005630302708595991,
+    "per_frame_psnr_y": [
+      28.295140415224825,
+      34.284527541321246,
+      33.953639609123854,
+      33.0544548542452,
+      32.899719687241,
+      27.738195979386933,
+      20.38715721516421,
+      25.81939237115158,
+      22.322051150991786,
+      24.17220884762079,
+      22.649314846182556,
+      22.974699552538187,
+      23.146937629030443,
+      23.892911094376245,
+      24.090904244011426,
+      23.860496130063524,
+      23.835755946596922
+    ],
+    "last_minus_first_psnr_y": -4.459384468627903,
+    "latent_mse": 0.074556365609169,
+    "pixel_bpp": 0.021144419306184013,
+    "bitrate_kbps": 135.10776470588235,
+    "independent_process": true,
+    "entropy_trace_equal": true,
+    "encode_with_validation_seconds": 0.09775928501039743,
+    "checkpoint_sha256": "23ef16625860938894c398aa902d14643ab38dd2f48c4da99ad3f38a3f6b6035"
+  },
+  {
+    "model": "Temporal",
+    "point": 1.5,
+    "video": 26,
+    "category": "occlusion",
+    "actual_bytes": 20904,
+    "main_bytes": 20404,
+    "hyper_bytes": 0,
+    "metadata_bytes": 500,
+    "estimated_main_bits": 167611.8125,
+    "slices": [
+      {
+        "main_bytes": 3024,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 4616,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 3888,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 4112,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 4764,
+        "hyper_bytes": 0
+      }
+    ],
+    "psnr_y": 17.787801288560928,
+    "psnr_rgb": 16.57711629833245,
+    "ssim": 0.5076160430908203,
+    "lpips_alex": 0.3913249951951644,
+    "dists": 0.29060988917070274,
+    "temporal_mse": 0.028005991131067276,
+    "per_frame_psnr_y": [
+      18.91194019400411,
+      18.07838738007655,
+      17.367907275233417,
+      18.633977018202714,
+      18.23131087298497,
+      17.252073674968198,
+      17.29456689152223,
+      18.636009166853732,
+      18.023481925423553,
+      17.15976544566893,
+      17.049796758948105,
+      18.412389027039936,
+      17.859005285391486,
+      17.002502731852612,
+      17.412939836572306,
+      18.002437738676768,
+      17.73029934655147
+    ],
+    "last_minus_first_psnr_y": -1.1816408474526412,
+    "latent_mse": 0.10070860385894775,
+    "pixel_bpp": 0.02463235294117647,
+    "bitrate_kbps": 157.39482352941175,
+    "independent_process": true,
+    "entropy_trace_equal": true,
+    "encode_with_validation_seconds": 0.1000869320705533,
+    "checkpoint_sha256": "23ef16625860938894c398aa902d14643ab38dd2f48c4da99ad3f38a3f6b6035"
+  },
+  {
+    "model": "Temporal",
+    "point": 1.5,
+    "video": 27,
+    "category": "occlusion",
+    "actual_bytes": 18208,
+    "main_bytes": 17708,
+    "hyper_bytes": 0,
+    "metadata_bytes": 500,
+    "estimated_main_bits": 143815.638671875,
+    "slices": [
+      {
+        "main_bytes": 3424,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 3088,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 3384,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 3676,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 4136,
+        "hyper_bytes": 0
+      }
+    ],
+    "psnr_y": 23.898141244474253,
+    "psnr_rgb": 20.71598138529163,
+    "ssim": 0.6848735213279724,
+    "lpips_alex": 0.34775519020417156,
+    "dists": 0.29201599079019885,
+    "temporal_mse": 0.004998404998332262,
+    "per_frame_psnr_y": [
+      21.16915477987273,
+      23.635843653978093,
+      24.37948470369582,
+      24.417344667393305,
+      23.934695909443096,
+      24.69113572533951,
+      24.45671754117397,
+      24.34655091873575,
+      23.939478342084108,
+      23.6991225480184,
+      24.35405026551102,
+      24.815024053233024,
+      24.158802658364227,
+      24.185757784253006,
+      23.926726147115357,
+      23.913454211216596,
+      23.645837422812033
+    ],
+    "last_minus_first_psnr_y": 2.476682642939302,
+    "latent_mse": 0.1208503320813179,
+    "pixel_bpp": 0.02145550527903469,
+    "bitrate_kbps": 137.0955294117647,
+    "independent_process": true,
+    "entropy_trace_equal": true,
+    "encode_with_validation_seconds": 0.0972799421288073,
+    "checkpoint_sha256": "23ef16625860938894c398aa902d14643ab38dd2f48c4da99ad3f38a3f6b6035"
+  },
+  {
+    "model": "Temporal",
+    "point": 1.5,
+    "video": 28,
+    "category": "scene_change",
+    "actual_bytes": 19556,
+    "main_bytes": 19056,
+    "hyper_bytes": 0,
+    "metadata_bytes": 500,
+    "estimated_main_bits": 154016.802734375,
+    "slices": [
+      {
+        "main_bytes": 3148,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 3564,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 3752,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 4024,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 4568,
+        "hyper_bytes": 0
+      }
+    ],
+    "psnr_y": 22.637393397347275,
+    "psnr_rgb": 20.484970168012687,
+    "ssim": 0.642227292060852,
+    "lpips_alex": 0.39837168595370126,
+    "dists": 0.3323754107250887,
+    "temporal_mse": 0.005250988528132439,
+    "per_frame_psnr_y": [
+      22.908759869795755,
+      23.450758205656133,
+      22.77261718874573,
+      23.194179194388962,
+      22.459694420901446,
+      22.35739752285795,
+      22.559054271629456,
+      23.18265811499043,
+      22.34346588070388,
+      22.83164461543423,
+      22.75788340045205,
+      22.76715519554667,
+      22.038819707991003,
+      22.442674851173223,
+      22.733820085287924,
+      22.558303373545733,
+      21.794338132125233
+    ],
+    "last_minus_first_psnr_y": -1.114421737670522,
+    "latent_mse": 0.09086588770151138,
+    "pixel_bpp": 0.023043929110105582,
+    "bitrate_kbps": 147.24517647058823,
+    "independent_process": true,
+    "entropy_trace_equal": true,
+    "encode_with_validation_seconds": 0.0986892320215702,
+    "checkpoint_sha256": "23ef16625860938894c398aa902d14643ab38dd2f48c4da99ad3f38a3f6b6035"
+  },
+  {
+    "model": "Temporal",
+    "point": 1.5,
+    "video": 29,
+    "category": "scene_change",
+    "actual_bytes": 15756,
+    "main_bytes": 15256,
+    "hyper_bytes": 0,
+    "metadata_bytes": 500,
+    "estimated_main_bits": 122752.130859375,
+    "slices": [
+      {
+        "main_bytes": 2960,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 3072,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 2944,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 2948,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 3332,
+        "hyper_bytes": 0
+      }
+    ],
+    "psnr_y": 24.13927835503776,
+    "psnr_rgb": 22.430462735471703,
+    "ssim": 0.7642648816108704,
+    "lpips_alex": 0.2816355701755075,
+    "dists": 0.25110064885195565,
+    "temporal_mse": 0.0013039933983236551,
+    "per_frame_psnr_y": [
+      25.0392810888758,
+      26.336067930386786,
+      25.94801316686787,
+      25.944790992233166,
+      25.166467659085946,
+      25.40369957014149,
+      24.820006177925737,
+      24.93923253159318,
+      24.42455859796789,
+      24.36579716616491,
+      24.019162343770194,
+      23.69669184510281,
+      23.267281696130308,
+      23.229023371455302,
+      22.57418239222588,
+      22.302408439314757,
+      22.085431143716857
+    ],
+    "last_minus_first_psnr_y": -2.953849945158943,
+    "latent_mse": 0.07856360077857971,
+    "pixel_bpp": 0.018566176470588235,
+    "bitrate_kbps": 118.63341176470588,
+    "independent_process": true,
+    "entropy_trace_equal": true,
+    "encode_with_validation_seconds": 0.09836727706715465,
+    "checkpoint_sha256": "23ef16625860938894c398aa902d14643ab38dd2f48c4da99ad3f38a3f6b6035"
+  },
+  {
+    "model": "Temporal",
+    "point": 1.5,
+    "video": 30,
+    "category": "scene_change",
+    "actual_bytes": 24092,
+    "main_bytes": 23592,
+    "hyper_bytes": 0,
+    "metadata_bytes": 500,
+    "estimated_main_bits": 192353.9453125,
+    "slices": [
+      {
+        "main_bytes": 3812,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 3588,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 5536,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 5616,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 5040,
+        "hyper_bytes": 0
+      }
+    ],
+    "psnr_y": 21.322526744177356,
+    "psnr_rgb": 19.194281977908297,
+    "ssim": 0.6530247330665588,
+    "lpips_alex": 0.3253193103215274,
+    "dists": 0.2369861883275649,
+    "temporal_mse": 0.014124006032943726,
+    "per_frame_psnr_y": [
+      24.38415946761257,
+      26.13157570252977,
+      25.27917799113373,
+      25.73443945008219,
+      25.229005315853826,
+      20.722173192987942,
+      19.146313500810507,
+      21.064244131102594,
+      21.375700913707472,
+      18.184926761805237,
+      20.873807277773203,
+      20.956420856886517,
+      20.43484678983038,
+      20.179437674371563,
+      20.80947335250898,
+      20.924752326467274,
+      20.71133584190904
+    ],
+    "last_minus_first_psnr_y": -3.672823625703529,
+    "latent_mse": 0.12045499682426453,
+    "pixel_bpp": 0.02838895173453997,
+    "bitrate_kbps": 181.3985882352941,
+    "independent_process": true,
+    "entropy_trace_equal": true,
+    "encode_with_validation_seconds": 0.10016977041959763,
+    "checkpoint_sha256": "23ef16625860938894c398aa902d14643ab38dd2f48c4da99ad3f38a3f6b6035"
+  },
+  {
+    "model": "Temporal",
+    "point": 1.5,
+    "video": 31,
+    "category": "scene_change",
+    "actual_bytes": 19820,
+    "main_bytes": 19320,
+    "hyper_bytes": 0,
+    "metadata_bytes": 500,
+    "estimated_main_bits": 155367.3203125,
+    "slices": [
+      {
+        "main_bytes": 3028,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 3580,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 4180,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 4588,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 3944,
+        "hyper_bytes": 0
+      }
+    ],
+    "psnr_y": 21.899909639228913,
+    "psnr_rgb": 19.896150103464308,
+    "ssim": 0.5558805465698242,
+    "lpips_alex": 0.27760619012748494,
+    "dists": 0.24201679930967443,
+    "temporal_mse": 0.011038243770599365,
+    "per_frame_psnr_y": [
+      26.577244527020287,
+      25.546118555830528,
+      24.043836452046968,
+      25.47280375790455,
+      23.523430201141366,
+      22.51073939715255,
+      22.17024094023348,
+      21.712049088776677,
+      20.36405524425696,
+      21.02530952731698,
+      21.069677606563452,
+      21.12879652176815,
+      20.299101286148176,
+      21.464986996590007,
+      20.873632688858017,
+      20.913895847279957,
+      20.103471326788732
+    ],
+    "last_minus_first_psnr_y": -6.473773200231555,
+    "latent_mse": 0.11590192466974258,
+    "pixel_bpp": 0.02335501508295626,
+    "bitrate_kbps": 149.2329411764706,
+    "independent_process": true,
+    "entropy_trace_equal": true,
+    "encode_with_validation_seconds": 0.0982031892053783,
+    "checkpoint_sha256": "23ef16625860938894c398aa902d14643ab38dd2f48c4da99ad3f38a3f6b6035"
+  }
+]

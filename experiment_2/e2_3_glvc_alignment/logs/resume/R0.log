@@ -1,0 +1,12 @@
+{"command": ["/home/luoxiangyu/video-compression-e2/.venv/bin/python", "/home/luoxiangyu/video-compression-e2/experiment_2/e2_3_glvc_alignment/scripts/resume_train.py", "--config", "/home/luoxiangyu/video-compression-e2/experiment_2/e2_3_glvc_alignment/configs/resume_R0.json", "--name", "R0", "--steps", "0", "--stage", "A", "--bptt", "1", "--lr", "0.001"], "cuda": "0", "time": 1796266344.304066}
+Traceback (most recent call last):
+  File "/home/luoxiangyu/video-compression-e2/experiment_2/e2_3_glvc_alignment/scripts/resume_eval.py", line 27, in <module>
+    else:evaluate(sys.argv[1],int(sys.argv[2]) if len(sys.argv)>2 else 18)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/luoxiangyu/video-compression-e2/experiment_2/e2_3_glvc_alignment/scripts/resume_eval.py", line 19, in evaluate
+    rec=torch.load(leaf/'decoded.pt',weights_only=True);expected=torch.load(leaf/'encoded_reconstruction.pt',weights_only=True);err=(rec-expected).abs().max().item();assert err<2e-6;trace=json.loads((leaf/'decoder_trace.json').read_text());assert st.pop('trace')==trace
+                                                                                                                                                                                                                                                       ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+{"command": ["/home/luoxiangyu/video-compression-e2/.venv/bin/python", "/home/luoxiangyu/video-compression-e2/experiment_2/e2_3_glvc_alignment/scripts/resume_train.py", "--config", "/home/luoxiangyu/video-compression-e2/experiment_2/e2_3_glvc_alignment/configs/resume_R0.json", "--name", "R0", "--steps", "0", "--stage", "A", "--bptt", "1", "--lr", "0.001"], "cuda": "0", "time": 1796266484.5080144}
+R0 already complete
+R0 EVALUATED 18 27763.833333333332

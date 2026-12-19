@@ -1,0 +1,66 @@
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                          ProfilerStep*         0.00%       0.000us         0.00%       0.000us       0.000us     482.793ms       102.64%     482.793ms     482.793ms             1  
+                                            aten::addmm         3.01%      14.581ms        15.08%      73.019ms     120.097us     147.374ms        31.33%     162.520ms     267.302us           608  
+ampere_bf16_s16816gemm_bf16_128x256_ldg8_relu_f2f_st...         0.00%       0.000us         0.00%       0.000us       0.000us     143.672ms        30.54%     143.672ms     299.316us           480  
+                         aten::_flash_attention_forward         0.31%       1.479ms         1.07%       5.178ms      43.151us     113.549ms        24.14%     113.549ms     946.241us           120  
+void pytorch_flash::flash_fwd_kernel<Flash_fwd_kerne...         0.00%       0.000us         0.00%       0.000us       0.000us     113.549ms        24.14%     113.549ms     946.241us           120  
+                                            aten::copy_         2.97%      14.367ms        67.13%     324.955ms     117.482us      84.820ms        18.03%      98.214ms      35.508us          2766  
+                                              aten::mul         1.80%       8.698ms         4.37%      21.141ms      24.497us      54.220ms        11.53%      67.722ms      78.472us           863  
+                                    Command Buffer Full        25.25%     122.251ms        25.25%     122.251ms     118.346us      48.688ms        10.35%      48.688ms      47.132us          1033  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us      45.313ms         9.63%      45.313ms      21.435us          2114  
+void at::native::unrolled_elementwise_kernel<at::nat...         0.00%       0.000us         0.00%       0.000us       0.000us      28.877ms         6.14%      28.877ms      59.173us           488  
+void at::native::elementwise_kernel<128, 4, at::nati...         0.00%       0.000us         0.00%       0.000us       0.000us      23.400ms         4.97%      23.400ms      64.999us           360  
+                                              aten::add         1.38%       6.695ms         2.73%      13.196ms      18.126us      22.048ms         4.69%      24.064ms      33.055us           728  
+void at::native::elementwise_kernel<128, 2, at::nati...         0.00%       0.000us         0.00%       0.000us       0.000us      17.769ms         3.78%      17.769ms      48.949us           363  
+void at::native::elementwise_kernel<128, 2, at::nati...         0.00%       0.000us         0.00%       0.000us       0.000us      13.009ms         2.77%      13.009ms     108.411us           120  
+                                 aten::_index_put_impl_         0.26%       1.266ms        17.01%      82.329ms     648.260us      11.082ms         2.36%      11.099ms      87.396us           127  
+void at::native::index_elementwise_kernel<128, 4, at...         0.00%       0.000us         0.00%       0.000us       0.000us      11.034ms         2.35%      11.034ms      91.950us           120  
+void at::native::unrolled_elementwise_kernel<at::nat...         0.00%       0.000us         0.00%       0.000us       0.000us      10.568ms         2.25%      10.568ms      86.623us           122  
+                                aten::native_layer_norm         0.50%       2.425ms         1.28%       6.194ms      34.032us      10.494ms         2.23%      10.494ms      57.658us           182  
+void at::native::(anonymous namespace)::vectorized_l...         0.00%       0.000us         0.00%       0.000us       0.000us      10.494ms         2.23%      10.494ms      57.658us           182  
+                                             aten::gelu         0.13%     616.593us         0.21%       1.008ms      16.800us       9.310ms         1.98%       9.310ms     155.167us            60  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us       9.310ms         1.98%       9.310ms     155.167us            60  
+                                              aten::pow         0.66%       3.188ms         1.59%       7.704ms      31.065us       9.235ms         1.96%      11.807ms      47.607us           248  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us       9.222ms         1.96%       9.222ms      38.426us           240  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us       9.118ms         1.94%       9.118ms      48.498us           188  
+void at::native::elementwise_kernel<128, 2, at::nati...         0.00%       0.000us         0.00%       0.000us       0.000us       7.207ms         1.53%       7.207ms      58.119us           124  
+                                             aten::mean         0.59%       2.845ms         1.36%       6.565ms      27.356us       6.765ms         1.44%       8.695ms      36.230us           240  
+void at::native::reduce_kernel<512, 1, at::native::R...         0.00%       0.000us         0.00%       0.000us       0.000us       6.765ms         1.44%       6.765ms      28.186us           240  
+void at::native::unrolled_elementwise_kernel<at::nat...         0.00%       0.000us         0.00%       0.000us       0.000us       4.822ms         1.03%       4.822ms      75.341us            64  
+ampere_bf16_s16816gemm_bf16_128x128_ldg8_relu_f2f_st...         0.00%       0.000us         0.00%       0.000us       0.000us       3.325ms         0.71%       3.325ms      27.709us           120  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us     946.642us         0.20%     946.642us       2.615us           362  
+                                            aten::rsqrt         0.44%       2.114ms         1.41%       6.826ms      28.441us     607.182us         0.13%     738.832us       3.078us           240  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us     607.182us         0.13%     607.182us       2.530us           240  
+                                            aten::index         0.03%     157.307us         0.06%     287.787us      41.112us     315.685us         0.07%     323.430us      46.204us             7  
+void at::native::index_elementwise_kernel<128, 4, at...         0.00%       0.000us         0.00%       0.000us       0.000us     263.492us         0.06%     263.492us     131.746us             2  
+                        ampere_sgemm_32x32_sliced1x4_tn         0.00%       0.000us         0.00%       0.000us       0.000us     244.964us         0.05%     244.964us     122.482us             2  
+                                aten::cudnn_convolution         0.03%     166.907us         0.05%     242.237us     121.118us     165.635us         0.04%     165.635us      82.817us             2  
+                                             aten::add_         0.01%      26.940us         0.01%      42.619us      21.310us     119.938us         0.03%     119.938us      59.969us             2  
+void at::native::elementwise_kernel<128, 4, at::nati...         0.00%       0.000us         0.00%       0.000us       0.000us     119.938us         0.03%     119.938us      59.969us             2  
+void gemv2T_kernel_val<int, int, float, float, float...         0.00%       0.000us         0.00%       0.000us       0.000us     109.793us         0.02%     109.793us      27.448us             4  
+                                             aten::topk         0.01%      53.560us         0.02%      83.169us      83.169us      84.769us         0.02%      84.769us      84.769us             1  
+void cudnn::engines_precompiled::nhwcToNchwKernel<__...         0.00%       0.000us         0.00%       0.000us       0.000us      74.594us         0.02%      74.594us      37.297us             2  
+sm80_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_n...         0.00%       0.000us         0.00%       0.000us       0.000us      69.601us         0.01%      69.601us      34.800us             2  
+void at::native::sbtopk::gatherTopK<float, unsigned ...         0.00%       0.000us         0.00%       0.000us       0.000us      59.521us         0.01%      59.521us      59.521us             1  
+                                              aten::sub         0.05%     241.207us         0.12%     598.223us      18.128us      44.577us         0.01%      44.577us       1.351us            33  
+                         Memcpy DtoD (Device -> Device)         0.00%       0.000us         0.00%       0.000us       0.000us      42.049us         0.01%      42.049us       4.205us            10  
+void at::native::index_elementwise_kernel<128, 4, at...         0.00%       0.000us         0.00%       0.000us       0.000us      41.824us         0.01%      41.824us       6.971us             6  
+void at::native::index_elementwise_kernel<128, 4, at...         0.00%       0.000us         0.00%       0.000us       0.000us      27.808us         0.01%      27.808us      13.904us             2  
+                                              aten::cat         0.02%     101.539us         0.04%     185.228us      30.871us      26.239us         0.01%      26.239us       4.373us             6  
+void at::native::radixSortKVInPlace<-2, -1, 64, 32, ...         0.00%       0.000us         0.00%       0.000us       0.000us      25.248us         0.01%      25.248us      25.248us             1  
+void at::native::index_elementwise_kernel<128, 4, at...         0.00%       0.000us         0.00%       0.000us       0.000us      24.385us         0.01%      24.385us       8.128us             3  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us      23.455us         0.00%      23.455us       3.351us             7  
+std::enable_if<!(false), void>::type internal::gemvx...         0.00%       0.000us         0.00%       0.000us       0.000us      22.945us         0.00%      22.945us      11.472us             2  
+void cudnn::engines_precompiled::nchwToNhwcKernel<__...         0.00%       0.000us         0.00%       0.000us       0.000us      21.440us         0.00%      21.440us       5.360us             4  
+                              aten::linalg_lu_factor_ex         0.01%      33.100us         0.02%     100.869us     100.869us      17.184us         0.00%      19.232us      19.232us             1  
+void at::native::elementwise_kernel<128, 4, at::nati...         0.00%       0.000us         0.00%       0.000us       0.000us      14.945us         0.00%      14.945us       7.473us             2  
+                                          aten::nonzero         0.01%      67.799us         0.03%     158.638us     158.638us      13.985us         0.00%      13.985us      13.985us             1  
+void at::native::elementwise_kernel<128, 4, at::nati...         0.00%       0.000us         0.00%       0.000us       0.000us      12.288us         0.00%      12.288us       6.144us             2  
+                                              aten::div         0.02%      93.599us         0.03%     131.798us       7.322us      10.496us         0.00%      10.496us       0.583us            18  
+                       Memcpy HtoD (Pageable -> Device)         0.00%       0.000us         0.00%       0.000us       0.000us      10.464us         0.00%      10.464us       1.163us             9  
+                                             aten::silu         0.01%      45.960us         0.02%      77.010us      19.253us      10.241us         0.00%      10.241us       2.560us             4  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 484.100ms
+Self CUDA time total: 470.364ms

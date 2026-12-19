@@ -1,0 +1,62 @@
+{
+  "candidates": [
+    {
+      "model": "M5",
+      "checkpoint": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_3_glvc_alignment/artifacts/resume/M5/model.pt",
+      "steps": "latent-codec source",
+      "score": -17.043799613982806
+    },
+    {
+      "model": "F1",
+      "checkpoint": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_3_glvc_alignment/artifacts/resume/F1/model.pt",
+      "steps": 50,
+      "score": -16.954505644702117
+    },
+    {
+      "model": "F2",
+      "checkpoint": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_3_glvc_alignment/artifacts/resume/F2/model.pt",
+      "steps": 50,
+      "score": -16.93142679600595
+    },
+    {
+      "model": "F3",
+      "checkpoint": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_3_glvc_alignment/artifacts/resume/F3/model.pt",
+      "steps": 250,
+      "score": -16.765845464232207
+    }
+  ],
+  "selected": {
+    "model": "F3",
+    "checkpoint": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_3_glvc_alignment/artifacts/resume/F3/model.pt",
+    "steps": 250,
+    "score": -16.765845464232207
+  },
+  "criterion": "PSNR-Y - 4*ln(actual bytes); common criterion before independent test; F screen matched at 50, only selected branch extended to 250",
+  "test_protocol": {
+    "quant_steps": [
+      0.5,
+      0.75,
+      1.0,
+      1.5,
+      2.0,
+      3.0
+    ],
+    "h264_qp": [
+      18,
+      24,
+      30,
+      36,
+      42,
+      48,
+      51
+    ],
+    "fps": 16,
+    "resolution": [
+      832,
+      480
+    ],
+    "frames": 17,
+    "bootstrap_seed": 20261203
+  },
+  "frozen_unix": 1796271811.1495748
+}

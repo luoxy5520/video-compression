@@ -1,0 +1,15 @@
+{
+  "raw_sources": [
+    "results/trajectories/*/stats.json",
+    "results/p2_rate_probe.json",
+    "results/p4_split_refine.json"
+  ],
+  "normalization": "paired bytes(k)/bytes(20), then sample mean",
+  "bootstrap": {
+    "unit": "sample",
+    "repeats": 5000,
+    "seed": 20261204
+  },
+  "missing": "no imputation",
+  "preview": "no publisher-specific requirements"
+}

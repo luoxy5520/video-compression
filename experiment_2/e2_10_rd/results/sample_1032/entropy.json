@@ -1,0 +1,137 @@
+[
+  {
+    "budget": 35000,
+    "lengths": {
+      "zstd_channel_i8": 34895,
+      "rans_channel_i8": 34071,
+      "zstd_delta_all": 41568,
+      "rans_delta_all": 31127,
+      "zstd_delta_x": 44667,
+      "rans_delta_x": 35250,
+      "zstd_delta_y": 54533,
+      "rans_delta_y": 39408,
+      "zstd_delta_xy": 58104,
+      "rans_delta_xy": 49268,
+      "zstd_space_x": 37550,
+      "rans_space_x": 27155
+    },
+    "zstd": {
+      "mode": "channel_i8",
+      "bytes": 34895,
+      "side": 0
+    },
+    "rans": {
+      "mode": "space_x",
+      "bytes": 27155,
+      "side": 197
+    }
+  },
+  {
+    "budget": 80000,
+    "lengths": {
+      "zstd_channel_i8": 79805,
+      "rans_channel_i8": 92852,
+      "zstd_delta_all": 89394,
+      "rans_delta_all": 71583,
+      "zstd_delta_x": 93179,
+      "rans_delta_x": 71154,
+      "zstd_delta_y": 108254,
+      "rans_delta_y": 77216,
+      "zstd_delta_xy": 114143,
+      "rans_delta_xy": 95253,
+      "zstd_space_x": 82994,
+      "rans_space_x": 56247
+    },
+    "zstd": {
+      "mode": "channel_i8",
+      "bytes": 79805,
+      "side": 0
+    },
+    "rans": {
+      "mode": "space_x",
+      "bytes": 56247,
+      "side": 237
+    }
+  },
+  {
+    "budget": 150000,
+    "lengths": {
+      "zstd_channel_i8": 149849,
+      "rans_channel_i8": 177340,
+      "zstd_delta_all": 152171,
+      "rans_delta_all": 141396,
+      "zstd_delta_x": 155072,
+      "rans_delta_x": 125256,
+      "zstd_delta_y": 167618,
+      "rans_delta_y": 133831,
+      "zstd_delta_xy": 176658,
+      "rans_delta_xy": 149609,
+      "zstd_space_x": 147104,
+      "rans_space_x": 112908
+    },
+    "zstd": {
+      "mode": "space_x",
+      "bytes": 147104,
+      "side": 0
+    },
+    "rans": {
+      "mode": "space_x",
+      "bytes": 112908,
+      "side": 426
+    }
+  },
+  {
+    "budget": 220000,
+    "lengths": {
+      "zstd_channel_i8": 219905,
+      "rans_channel_i8": 244912,
+      "zstd_delta_all": 211429,
+      "rans_delta_all": 205428,
+      "zstd_delta_x": 209923,
+      "rans_delta_x": 179968,
+      "zstd_delta_y": 220127,
+      "rans_delta_y": 191056,
+      "zstd_delta_xy": 228574,
+      "rans_delta_xy": 202759,
+      "zstd_space_x": 206387,
+      "rans_space_x": 171602
+    },
+    "zstd": {
+      "mode": "space_x",
+      "bytes": 206387,
+      "side": 0
+    },
+    "rans": {
+      "mode": "space_x",
+      "bytes": 171602,
+      "side": 700
+    }
+  },
+  {
+    "budget": 270000,
+    "lengths": {
+      "zstd_channel_i8": 269918,
+      "rans_channel_i8": 288924,
+      "zstd_delta_all": 249710,
+      "rans_delta_all": 248625,
+      "zstd_delta_x": 243624,
+      "rans_delta_x": 220167,
+      "zstd_delta_y": 252766,
+      "rans_delta_y": 232145,
+      "zstd_delta_xy": 260579,
+      "rans_delta_xy": 242379,
+      "zstd_space_x": 240956,
+      "rans_space_x": 213248
+    },
+    "zstd": {
+      "mode": "space_x",
+      "bytes": 240956,
+      "side": 0
+    },
+    "rans": {
+      "mode": "space_x",
+      "bytes": 213248,
+      "side": 998
+    }
+  }
+]

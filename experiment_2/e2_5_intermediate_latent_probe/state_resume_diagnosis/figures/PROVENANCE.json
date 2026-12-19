@@ -1,0 +1,14 @@
+{
+  "sources": [
+    "results/arms.json",
+    "results/attribution.json",
+    "results/rate_comparison.json"
+  ],
+  "bootstrap": {
+    "unit": "video sample",
+    "repeats": 5000,
+    "seed": 20261206
+  },
+  "rate_reference": "same-bit final stream, history omitted from rate plot and reported separately",
+  "matplotlib": "3.9.4"
+}

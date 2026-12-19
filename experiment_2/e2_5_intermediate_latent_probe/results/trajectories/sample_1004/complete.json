@@ -1,0 +1,26 @@
+{
+  "sample": "sample_1004",
+  "max_abs": 0.0,
+  "mse": 0.0,
+  "exact": true,
+  "seconds": 29.871144082862884,
+  "reference": "same-trajectory final_latent.pt; x0_hat_20 stored separately",
+  "config": {
+    "shift": 8,
+    "guide_scale": 6,
+    "seed": 701,
+    "steps": 20,
+    "attention": "historical SDPA"
+  },
+  "source": {
+    "path": "/mnt/data_hdd/luoxiangyu/dit_pairs/exp_a_new48_20261107/sample_1004/final_latent.pt",
+    "source": "exp_a_new48_20261107",
+    "prompt": "A red toy car rolls left to right along a tiled floor, filmed at ground level by a fixed camera.",
+    "seed": 701,
+    "original_split": "train",
+    "role": "historical_development",
+    "group": "b656ae5812e46ffcf2b9f38512b22dd215c1030fafedadb2993e299e8c4823b1",
+    "exists": true,
+    "reference": "/mnt/data_hdd/luoxiangyu/dit_pairs/exp_a_new48_20261107/sample_1004/final_raw.yuv"
+  }
+}

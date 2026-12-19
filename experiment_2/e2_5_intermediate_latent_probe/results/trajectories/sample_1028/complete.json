@@ -1,0 +1,26 @@
+{
+  "sample": "sample_1028",
+  "max_abs": 0.0,
+  "mse": 0.0,
+  "exact": true,
+  "seconds": 29.587557173799723,
+  "reference": "same-trajectory final_latent.pt; x0_hat_20 stored separately",
+  "config": {
+    "shift": 8,
+    "guide_scale": 6,
+    "seed": 701,
+    "steps": 20,
+    "attention": "historical SDPA"
+  },
+  "source": {
+    "path": "/mnt/data_hdd/luoxiangyu/dit_pairs/exp_a_new48_20261107/sample_1028/final_latent.pt",
+    "source": "exp_a_new48_20261107",
+    "prompt": "A skater passes behind a stone column and reappears, filmed from the side.",
+    "seed": 701,
+    "original_split": "val",
+    "role": "historical_development",
+    "group": "cb50ef2d24613dd944ca231c56e4849673dd44239b75c0fa9fbf229dc36fd9f7",
+    "exists": true,
+    "reference": "/mnt/data_hdd/luoxiangyu/dit_pairs/exp_a_new48_20261107/sample_1028/final_raw.yuv"
+  }
+}

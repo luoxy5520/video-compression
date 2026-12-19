@@ -1,0 +1,152 @@
+[
+  {
+    "label": "q6",
+    "mode": "channel_i8",
+    "ratio": 1.0,
+    "bytes": 311831,
+    "budget": 0,
+    "encode_ms": 21.813295781612396,
+    "decode_ms": 7.459795102477074,
+    "mse": 0.000799863541033119
+  },
+  {
+    "label": "q6_delta_all",
+    "mode": "delta_all",
+    "ratio": 1.0,
+    "bytes": 270019,
+    "budget": 311831,
+    "encode_ms": 18.155339173972607,
+    "decode_ms": 9.635057300329208,
+    "mse": 0.000799863541033119
+  },
+  {
+    "label": "q6_delta_x",
+    "mode": "delta_x",
+    "ratio": 1.0,
+    "bytes": 261814,
+    "budget": 311831,
+    "encode_ms": 17.588951624929905,
+    "decode_ms": 10.609784163534641,
+    "mse": 0.000799863541033119
+  },
+  {
+    "label": "q6_delta_y",
+    "mode": "delta_y",
+    "ratio": 1.0,
+    "bytes": 269672,
+    "budget": 311831,
+    "encode_ms": 17.347652465105057,
+    "decode_ms": 10.513965040445328,
+    "mse": 0.000799863541033119
+  },
+  {
+    "label": "q6_delta_xy",
+    "mode": "delta_xy",
+    "ratio": 1.0,
+    "bytes": 281870,
+    "budget": 311831,
+    "encode_ms": 17.486841417849064,
+    "decode_ms": 11.779960244894028,
+    "mse": 0.000799863541033119
+  },
+  {
+    "label": "q6_refined",
+    "mode": "delta_all",
+    "ratio": 0.625443,
+    "bytes": 311831,
+    "budget": 311831,
+    "encode_ms": 19.577444531023502,
+    "decode_ms": 11.267311871051788,
+    "mse": 0.0003126751398667693
+  },
+  {
+    "label": "fine",
+    "mode": "channel_i8",
+    "ratio": 0.675,
+    "bytes": 353608,
+    "budget": 0,
+    "encode_ms": 16.88388269394636,
+    "decode_ms": 9.096049703657627,
+    "mse": 0.0003643484669737518
+  },
+  {
+    "label": "fine_delta_all",
+    "mode": "delta_all",
+    "ratio": 0.675,
+    "bytes": 305142,
+    "budget": 353608,
+    "encode_ms": 19.731583073735237,
+    "decode_ms": 10.880273766815662,
+    "mse": 0.0003643484669737518
+  },
+  {
+    "label": "fine_delta_x",
+    "mode": "delta_x",
+    "ratio": 0.675,
+    "bytes": 288805,
+    "budget": 353608,
+    "encode_ms": 19.577903673052788,
+    "decode_ms": 23.288452066481113,
+    "mse": 0.0003643484669737518
+  },
+  {
+    "label": "fine_delta_y",
+    "mode": "delta_y",
+    "ratio": 0.675,
+    "bytes": 296038,
+    "budget": 353608,
+    "encode_ms": 22.48548436909914,
+    "decode_ms": 12.681937776505947,
+    "mse": 0.0003643484669737518
+  },
+  {
+    "label": "fine_delta_xy",
+    "mode": "delta_xy",
+    "ratio": 0.675,
+    "bytes": 311202,
+    "budget": 353608,
+    "encode_ms": 22.390075027942657,
+    "decode_ms": 16.126866452395916,
+    "mse": 0.0003643484669737518
+  },
+  {
+    "label": "fine_refined",
+    "mode": "delta_all",
+    "ratio": 0.397443,
+    "bytes": 353607,
+    "budget": 353608,
+    "encode_ms": 9.38382837921381,
+    "decode_ms": 10.645124129951,
+    "mse": 0.0001264995662495494
+  },
+  {
+    "label": "P3_D42_3000_step2000",
+    "mode": "delta_all",
+    "ratio": 0.7976193,
+    "bytes": 289691,
+    "budget": 289691,
+    "encode_ms": 15.497647225856781,
+    "decode_ms": 9.424438700079918,
+    "mse": 0.0005086650489829481
+  },
+  {
+    "label": "P3_D42_low1000_P3",
+    "mode": "delta_all",
+    "ratio": 1.0727137,
+    "bytes": 264222,
+    "budget": 264257,
+    "encode_ms": 21.03452943265438,
+    "decode_ms": 11.013323441147804,
+    "mse": 0.0009218641789630055
+  },
+  {
+    "label": "F3",
+    "mode": "delta_all",
+    "ratio": 29.6740825,
+    "bytes": 39153,
+    "budget": 39156,
+    "encode_ms": 17.136202193796635,
+    "decode_ms": 8.016582578420639,
+    "mse": 0.5630638599395752
+  }
+]

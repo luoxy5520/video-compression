@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/luoxiangyu/video-compression-e2/experiment_2/e2_3_glvc_alignment/scripts/resume_mechanisms.py", line 8, in <module>
+    if json.loads((R/f'metrics/resume_lane{lane}.json').read_text())['state']!='complete':raise RuntimeError('probability queue failed')
+                                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: probability queue failed

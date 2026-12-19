@@ -1,0 +1,26 @@
+{
+  "sample": "sample_1034",
+  "max_abs": 0.0,
+  "mse": 0.0,
+  "exact": true,
+  "seconds": 31.228349199984223,
+  "reference": "same-trajectory final_latent.pt; x0_hat_20 stored separately",
+  "config": {
+    "shift": 8,
+    "guide_scale": 6,
+    "seed": 703,
+    "steps": 20,
+    "attention": "historical SDPA"
+  },
+  "source": {
+    "path": "/mnt/data_hdd/luoxiangyu/dit_pairs/exp_a_new48_20261107/sample_1034/final_latent.pt",
+    "source": "exp_a_new48_20261107",
+    "prompt": "A slow leftward pan shows rows of brightly colored market stalls.",
+    "seed": 703,
+    "original_split": "val",
+    "role": "historical_development",
+    "group": "32641f301f923fff3629ae60db51f5d11a0994708f9e62c9b822c9990f4ea72d",
+    "exists": true,
+    "reference": "/mnt/data_hdd/luoxiangyu/dit_pairs/exp_a_new48_20261107/sample_1034/final_raw.yuv"
+  }
+}

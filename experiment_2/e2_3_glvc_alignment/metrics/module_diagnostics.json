@@ -1,0 +1,1472 @@
+[
+  {
+    "model": "A0_10k_l16",
+    "probe": "first D42 training video; hard STE",
+    "rate": 0.40415164828300476,
+    "main_rate": 0.39501708984375,
+    "hyper_rate": 0.009134542025052584,
+    "mse": 0.03276132047176361,
+    "lambda_mse": 0.5241811275482178,
+    "modules": {
+      "ga": {
+        "parameters": 13888,
+        "rate_grad_norm": 0.39967537777792894,
+        "weighted_dist_grad_norm": 2.6689868920099165
+      },
+      "gs": {
+        "parameters": 21040,
+        "rate_grad_norm": 0.0,
+        "weighted_dist_grad_norm": 1.8975158326144341
+      },
+      "eb": {
+        "parameters": 1856,
+        "rate_grad_norm": 0.007513929811076092,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "ha": {
+        "parameters": 18496,
+        "rate_grad_norm": 0.05733462747317507,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "hs": {
+        "parameters": 32832,
+        "rate_grad_norm": 0.034718326093421806,
+        "weighted_dist_grad_norm": 0.0
+      }
+    },
+    "scale_min": 0.11000001430511475,
+    "scale_max": 6.014057159423828,
+    "scale_below_table_fraction": 0.319262832403183,
+    "scale_above_table_fraction": 0.0
+  },
+  {
+    "model": "A0_random_l1",
+    "probe": "first D42 training video; hard STE",
+    "rate": 0.07134243845939636,
+    "main_rate": 0.0713238055889423,
+    "hyper_rate": 1.8635134284312907e-05,
+    "mse": 0.23269876837730408,
+    "lambda_mse": 0.23269876837730408,
+    "modules": {
+      "ga": {
+        "parameters": 13888,
+        "rate_grad_norm": 0.2412717768791132,
+        "weighted_dist_grad_norm": 1.384373425709925
+      },
+      "gs": {
+        "parameters": 21040,
+        "rate_grad_norm": 0.0,
+        "weighted_dist_grad_norm": 0.31325130004367585
+      },
+      "eb": {
+        "parameters": 1856,
+        "rate_grad_norm": 1.8893399964100583e-05,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "ha": {
+        "parameters": 18496,
+        "rate_grad_norm": 0.09785065077073299,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "hs": {
+        "parameters": 32832,
+        "rate_grad_norm": 0.11322117309280476,
+        "weighted_dist_grad_norm": 0.0
+      }
+    },
+    "scale_min": 0.110000379383564,
+    "scale_max": 0.8181501626968384,
+    "scale_below_table_fraction": 0.8826722502708435,
+    "scale_above_table_fraction": 0.0
+  },
+  {
+    "model": "A0_random_l16",
+    "probe": "first D42 training video; hard STE",
+    "rate": 0.3755171298980713,
+    "main_rate": 0.3670153495592949,
+    "hyper_rate": 0.008501793298965846,
+    "mse": 0.06613118201494217,
+    "lambda_mse": 1.0580989122390747,
+    "modules": {
+      "ga": {
+        "parameters": 13888,
+        "rate_grad_norm": 0.5052355501600124,
+        "weighted_dist_grad_norm": 5.3891704808425125
+      },
+      "gs": {
+        "parameters": 21040,
+        "rate_grad_norm": 0.0,
+        "weighted_dist_grad_norm": 3.511675061048539
+      },
+      "eb": {
+        "parameters": 1856,
+        "rate_grad_norm": 0.01106615836764897,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "ha": {
+        "parameters": 18496,
+        "rate_grad_norm": 0.16361714638725067,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "hs": {
+        "parameters": 32832,
+        "rate_grad_norm": 0.055205384157784386,
+        "weighted_dist_grad_norm": 0.0
+      }
+    },
+    "scale_min": 0.11001602560281754,
+    "scale_max": 2.992332935333252,
+    "scale_below_table_fraction": 0.007516025565564632,
+    "scale_above_table_fraction": 0.0
+  },
+  {
+    "model": "A0_random_l2",
+    "probe": "first D42 training video; hard STE",
+    "rate": 0.11013385653495789,
+    "main_rate": 0.11009739019931891,
+    "hyper_rate": 3.646366107158172e-05,
+    "mse": 0.15499120950698853,
+    "lambda_mse": 0.30998241901397705,
+    "modules": {
+      "ga": {
+        "parameters": 13888,
+        "rate_grad_norm": 0.3012691131477608,
+        "weighted_dist_grad_norm": 1.8257317303302742
+      },
+      "gs": {
+        "parameters": 21040,
+        "rate_grad_norm": 0.0,
+        "weighted_dist_grad_norm": 0.46320376487979836
+      },
+      "eb": {
+        "parameters": 1856,
+        "rate_grad_norm": 6.308933351847662e-05,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "ha": {
+        "parameters": 18496,
+        "rate_grad_norm": 0.08405800695907852,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "hs": {
+        "parameters": 32832,
+        "rate_grad_norm": 0.08747853442420034,
+        "weighted_dist_grad_norm": 0.0
+      }
+    },
+    "scale_min": 0.11000582575798035,
+    "scale_max": 1.0544657707214355,
+    "scale_below_table_fraction": 0.7398236989974976,
+    "scale_above_table_fraction": 0.0
+  },
+  {
+    "model": "A0_random_l256",
+    "probe": "first D42 training video; hard STE",
+    "rate": 0.8660312294960022,
+    "main_rate": 0.8517862329727565,
+    "hyper_rate": 0.014244954035832333,
+    "mse": 0.06380326300859451,
+    "lambda_mse": 16.333635330200195,
+    "modules": {
+      "ga": {
+        "parameters": 13888,
+        "rate_grad_norm": 1.07218603540569,
+        "weighted_dist_grad_norm": 76.83945162969157
+      },
+      "gs": {
+        "parameters": 21040,
+        "rate_grad_norm": 0.0,
+        "weighted_dist_grad_norm": 76.97686806543305
+      },
+      "eb": {
+        "parameters": 1856,
+        "rate_grad_norm": 0.009750309588109515,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "ha": {
+        "parameters": 18496,
+        "rate_grad_norm": 0.30710066476361486,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "hs": {
+        "parameters": 32832,
+        "rate_grad_norm": 0.06051501514525561,
+        "weighted_dist_grad_norm": 0.0
+      }
+    },
+    "scale_min": 0.1703602820634842,
+    "scale_max": 7.568751335144043,
+    "scale_below_table_fraction": 0.0,
+    "scale_above_table_fraction": 0.0
+  },
+  {
+    "model": "A0_random_l4",
+    "probe": "first D42 training video; hard STE",
+    "rate": 0.16162005066871643,
+    "main_rate": 0.15720865885416666,
+    "hyper_rate": 0.004411389277531551,
+    "mse": 0.08998122066259384,
+    "lambda_mse": 0.35992488265037537,
+    "modules": {
+      "ga": {
+        "parameters": 13888,
+        "rate_grad_norm": 0.2759881874978313,
+        "weighted_dist_grad_norm": 1.836426938540138
+      },
+      "gs": {
+        "parameters": 21040,
+        "rate_grad_norm": 0.0,
+        "weighted_dist_grad_norm": 0.6142954920930613
+      },
+      "eb": {
+        "parameters": 1856,
+        "rate_grad_norm": 0.006807493975468394,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "ha": {
+        "parameters": 18496,
+        "rate_grad_norm": 0.056741244803256326,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "hs": {
+        "parameters": 32832,
+        "rate_grad_norm": 0.048101309719406224,
+        "weighted_dist_grad_norm": 0.0
+      }
+    },
+    "scale_min": 0.11000001430511475,
+    "scale_max": 3.5020556449890137,
+    "scale_below_table_fraction": 0.630224347114563,
+    "scale_above_table_fraction": 0.0
+  },
+  {
+    "model": "A0_random_l64",
+    "probe": "first D42 training video; hard STE",
+    "rate": 0.6337893605232239,
+    "main_rate": 0.6230510066105769,
+    "hyper_rate": 0.010738370846479366,
+    "mse": 0.061791419982910156,
+    "lambda_mse": 3.95465087890625,
+    "modules": {
+      "ga": {
+        "parameters": 13888,
+        "rate_grad_norm": 0.8145308157345975,
+        "weighted_dist_grad_norm": 23.939627132077483
+      },
+      "gs": {
+        "parameters": 21040,
+        "rate_grad_norm": 0.0,
+        "weighted_dist_grad_norm": 16.019428199821714
+      },
+      "eb": {
+        "parameters": 1856,
+        "rate_grad_norm": 0.010312781540886716,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "ha": {
+        "parameters": 18496,
+        "rate_grad_norm": 0.19932742644699622,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "hs": {
+        "parameters": 32832,
+        "rate_grad_norm": 0.048398377400777355,
+        "weighted_dist_grad_norm": 0.0
+      }
+    },
+    "scale_min": 0.11384186893701553,
+    "scale_max": 5.215926647186279,
+    "scale_below_table_fraction": 0.0,
+    "scale_above_table_fraction": 0.0
+  },
+  {
+    "model": "A0_random_l8",
+    "probe": "first D42 training video; hard STE",
+    "rate": 0.2280392199754715,
+    "main_rate": 0.2221282019981971,
+    "hyper_rate": 0.00591102306659405,
+    "mse": 0.07667750120162964,
+    "lambda_mse": 0.6134200096130371,
+    "modules": {
+      "ga": {
+        "parameters": 13888,
+        "rate_grad_norm": 0.3286345253237415,
+        "weighted_dist_grad_norm": 3.5853472932450474
+      },
+      "gs": {
+        "parameters": 21040,
+        "rate_grad_norm": 0.0,
+        "weighted_dist_grad_norm": 1.6192835363951334
+      },
+      "eb": {
+        "parameters": 1856,
+        "rate_grad_norm": 0.008932476451389048,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "ha": {
+        "parameters": 18496,
+        "rate_grad_norm": 0.0680859983247517,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "hs": {
+        "parameters": 32832,
+        "rate_grad_norm": 0.04609519684373853,
+        "weighted_dist_grad_norm": 0.0
+      }
+    },
+    "scale_min": 0.11000450700521469,
+    "scale_max": 3.6694600582122803,
+    "scale_below_table_fraction": 0.2054767608642578,
+    "scale_above_table_fraction": 0.0
+  },
+  {
+    "model": "A0_transfer_l16",
+    "probe": "first D42 training video; hard STE",
+    "rate": 0.38662949204444885,
+    "main_rate": 0.3790967735877404,
+    "hyper_rate": 0.0075327090727977265,
+    "mse": 0.05887175723910332,
+    "lambda_mse": 0.9419481158256531,
+    "modules": {
+      "ga": {
+        "parameters": 13888,
+        "rate_grad_norm": 0.5137808934713491,
+        "weighted_dist_grad_norm": 6.186495429670347
+      },
+      "gs": {
+        "parameters": 21040,
+        "rate_grad_norm": 0.0,
+        "weighted_dist_grad_norm": 3.98524660786905
+      },
+      "eb": {
+        "parameters": 1856,
+        "rate_grad_norm": 0.007976085949726989,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "ha": {
+        "parameters": 18496,
+        "rate_grad_norm": 0.09934228408280682,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "hs": {
+        "parameters": 32832,
+        "rate_grad_norm": 0.047985327319914,
+        "weighted_dist_grad_norm": 0.0
+      }
+    },
+    "scale_min": 0.11000030487775803,
+    "scale_max": 4.969639301300049,
+    "scale_below_table_fraction": 0.10388220846652985,
+    "scale_above_table_fraction": 0.0
+  },
+  {
+    "model": "A1_random_l16",
+    "probe": "first D42 training video; hard STE",
+    "rate": 0.49212607741355896,
+    "main_rate": 0.47487899389022437,
+    "hyper_rate": 0.017247089483799077,
+    "mse": 0.07752026617527008,
+    "lambda_mse": 1.2403242588043213,
+    "modules": {
+      "ga": {
+        "parameters": 13888,
+        "rate_grad_norm": 0.7343013775983023,
+        "weighted_dist_grad_norm": 7.72377849985999
+      },
+      "gs": {
+        "parameters": 21040,
+        "rate_grad_norm": 0.0,
+        "weighted_dist_grad_norm": 5.021861052953679
+      },
+      "eb": {
+        "parameters": 1856,
+        "rate_grad_norm": 0.009572074180879658,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "ha": {
+        "parameters": 18496,
+        "rate_grad_norm": 0.16679208400546452,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "hs": {
+        "parameters": 32832,
+        "rate_grad_norm": 0.054613112570649686,
+        "weighted_dist_grad_norm": 0.0
+      }
+    },
+    "scale_min": 0.1314069628715515,
+    "scale_max": 4.706000804901123,
+    "scale_below_table_fraction": 0.0,
+    "scale_above_table_fraction": 0.0
+  },
+  {
+    "model": "A2_random_l16",
+    "probe": "first D42 training video; hard STE",
+    "rate": 0.49722662568092346,
+    "main_rate": 0.4745562274639423,
+    "hyper_rate": 0.022670413286258014,
+    "mse": 0.05913596972823143,
+    "lambda_mse": 0.9461755156517029,
+    "modules": {
+      "ga": {
+        "parameters": 13888,
+        "rate_grad_norm": 0.6752936857292798,
+        "weighted_dist_grad_norm": 5.851539509910168
+      },
+      "gs": {
+        "parameters": 21040,
+        "rate_grad_norm": 0.0,
+        "weighted_dist_grad_norm": 3.6353317775033194
+      },
+      "eb": {
+        "parameters": 1856,
+        "rate_grad_norm": 0.013817186297768222,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "ha": {
+        "parameters": 18496,
+        "rate_grad_norm": 0.15245735211369033,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "hs": {
+        "parameters": 32832,
+        "rate_grad_norm": 0.058639344776695294,
+        "weighted_dist_grad_norm": 0.0
+      }
+    },
+    "scale_min": 0.12413479387760162,
+    "scale_max": 3.6340243816375732,
+    "scale_below_table_fraction": 0.0,
+    "scale_above_table_fraction": 0.0
+  },
+  {
+    "model": "A3_10k_l16",
+    "probe": "first D42 training video; hard STE",
+    "rate": 0.2858262360095978,
+    "main_rate": 0.26111054249298876,
+    "hyper_rate": 0.024715697459685496,
+    "mse": 0.036249857395887375,
+    "lambda_mse": 0.579997718334198,
+    "modules": {
+      "ctx_net": {
+        "parameters": 4640,
+        "rate_grad_norm": 0.0,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "intra_in": {
+        "parameters": 4640,
+        "rate_grad_norm": 0.037655033850919235,
+        "weighted_dist_grad_norm": 0.23667760423933992
+      },
+      "inter_in": {
+        "parameters": 13856,
+        "rate_grad_norm": 0.259277141700278,
+        "weighted_dist_grad_norm": 1.8145221239240035
+      },
+      "ga_shared": {
+        "parameters": 9248,
+        "rate_grad_norm": 0.1500799196286533,
+        "weighted_dist_grad_norm": 1.350913185363646
+      },
+      "ctx_prior": {
+        "parameters": 9248,
+        "rate_grad_norm": 0.01721886822378442,
+        "weighted_dist_grad_norm": 0.025113155444036726
+      },
+      "ha": {
+        "parameters": 18496,
+        "rate_grad_norm": 0.13893535870912158,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "hs": {
+        "parameters": 32832,
+        "rate_grad_norm": 0.07904712988182172,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "prior_fusion": {
+        "parameters": 41088,
+        "rate_grad_norm": 0.10409623078390326,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "gs_intra_in": {
+        "parameters": 9248,
+        "rate_grad_norm": 0.0,
+        "weighted_dist_grad_norm": 0.2720894997010422
+      },
+      "gs_inter_in": {
+        "parameters": 18464,
+        "rate_grad_norm": 0.0,
+        "weighted_dist_grad_norm": 1.6639811222792018
+      },
+      "gs_shared": {
+        "parameters": 21040,
+        "rate_grad_norm": 0.0,
+        "weighted_dist_grad_norm": 1.7079572086678887
+      },
+      "eb": {
+        "parameters": 1856,
+        "rate_grad_norm": 0.007044410639156119,
+        "weighted_dist_grad_norm": 0.0
+      }
+    },
+    "scale_min": 0.11002268642187119,
+    "scale_max": 3.3152778148651123,
+    "scale_below_table_fraction": 0.30729568004608154,
+    "scale_above_table_fraction": 0.0
+  },
+  {
+    "model": "A3_lr0.0001",
+    "probe": "first D42 training video; hard STE",
+    "rate": 0.31606045365333557,
+    "main_rate": 0.2050218474559295,
+    "hyper_rate": 0.11103859143379408,
+    "mse": 0.13937537372112274,
+    "lambda_mse": 2.230005979537964,
+    "modules": {
+      "ctx_net": {
+        "parameters": 4640,
+        "rate_grad_norm": 0.0,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "intra_in": {
+        "parameters": 4640,
+        "rate_grad_norm": 0.0670024853919293,
+        "weighted_dist_grad_norm": 0.6811290340468641
+      },
+      "inter_in": {
+        "parameters": 13856,
+        "rate_grad_norm": 0.5359811338110609,
+        "weighted_dist_grad_norm": 6.832737170261496
+      },
+      "ga_shared": {
+        "parameters": 9248,
+        "rate_grad_norm": 0.396231236358597,
+        "weighted_dist_grad_norm": 5.145287958452097
+      },
+      "ctx_prior": {
+        "parameters": 9248,
+        "rate_grad_norm": 0.017193859181045327,
+        "weighted_dist_grad_norm": 0.49777534413251334
+      },
+      "ha": {
+        "parameters": 18496,
+        "rate_grad_norm": 0.06541720043677897,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "hs": {
+        "parameters": 32832,
+        "rate_grad_norm": 0.04201962356300015,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "prior_fusion": {
+        "parameters": 41088,
+        "rate_grad_norm": 0.47744335497044715,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "gs_intra_in": {
+        "parameters": 9248,
+        "rate_grad_norm": 0.0,
+        "weighted_dist_grad_norm": 0.4734195897834623
+      },
+      "gs_inter_in": {
+        "parameters": 18464,
+        "rate_grad_norm": 0.0,
+        "weighted_dist_grad_norm": 2.1981780128822006
+      },
+      "gs_shared": {
+        "parameters": 21040,
+        "rate_grad_norm": 0.0,
+        "weighted_dist_grad_norm": 4.698866662132142
+      },
+      "eb": {
+        "parameters": 1856,
+        "rate_grad_norm": 0.01012517798617095,
+        "weighted_dist_grad_norm": 0.0
+      }
+    },
+    "scale_min": 0.11017003655433655,
+    "scale_max": 0.6788459420204163,
+    "scale_below_table_fraction": 0.001967147458344698,
+    "scale_above_table_fraction": 0.0
+  },
+  {
+    "model": "A3_lr0.0003",
+    "probe": "first D42 training video; hard STE",
+    "rate": 0.21594923734664917,
+    "main_rate": 0.17987451797876602,
+    "hyper_rate": 0.036074715638772036,
+    "mse": 0.12402945011854172,
+    "lambda_mse": 1.9844712018966675,
+    "modules": {
+      "ctx_net": {
+        "parameters": 4640,
+        "rate_grad_norm": 0.0,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "intra_in": {
+        "parameters": 4640,
+        "rate_grad_norm": 0.03550483530153487,
+        "weighted_dist_grad_norm": 1.0323453309763122
+      },
+      "inter_in": {
+        "parameters": 13856,
+        "rate_grad_norm": 0.42915729734596725,
+        "weighted_dist_grad_norm": 9.234201497418272
+      },
+      "ga_shared": {
+        "parameters": 9248,
+        "rate_grad_norm": 0.3534793670512264,
+        "weighted_dist_grad_norm": 6.485768740596736
+      },
+      "ctx_prior": {
+        "parameters": 9248,
+        "rate_grad_norm": 0.0302899031314591,
+        "weighted_dist_grad_norm": 0.1647894286193817
+      },
+      "ha": {
+        "parameters": 18496,
+        "rate_grad_norm": 0.135317798957712,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "hs": {
+        "parameters": 32832,
+        "rate_grad_norm": 0.08602451733355827,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "prior_fusion": {
+        "parameters": 41088,
+        "rate_grad_norm": 0.2701248878276485,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "gs_intra_in": {
+        "parameters": 9248,
+        "rate_grad_norm": 0.0,
+        "weighted_dist_grad_norm": 0.5243542528765343
+      },
+      "gs_inter_in": {
+        "parameters": 18464,
+        "rate_grad_norm": 0.0,
+        "weighted_dist_grad_norm": 3.82909151449055
+      },
+      "gs_shared": {
+        "parameters": 21040,
+        "rate_grad_norm": 0.0,
+        "weighted_dist_grad_norm": 4.762083832887646
+      },
+      "eb": {
+        "parameters": 1856,
+        "rate_grad_norm": 0.006073682691835752,
+        "weighted_dist_grad_norm": 0.0
+      }
+    },
+    "scale_min": 0.11400298774242401,
+    "scale_max": 0.9867959022521973,
+    "scale_below_table_fraction": 0.0,
+    "scale_above_table_fraction": 0.0
+  },
+  {
+    "model": "A3_random_l1",
+    "probe": "first D42 training video; hard STE",
+    "rate": 0.052100978791713715,
+    "main_rate": 0.05035694611378205,
+    "hyper_rate": 0.0017440342291807516,
+    "mse": 0.2884483337402344,
+    "lambda_mse": 0.2884483337402344,
+    "modules": {
+      "ctx_net": {
+        "parameters": 4640,
+        "rate_grad_norm": 0.0,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "intra_in": {
+        "parameters": 4640,
+        "rate_grad_norm": 0.015116149583860584,
+        "weighted_dist_grad_norm": 0.12756868219477127
+      },
+      "inter_in": {
+        "parameters": 13856,
+        "rate_grad_norm": 0.2236615961772486,
+        "weighted_dist_grad_norm": 1.3148522104182638
+      },
+      "ga_shared": {
+        "parameters": 9248,
+        "rate_grad_norm": 0.18321750773519968,
+        "weighted_dist_grad_norm": 1.1287053071274527
+      },
+      "ctx_prior": {
+        "parameters": 9248,
+        "rate_grad_norm": 0.006365964008085641,
+        "weighted_dist_grad_norm": 0.050202812013086774
+      },
+      "ha": {
+        "parameters": 18496,
+        "rate_grad_norm": 0.025775286288856714,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "hs": {
+        "parameters": 32832,
+        "rate_grad_norm": 0.02188490225459051,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "prior_fusion": {
+        "parameters": 41088,
+        "rate_grad_norm": 0.11209838346333074,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "gs_intra_in": {
+        "parameters": 9248,
+        "rate_grad_norm": 0.0,
+        "weighted_dist_grad_norm": 0.04293433214379911
+      },
+      "gs_inter_in": {
+        "parameters": 18464,
+        "rate_grad_norm": 0.0,
+        "weighted_dist_grad_norm": 0.5216124445210673
+      },
+      "gs_shared": {
+        "parameters": 21040,
+        "rate_grad_norm": 0.0,
+        "weighted_dist_grad_norm": 0.6326537816250829
+      },
+      "eb": {
+        "parameters": 1856,
+        "rate_grad_norm": 0.0011046031333135516,
+        "weighted_dist_grad_norm": 0.0
+      }
+    },
+    "scale_min": 0.11019425094127655,
+    "scale_max": 0.45440030097961426,
+    "scale_below_table_fraction": 0.052764423191547394,
+    "scale_above_table_fraction": 0.0
+  },
+  {
+    "model": "A3_random_l16",
+    "probe": "first D42 training video; hard STE",
+    "rate": 0.29557451605796814,
+    "main_rate": 0.28208226913060896,
+    "hyper_rate": 0.013492255577674278,
+    "mse": 0.08103829622268677,
+    "lambda_mse": 1.2966127395629883,
+    "modules": {
+      "ctx_net": {
+        "parameters": 4640,
+        "rate_grad_norm": 0.0,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "intra_in": {
+        "parameters": 4640,
+        "rate_grad_norm": 0.05267352093657728,
+        "weighted_dist_grad_norm": 0.45902529696393957
+      },
+      "inter_in": {
+        "parameters": 13856,
+        "rate_grad_norm": 0.5765328533250959,
+        "weighted_dist_grad_norm": 4.591973652229707
+      },
+      "ga_shared": {
+        "parameters": 9248,
+        "rate_grad_norm": 0.665495565975373,
+        "weighted_dist_grad_norm": 4.089561321486267
+      },
+      "ctx_prior": {
+        "parameters": 9248,
+        "rate_grad_norm": 0.14416140197248753,
+        "weighted_dist_grad_norm": 0.46500546182993335
+      },
+      "ha": {
+        "parameters": 18496,
+        "rate_grad_norm": 0.4640360065746176,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "hs": {
+        "parameters": 32832,
+        "rate_grad_norm": 0.18944409130129466,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "prior_fusion": {
+        "parameters": 41088,
+        "rate_grad_norm": 0.24440044501402344,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "gs_intra_in": {
+        "parameters": 9248,
+        "rate_grad_norm": 0.0,
+        "weighted_dist_grad_norm": 0.38851312829160267
+      },
+      "gs_inter_in": {
+        "parameters": 18464,
+        "rate_grad_norm": 0.0,
+        "weighted_dist_grad_norm": 3.9176857447697793
+      },
+      "gs_shared": {
+        "parameters": 21040,
+        "rate_grad_norm": 0.0,
+        "weighted_dist_grad_norm": 3.8229586870065173
+      },
+      "eb": {
+        "parameters": 1856,
+        "rate_grad_norm": 0.006289355687153344,
+        "weighted_dist_grad_norm": 0.0
+      }
+    },
+    "scale_min": 0.11307913064956665,
+    "scale_max": 1.1678770780563354,
+    "scale_below_table_fraction": 0.0,
+    "scale_above_table_fraction": 0.0
+  },
+  {
+    "model": "A3_random_l256",
+    "probe": "first D42 training video; hard STE",
+    "rate": 0.5337997078895569,
+    "main_rate": 0.4910650791266026,
+    "hyper_rate": 0.04273465670072115,
+    "mse": 0.09152877330780029,
+    "lambda_mse": 23.431365966796875,
+    "modules": {
+      "ctx_net": {
+        "parameters": 4640,
+        "rate_grad_norm": 0.0,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "intra_in": {
+        "parameters": 4640,
+        "rate_grad_norm": 0.06611916381706057,
+        "weighted_dist_grad_norm": 7.189197928519607
+      },
+      "inter_in": {
+        "parameters": 13856,
+        "rate_grad_norm": 0.5110422965836994,
+        "weighted_dist_grad_norm": 125.18823564973178
+      },
+      "ga_shared": {
+        "parameters": 9248,
+        "rate_grad_norm": 0.4131011790987594,
+        "weighted_dist_grad_norm": 100.37217204859587
+      },
+      "ctx_prior": {
+        "parameters": 9248,
+        "rate_grad_norm": 0.06859702965427567,
+        "weighted_dist_grad_norm": 3.760032965332967
+      },
+      "ha": {
+        "parameters": 18496,
+        "rate_grad_norm": 0.3730065406812739,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "hs": {
+        "parameters": 32832,
+        "rate_grad_norm": 0.2809482477291542,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "prior_fusion": {
+        "parameters": 41088,
+        "rate_grad_norm": 0.2543524608494258,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "gs_intra_in": {
+        "parameters": 9248,
+        "rate_grad_norm": 0.0,
+        "weighted_dist_grad_norm": 8.534894444271591
+      },
+      "gs_inter_in": {
+        "parameters": 18464,
+        "rate_grad_norm": 0.0,
+        "weighted_dist_grad_norm": 128.46066673717513
+      },
+      "gs_shared": {
+        "parameters": 21040,
+        "rate_grad_norm": 0.0,
+        "weighted_dist_grad_norm": 113.66803808494312
+      },
+      "eb": {
+        "parameters": 1856,
+        "rate_grad_norm": 0.015142043596567923,
+        "weighted_dist_grad_norm": 0.0
+      }
+    },
+    "scale_min": 0.1725594848394394,
+    "scale_max": 2.661651372909546,
+    "scale_below_table_fraction": 0.0,
+    "scale_above_table_fraction": 0.0
+  },
+  {
+    "model": "A3_random_l4",
+    "probe": "first D42 training video; hard STE",
+    "rate": 0.12006861716508865,
+    "main_rate": 0.11255177033253205,
+    "hyper_rate": 0.007516850202511518,
+    "mse": 0.1437605768442154,
+    "lambda_mse": 0.5750423073768616,
+    "modules": {
+      "ctx_net": {
+        "parameters": 4640,
+        "rate_grad_norm": 0.0,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "intra_in": {
+        "parameters": 4640,
+        "rate_grad_norm": 0.016063400723193996,
+        "weighted_dist_grad_norm": 0.35163206299695965
+      },
+      "inter_in": {
+        "parameters": 13856,
+        "rate_grad_norm": 0.3876632147457023,
+        "weighted_dist_grad_norm": 2.718877750990753
+      },
+      "ga_shared": {
+        "parameters": 9248,
+        "rate_grad_norm": 0.3147193377132987,
+        "weighted_dist_grad_norm": 2.103317612702866
+      },
+      "ctx_prior": {
+        "parameters": 9248,
+        "rate_grad_norm": 0.11741063015280533,
+        "weighted_dist_grad_norm": 0.08837565526726097
+      },
+      "ha": {
+        "parameters": 18496,
+        "rate_grad_norm": 0.13243122234873375,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "hs": {
+        "parameters": 32832,
+        "rate_grad_norm": 0.09244327333423787,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "prior_fusion": {
+        "parameters": 41088,
+        "rate_grad_norm": 0.21044105704250984,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "gs_intra_in": {
+        "parameters": 9248,
+        "rate_grad_norm": 0.0,
+        "weighted_dist_grad_norm": 0.18548198870432625
+      },
+      "gs_inter_in": {
+        "parameters": 18464,
+        "rate_grad_norm": 0.0,
+        "weighted_dist_grad_norm": 1.3633536999969997
+      },
+      "gs_shared": {
+        "parameters": 21040,
+        "rate_grad_norm": 0.0,
+        "weighted_dist_grad_norm": 1.3974792884458818
+      },
+      "eb": {
+        "parameters": 1856,
+        "rate_grad_norm": 0.004232035413535179,
+        "weighted_dist_grad_norm": 0.0
+      }
+    },
+    "scale_min": 0.11056294292211533,
+    "scale_max": 0.8248931169509888,
+    "scale_below_table_fraction": 0.002772436011582613,
+    "scale_above_table_fraction": 0.0
+  },
+  {
+    "model": "A3_random_l64",
+    "probe": "first D42 training video; hard STE",
+    "rate": 0.4588637948036194,
+    "main_rate": 0.428981683193109,
+    "hyper_rate": 0.029882119985727162,
+    "mse": 0.10925261676311493,
+    "lambda_mse": 6.9921674728393555,
+    "modules": {
+      "ctx_net": {
+        "parameters": 4640,
+        "rate_grad_norm": 0.0,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "intra_in": {
+        "parameters": 4640,
+        "rate_grad_norm": 0.08482207279561764,
+        "weighted_dist_grad_norm": 1.8131585281372748
+      },
+      "inter_in": {
+        "parameters": 13856,
+        "rate_grad_norm": 0.5256578637029964,
+        "weighted_dist_grad_norm": 39.92598026913879
+      },
+      "ga_shared": {
+        "parameters": 9248,
+        "rate_grad_norm": 0.43249681242573695,
+        "weighted_dist_grad_norm": 33.67476462867455
+      },
+      "ctx_prior": {
+        "parameters": 9248,
+        "rate_grad_norm": 0.05539599502907384,
+        "weighted_dist_grad_norm": 0.6865194654281985
+      },
+      "ha": {
+        "parameters": 18496,
+        "rate_grad_norm": 0.3968784481782534,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "hs": {
+        "parameters": 32832,
+        "rate_grad_norm": 0.19486500258200204,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "prior_fusion": {
+        "parameters": 41088,
+        "rate_grad_norm": 0.19387227846102512,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "gs_intra_in": {
+        "parameters": 9248,
+        "rate_grad_norm": 0.0,
+        "weighted_dist_grad_norm": 2.2911470705586745
+      },
+      "gs_inter_in": {
+        "parameters": 18464,
+        "rate_grad_norm": 0.0,
+        "weighted_dist_grad_norm": 45.64874323883379
+      },
+      "gs_shared": {
+        "parameters": 21040,
+        "rate_grad_norm": 0.0,
+        "weighted_dist_grad_norm": 33.5180788791324
+      },
+      "eb": {
+        "parameters": 1856,
+        "rate_grad_norm": 0.008183297391683698,
+        "weighted_dist_grad_norm": 0.0
+      }
+    },
+    "scale_min": 0.12853072583675385,
+    "scale_max": 2.690617084503174,
+    "scale_below_table_fraction": 0.0,
+    "scale_above_table_fraction": 0.0
+  },
+  {
+    "model": "A3_transfer_l16",
+    "probe": "first D42 training video; hard STE",
+    "rate": 0.3047838509082794,
+    "main_rate": 0.2935920910957532,
+    "hyper_rate": 0.011191753485263922,
+    "mse": 0.06609901040792465,
+    "lambda_mse": 1.0575841665267944,
+    "modules": {
+      "ctx_net": {
+        "parameters": 4640,
+        "rate_grad_norm": 0.0,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "intra_in": {
+        "parameters": 4640,
+        "rate_grad_norm": 0.08288699571900394,
+        "weighted_dist_grad_norm": 0.45846362806433316
+      },
+      "inter_in": {
+        "parameters": 13856,
+        "rate_grad_norm": 0.35620188141059933,
+        "weighted_dist_grad_norm": 6.7547786892681545
+      },
+      "ga_shared": {
+        "parameters": 9248,
+        "rate_grad_norm": 0.23206134189199357,
+        "weighted_dist_grad_norm": 4.500146442918007
+      },
+      "ctx_prior": {
+        "parameters": 9248,
+        "rate_grad_norm": 0.017551047775697257,
+        "weighted_dist_grad_norm": 0.2383017609320285
+      },
+      "ha": {
+        "parameters": 18496,
+        "rate_grad_norm": 0.10397473624945791,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "hs": {
+        "parameters": 32832,
+        "rate_grad_norm": 0.05799143133235114,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "prior_fusion": {
+        "parameters": 41088,
+        "rate_grad_norm": 0.10430820926772114,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "gs_intra_in": {
+        "parameters": 9248,
+        "rate_grad_norm": 0.0,
+        "weighted_dist_grad_norm": 0.48256191834903966
+      },
+      "gs_inter_in": {
+        "parameters": 18464,
+        "rate_grad_norm": 0.0,
+        "weighted_dist_grad_norm": 7.055876389842882
+      },
+      "gs_shared": {
+        "parameters": 21040,
+        "rate_grad_norm": 0.0,
+        "weighted_dist_grad_norm": 4.278421229687568
+      },
+      "eb": {
+        "parameters": 1856,
+        "rate_grad_norm": 0.004737159838788617,
+        "weighted_dist_grad_norm": 0.0
+      }
+    },
+    "scale_min": 0.11055442690849304,
+    "scale_max": 1.3450945615768433,
+    "scale_below_table_fraction": 0.00027243589283898473,
+    "scale_above_table_fraction": 0.0
+  },
+  {
+    "model": "A4_random_l16",
+    "probe": "first D42 training video; hard STE",
+    "rate": 0.38527458906173706,
+    "main_rate": 0.34976205679086536,
+    "hyper_rate": 0.035512538812099356,
+    "mse": 0.09174632281064987,
+    "lambda_mse": 1.467941164970398,
+    "modules": {
+      "ctx_net": {
+        "parameters": 4640,
+        "rate_grad_norm": 0.0,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "intra_in": {
+        "parameters": 4640,
+        "rate_grad_norm": 0.06455092771855472,
+        "weighted_dist_grad_norm": 0.43472737410102225
+      },
+      "inter_in": {
+        "parameters": 13856,
+        "rate_grad_norm": 0.6027655585399939,
+        "weighted_dist_grad_norm": 3.924841228314057
+      },
+      "ga_shared": {
+        "parameters": 9248,
+        "rate_grad_norm": 0.4675121174736169,
+        "weighted_dist_grad_norm": 3.361967700886498
+      },
+      "ctx_prior": {
+        "parameters": 9248,
+        "rate_grad_norm": 0.035325167744755255,
+        "weighted_dist_grad_norm": 0.09829861137349413
+      },
+      "ha": {
+        "parameters": 18496,
+        "rate_grad_norm": 0.18646985365343782,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "hs": {
+        "parameters": 32832,
+        "rate_grad_norm": 0.11378596354991158,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "prior_fusion": {
+        "parameters": 41088,
+        "rate_grad_norm": 0.20181375477617242,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "gs_intra_in": {
+        "parameters": 9248,
+        "rate_grad_norm": 0.0,
+        "weighted_dist_grad_norm": 0.7864777661153205
+      },
+      "gs_inter_in": {
+        "parameters": 18464,
+        "rate_grad_norm": 0.0,
+        "weighted_dist_grad_norm": 4.2937296261644144
+      },
+      "gs_shared": {
+        "parameters": 21040,
+        "rate_grad_norm": 0.0,
+        "weighted_dist_grad_norm": 4.561755622601072
+      },
+      "eb": {
+        "parameters": 1856,
+        "rate_grad_norm": 0.00754154602914691,
+        "weighted_dist_grad_norm": 0.0
+      }
+    },
+    "scale_min": 0.15154466032981873,
+    "scale_max": 3.442559242248535,
+    "scale_below_table_fraction": 0.0,
+    "scale_above_table_fraction": 0.0
+  },
+  {
+    "model": "A4_transfer_l16",
+    "probe": "first D42 training video; hard STE",
+    "rate": 0.4622154235839844,
+    "main_rate": 0.4367964367988782,
+    "hyper_rate": 0.025418998522636217,
+    "mse": 0.06350351870059967,
+    "lambda_mse": 1.0160562992095947,
+    "modules": {
+      "ctx_net": {
+        "parameters": 4640,
+        "rate_grad_norm": 0.0,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "intra_in": {
+        "parameters": 4640,
+        "rate_grad_norm": 0.11659023975344107,
+        "weighted_dist_grad_norm": 0.3974792988212462
+      },
+      "inter_in": {
+        "parameters": 13856,
+        "rate_grad_norm": 0.5879204618131734,
+        "weighted_dist_grad_norm": 5.307384833309585
+      },
+      "ga_shared": {
+        "parameters": 9248,
+        "rate_grad_norm": 0.3762427171335176,
+        "weighted_dist_grad_norm": 3.5423975697550896
+      },
+      "ctx_prior": {
+        "parameters": 9248,
+        "rate_grad_norm": 0.01768842338569182,
+        "weighted_dist_grad_norm": 0.0889315162734731
+      },
+      "ha": {
+        "parameters": 18496,
+        "rate_grad_norm": 0.16081885959916598,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "hs": {
+        "parameters": 32832,
+        "rate_grad_norm": 0.07706618016897583,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "prior_fusion": {
+        "parameters": 41088,
+        "rate_grad_norm": 0.14874949105059485,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "gs_intra_in": {
+        "parameters": 9248,
+        "rate_grad_norm": 0.0,
+        "weighted_dist_grad_norm": 0.6368870110602854
+      },
+      "gs_inter_in": {
+        "parameters": 18464,
+        "rate_grad_norm": 0.0,
+        "weighted_dist_grad_norm": 6.105867425321336
+      },
+      "gs_shared": {
+        "parameters": 21040,
+        "rate_grad_norm": 0.0,
+        "weighted_dist_grad_norm": 3.9242422892619957
+      },
+      "eb": {
+        "parameters": 1856,
+        "rate_grad_norm": 0.008633651570888436,
+        "weighted_dist_grad_norm": 0.0
+      }
+    },
+    "scale_min": 0.1308232992887497,
+    "scale_max": 2.1863245964050293,
+    "scale_below_table_fraction": 0.0,
+    "scale_above_table_fraction": 0.0
+  },
+  {
+    "model": "A5_random_l16",
+    "probe": "first D42 training video; hard STE",
+    "rate": 0.39120325446128845,
+    "main_rate": 0.3665163323818109,
+    "hyper_rate": 0.024686932686047675,
+    "mse": 0.10813229531049728,
+    "lambda_mse": 1.7301167249679565,
+    "modules": {
+      "ctx_net": {
+        "parameters": 4640,
+        "rate_grad_norm": 0.0,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "intra_in": {
+        "parameters": 4640,
+        "rate_grad_norm": 0.12397826972225175,
+        "weighted_dist_grad_norm": 0.46028813085742265
+      },
+      "inter_in": {
+        "parameters": 13856,
+        "rate_grad_norm": 0.49054815264169577,
+        "weighted_dist_grad_norm": 9.901989059566633
+      },
+      "ga_shared": {
+        "parameters": 9248,
+        "rate_grad_norm": 0.4809265799975923,
+        "weighted_dist_grad_norm": 8.34724313144812
+      },
+      "ctx_prior": {
+        "parameters": 9248,
+        "rate_grad_norm": 0.04078009508770338,
+        "weighted_dist_grad_norm": 0.4806744980095845
+      },
+      "ha": {
+        "parameters": 18496,
+        "rate_grad_norm": 0.19561496255156452,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "hs": {
+        "parameters": 32832,
+        "rate_grad_norm": 0.10614469166349318,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "prior_fusion": {
+        "parameters": 41088,
+        "rate_grad_norm": 0.15638883353440308,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "gs_intra_in": {
+        "parameters": 9248,
+        "rate_grad_norm": 0.0,
+        "weighted_dist_grad_norm": 0.7609079043353032
+      },
+      "gs_inter_in": {
+        "parameters": 18464,
+        "rate_grad_norm": 0.0,
+        "weighted_dist_grad_norm": 7.899706533872275
+      },
+      "gs_shared": {
+        "parameters": 21040,
+        "rate_grad_norm": 0.0,
+        "weighted_dist_grad_norm": 7.2437503613923635
+      },
+      "eb": {
+        "parameters": 1856,
+        "rate_grad_norm": 0.008062472163901492,
+        "weighted_dist_grad_norm": 0.0
+      }
+    },
+    "scale_min": 0.14735998213291168,
+    "scale_max": 2.2307746410369873,
+    "scale_below_table_fraction": 0.0,
+    "scale_above_table_fraction": 0.0
+  },
+  {
+    "model": "A5_transfer_l16",
+    "probe": "first D42 training video; hard STE",
+    "rate": 0.41878387331962585,
+    "main_rate": 0.4031247182992789,
+    "hyper_rate": 0.01565915034367488,
+    "mse": 0.061384573578834534,
+    "lambda_mse": 0.9821531772613525,
+    "modules": {
+      "ctx_net": {
+        "parameters": 4640,
+        "rate_grad_norm": 0.0,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "intra_in": {
+        "parameters": 4640,
+        "rate_grad_norm": 0.10130742169136657,
+        "weighted_dist_grad_norm": 0.658805304280984
+      },
+      "inter_in": {
+        "parameters": 13856,
+        "rate_grad_norm": 0.45928206276096567,
+        "weighted_dist_grad_norm": 4.074652830646812
+      },
+      "ga_shared": {
+        "parameters": 9248,
+        "rate_grad_norm": 0.27753837231007283,
+        "weighted_dist_grad_norm": 2.9568363866258265
+      },
+      "ctx_prior": {
+        "parameters": 9248,
+        "rate_grad_norm": 0.02277019479486296,
+        "weighted_dist_grad_norm": 0.16380344101222377
+      },
+      "ha": {
+        "parameters": 18496,
+        "rate_grad_norm": 0.14124205865158596,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "hs": {
+        "parameters": 32832,
+        "rate_grad_norm": 0.07392967940122554,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "prior_fusion": {
+        "parameters": 41088,
+        "rate_grad_norm": 0.1823504892311693,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "gs_intra_in": {
+        "parameters": 9248,
+        "rate_grad_norm": 0.0,
+        "weighted_dist_grad_norm": 0.7745358887199336
+      },
+      "gs_inter_in": {
+        "parameters": 18464,
+        "rate_grad_norm": 0.0,
+        "weighted_dist_grad_norm": 4.267656349146094
+      },
+      "gs_shared": {
+        "parameters": 21040,
+        "rate_grad_norm": 0.0,
+        "weighted_dist_grad_norm": 3.306714529708839
+      },
+      "eb": {
+        "parameters": 1856,
+        "rate_grad_norm": 0.00511874578512241,
+        "weighted_dist_grad_norm": 0.0
+      }
+    },
+    "scale_min": 0.1291918158531189,
+    "scale_max": 1.5840119123458862,
+    "scale_below_table_fraction": 0.0,
+    "scale_above_table_fraction": 0.0
+  },
+  {
+    "model": "A6_random_l16",
+    "probe": "first D42 training video; hard STE",
+    "rate": 0.3222424387931824,
+    "main_rate": 0.2958034417568109,
+    "hyper_rate": 0.026438995752579127,
+    "mse": 0.11912739276885986,
+    "lambda_mse": 1.9060382843017578,
+    "modules": {
+      "intra_in": {
+        "parameters": 4640,
+        "rate_grad_norm": 0.3681064103340619,
+        "weighted_dist_grad_norm": 8.780970864254465
+      },
+      "ga_shared": {
+        "parameters": 9248,
+        "rate_grad_norm": 0.312866183030525,
+        "weighted_dist_grad_norm": 8.261546875809433
+      },
+      "ha": {
+        "parameters": 18496,
+        "rate_grad_norm": 0.2575495214149739,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "hs": {
+        "parameters": 32832,
+        "rate_grad_norm": 0.125028322967345,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "prior_fusion": {
+        "parameters": 41088,
+        "rate_grad_norm": 0.15185936235912934,
+        "weighted_dist_grad_norm": 0.0
+      },
+      "gs_intra_in": {
+        "parameters": 9248,
+        "rate_grad_norm": 0.0,
+        "weighted_dist_grad_norm": 11.015206251910367
+      },
+      "gs_shared": {
+        "parameters": 21040,
+        "rate_grad_norm": 0.0,
+        "weighted_dist_grad_norm": 7.302060631042394
+      },
+      "eb": {
+        "parameters": 1856,
+        "rate_grad_norm": 0.005206425079270053,
+        "weighted_dist_grad_norm": 0.0
+      }
+    },
+    "scale_min": 0.1488385647535324,
+    "scale_max": 2.3628921508789062,
+    "scale_below_table_fraction": 0.0,
+    "scale_above_table_fraction": 0.0
+  }
+]

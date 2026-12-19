@@ -1,0 +1,15 @@
+{
+  "torch_version": "2.7.1+cu128",
+  "cuda_version": "12.8",
+  "lpips_version": "0.1.4",
+  "lpips_net": "AlexNet v0.1, input normalized to [-1, 1], full 832x480, mean over 17 frames",
+  "lpips_weights_sha256": "df73285e35b22355a2df87cdb6b70b343713b667eddbda73e1977e0c860835c0",
+  "dists_version": "0.1",
+  "dists_spec": "VGG16 DISTS_pytorch, input normalized to [0, 1], full 832x480, mean over 17 frames",
+  "ssim_version": "1.0.0",
+  "ssim_spec": "pytorch_msssim.ssim(data_range=255, size_average=True) on uint8->float32 RGB, mean over 17 frames",
+  "psnr_y_spec": "FFmpeg rawvideo rgb24 -> yuv420p (in_range=full:out_range=limited:out_color_matrix=bt709), full-video Y MSE -> 10*log10(255^2/max(mse,1e-30))",
+  "rgb_range": "uint8 [0, 255], decoded from ((vae.decode(z).float().clamp(-1,1)+1)*127.5).round().byte()",
+  "resolution": "17x480x832 @ 16fps",
+  "ffmpeg_version": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers"
+}

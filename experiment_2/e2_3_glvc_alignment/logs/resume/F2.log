@@ -1,0 +1,28 @@
+{"command": ["/home/luoxiangyu/video-compression-e2/.venv/bin/python", "/home/luoxiangyu/video-compression-e2/experiment_2/e2_3_glvc_alignment/scripts/resume_pixel_train.py", "--mode", "F2", "--source", "/home/luoxiangyu/video-compression-e2/experiment_2/e2_3_glvc_alignment/artifacts/resume/M5/model.pt", "--steps", "50"], "time": 1796269502.5041625}
+/home/luoxiangyu/Wan2.1/wan/modules/model.py:31: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  @amp.autocast(enabled=False)
+/home/luoxiangyu/Wan2.1/wan/modules/model.py:42: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  @amp.autocast(enabled=False)
+/home/luoxiangyu/Wan2.1/.venv/lib/python3.12/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/luoxiangyu/Wan2.1/.venv/lib/python3.12/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+Setting up [LPIPS] perceptual loss: trunk [alex], v[0.1], spatial [off]
+Loading model from: /home/luoxiangyu/video-compression-e2/.venv/lib/python3.12/site-packages/lpips/weights/v0.1/alex.pth
+F2 {"step": 1, "rate": 0.37015286087989807, "latent_mse": 0.016241036355495453, "pixel": 0.0026086941361427307, "lpips": 0.04371991008520126, "loss": 0.6725882887840271, "seconds": 12.758140802383423}
+F2 {"step": 5, "rate": 0.43241000175476074, "latent_mse": 0.0250600166618824, "pixel": 0.017695236951112747, "lpips": 0.14116831123828888, "loss": 1.1071455478668213, "seconds": 35.13520407676697}
+F2 {"step": 10, "rate": 0.3259030878543854, "latent_mse": 0.012950638309121132, "pixel": 0.0032371794804930687, "lpips": 0.08537884056568146, "loss": 0.5889638066291809, "seconds": 63.20404291152954}
+F2 {"step": 15, "rate": 0.4941938817501068, "latent_mse": 0.03491717204451561, "pixel": 0.07261794060468674, "lpips": 0.14868015050888062, "loss": 2.1346960067749023, "seconds": 91.2986319065094}
+F2 {"step": 20, "rate": 0.3609030544757843, "latent_mse": 0.015121584758162498, "pixel": 0.004054433200508356, "lpips": 0.04859231412410736, "loss": 0.6671503782272339, "seconds": 119.3976411819458}
+F2 {"step": 25, "rate": 0.49593353271484375, "latent_mse": 0.025100214406847954, "pixel": 0.013760884292423725, "lpips": 0.06126544252038002, "loss": 1.1057438850402832, "seconds": 147.4959421157837}
+F2 {"step": 30, "rate": 0.570658266544342, "latent_mse": 0.037587184458971024, "pixel": 0.023760104551911354, "lpips": 0.07406892627477646, "loss": 1.5284812450408936, "seconds": 175.62378692626953}
+F2 {"step": 35, "rate": 0.2890501618385315, "latent_mse": 0.010781373828649521, "pixel": 0.0012578613823279738, "lpips": 0.1734648048877716, "loss": 0.49683645367622375, "seconds": 203.77142143249512}
+F2 {"step": 40, "rate": 0.4660237431526184, "latent_mse": 0.03357912227511406, "pixel": 0.025353550910949707, "lpips": 0.1700098216533661, "loss": 1.3924291133880615, "seconds": 231.91198873519897}
+F2 {"step": 45, "rate": 0.3698750436306, "latent_mse": 0.016875367611646652, "pixel": 0.0032074463088065386, "lpips": 0.05911938473582268, "loss": 0.692751944065094, "seconds": 256.35822916030884}
+F2 {"step": 50, "rate": 0.30058345198631287, "latent_mse": 0.014705616049468517, "pixel": 0.006253791507333517, "lpips": 0.0795639157295227, "loss": 0.6355028748512268, "seconds": 278.32154989242554}
+{"command": ["/home/luoxiangyu/video-compression-e2/.venv/bin/python", "/home/luoxiangyu/video-compression-e2/experiment_2/e2_3_glvc_alignment/scripts/resume_pixel_train.py", "--mode", "F2", "--source", "/home/luoxiangyu/video-compression-e2/experiment_2/e2_3_glvc_alignment/artifacts/resume/M5/model.pt", "--steps", "50"], "time": 1796269816.7251773}
+/home/luoxiangyu/Wan2.1/wan/modules/model.py:31: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  @amp.autocast(enabled=False)
+/home/luoxiangyu/Wan2.1/wan/modules/model.py:42: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  @amp.autocast(enabled=False)
+F2 EVALUATED 18 33321.0

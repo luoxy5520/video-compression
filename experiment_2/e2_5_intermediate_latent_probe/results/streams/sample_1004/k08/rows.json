@@ -1,0 +1,65 @@
+[
+  {
+    "sample": "sample_1004",
+    "k": 8,
+    "method": "INT4_none",
+    "actual_bytes": 80121,
+    "latent_mse": 0.029391691088676453,
+    "independent_process_decode": true,
+    "checkpoint_sha256": null
+  },
+  {
+    "sample": "sample_1004",
+    "k": 8,
+    "method": "INT4_closed_loop",
+    "actual_bytes": 95544,
+    "latent_mse": 0.02950529009103775,
+    "independent_process_decode": true,
+    "checkpoint_sha256": null
+  },
+  {
+    "sample": "sample_1004",
+    "k": 8,
+    "method": "INT5_none",
+    "actual_bytes": 169944,
+    "latent_mse": 0.0064191366545856,
+    "independent_process_decode": true,
+    "checkpoint_sha256": null
+  },
+  {
+    "sample": "sample_1004",
+    "k": 8,
+    "method": "INT5_closed_loop",
+    "actual_bytes": 189622,
+    "latent_mse": 0.00653596268966794,
+    "independent_process_decode": true,
+    "checkpoint_sha256": null
+  },
+  {
+    "sample": "sample_1004",
+    "k": 8,
+    "method": "INT6_none",
+    "actual_bytes": 248119,
+    "latent_mse": 0.0015087828505784273,
+    "independent_process_decode": true,
+    "checkpoint_sha256": null
+  },
+  {
+    "sample": "sample_1004",
+    "k": 8,
+    "method": "INT6_closed_loop",
+    "actual_bytes": 254151,
+    "latent_mse": 0.0016241976991295815,
+    "independent_process_decode": true,
+    "checkpoint_sha256": null
+  },
+  {
+    "sample": "sample_1004",
+    "k": 8,
+    "method": "historical_I3_lambda128",
+    "actual_bytes": 61651,
+    "latent_mse": 0.18800203502178192,
+    "independent_process_decode": true,
+    "checkpoint_sha256": "9a446cda23af1cb668c8e384154e842ef002d0b31a03010e67eb4a0f343ce102"
+  }
+]

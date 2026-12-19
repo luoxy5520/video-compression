@@ -1,0 +1,26 @@
+{
+  "model": {
+    "base": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_3_glvc_alignment/artifacts/A0_10k_l16/model.pt",
+    "history": "none",
+    "hyper": 32,
+    "neural": false,
+    "original": true,
+    "dc": false,
+    "switch": false,
+    "conditional": false,
+    "spatial": false
+  },
+  "training": {
+    "config": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_3_glvc_alignment/configs/resume_R0.json",
+    "name": "R0",
+    "steps": 0,
+    "stage": "A",
+    "init": null,
+    "lr": 0.001,
+    "lam": 16,
+    "bptt": 1,
+    "seed": 20261203
+  },
+  "train_count": 42,
+  "dev_count": 18
+}

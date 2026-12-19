@@ -1,0 +1,3668 @@
+Generative Neural Video Compression via Video Diffusion Prior
+Skip to main content
+Report GitHub Issue
+×
+Title:
+Content selection saved. Describe the issue below:
+Description:
+Submit without GitHub
+Submit in GitHub
+Why HTML?
+Report Issue
+Back to Abstract
+Download PDF
+Contents
+Reading mode
+Colour theme
+Abstract
+1
+Introduction
+2
+Related Works
+3
+Proposed Method
+3.1
+Framework of GNVC-VD
+3.2
+Spatio-Temporal Latent Compression
+3.3
+Flow-Matching Latent Refinement
+3.4
+Two-Stage Training Strategies
+4
+Experiments
+4.1
+Experimental Setup
+4.2
+Comparison Results
+4.3
+Ablation Studies
+5
+Conclusion and Future Work
+References
+A
+Test Settings
+A.1
+Test Sequences
+A.2
+Traditional Codecs
+A.3
+Neural-based Codecs
+B
+Model Implementation Details
+C
+Additional Experiments
+C.1
+Additional Metrics Evaluation
+C.2
+Additional Analysis on
+E
+warp
+E_{\text{warp}}
+and CLIP-F
+C.3
+Complexity
+C.4
+User Study
+C.5
+Additional Visual Examples
+License: arXiv.org perpetual non-exclusive license
+arXiv:2512.05016v2 [cs.CV] 23 Feb 2026
+Generative Neural Video Compression via Video Diffusion Prior
+Qi Mao
+Affiliation:
+School of Information and Communication Engineering, Communication University of China
+Hao Cheng
+Affiliation:
+School of Information and Communication Engineering, Communication University of China
+Tinghan Yang
+Affiliation:
+School of Information and Communication Engineering, Communication University of China
+Libiao Jin
+Affiliation:
+School of Information and Communication Engineering, Communication University of China
+Siwei Ma
+Affiliation:
+School of Computer Science, Peking University
+{qimao, yangtinghan, libiao}@cuc.edu.cn, chenghao@mails.cuc.edu.cn, swma@pku.edu.cn
+Abstract
+We present
+GNVC-VD
+, the first DiT-based generative neural video compression framework built upon an advanced
+video generation foundation model, where spatio-temporal latent compression and sequence-level generative refinement are unified within a single codec.
+Existing perceptual codecs primarily rely on pre-trained
+image
+generative priors to restore
+high-frequency details, but their frame-wise nature lacks temporal modeling and inevitably leads to
+perceptual flickering
+.
+To address this, GNVC-VD introduces a unified flow-matching latent refinement module that leverages a
+video diffusion transformer
+to jointly enhance intra- and inter-frame latents through sequence-level
+denoising, ensuring consistent spatio-temporal details.
+Instead of
+denoising from pure Gaussian noise as in video generation, GNVC-VD initializes refinement from
+decoded spatio-temporal latents and learns a correction term that adapts the diffusion prior to
+compression-induced degradation.
+A conditioning adapter further injects compression-aware cues into
+intermediate DiT layers, enabling effective artifact removal while maintaining temporal coherence
+under extreme bitrate constraints.
+Extensive experiments show that GNVC-VD surpasses both traditional and learned codecs in perceptual
+quality and significantly reduces the flickering artifacts that persist in prior generative approaches,
+even below 0.01 bpp, highlighting the promise of integrating video-native generative priors into neural
+codecs for next-generation perceptual video compression.
+Figure 1
+:
+Qualitative comparison on ultra-low bitrate video compression
+.
+Traditional and learned codecs produce
+blurry frames.
+Generative approaches such as GLC-Video
+[
+38
+]
+yield sharper textures but introduce
+structural
+hallucinations
+and
+unstable details
+, causing pronounced temporal flickering
+(see Fig.
+2
+). Leveraging a video-native diffusion prior, GNVC-VD
+produces coherent fine textures with strong temporal stability.
+Zoom in for best view.
+1
+Introduction
+Neural video compression (NVC)
+[
+30
+,
+15
+,
+23
+,
+43
+,
+24
+,
+25
+,
+26
+,
+16
+]
+has advanced rapidly in recent years, with learned codecs now
+surpassing traditional hybrid standards such as HEVC
+[
+45
+]
+and VVC
+[
+2
+]
+in rate–distortion optimization.
+However, when bitrate drops to the ultra-low regime, distortion-driven objectives (
+e.g.
+, MSE)
+tend to oversmooth textures and erase fine structures, causing a sharp decline in perceptual realism.
+Improving perceptual quality under such extreme compression remains an open and fundamental challenge for NVC.
+In the image domain, this perceptual collapse has been largely alleviated.
+Recent generative image codecs
+[
+32
+,
+50
+,
+17
+,
+3
+,
+28
+,
+36
+,
+55
+,
+19
+]
+leverage large pre-trained GANs
+[
+9
+,
+7
+]
+or diffusion models
+[
+42
+]
+to recover
+high-frequency textures, producing visually convincing reconstructions even at extremely
+low bitrates. This naturally raises the question:
+can the same strategy be extended
+to video compression?
+Unfortunately, videos impose a much stricter requirement—temporal coherence.
+Although recent perceptual video codecs
+[
+31
+,
+38
+]
+integrate image generative priors
+[
+7
+,
+42
+]
+, such priors
+remain inherently static and lack any modeling of temporal dynamics.
+As a result, codecs built upon them remain fundamentally frame-level: even with
+adjacent-frame conditioning, the generative prior cannot capture long-range temporal
+structure.
+Consequently, the restored appearance drifts over time, leading to the well-known
+perceptual flickering
+that becomes especially severe at ultra-low bitrates, as
+illustrated in Fig.
+2
+.
+Recently, video diffusion models (VDMs)—especially those based on diffusion transformers (DiTs)
+[
+29
+,
+53
+,
+20
+,
+47
+]
+—offer a natural path forward.
+Trained on large-scale video data, they learn spatio-temporal latent representations that capture appearance, motion, and long-range dependencies within a unified structure, enabling the synthesis of sequences with coherent texture and motion.
+These properties make VDMs an ideal generative prior for video compression, motivating us to rethink decoding not as independent frame reconstruction but as a
+sequence-level conditional denoising
+process guided by a video-native model.
+Building on this insight, we introduce
+GNVC-VD
+,
+the first generative NVC framework that fully leverages a pre-trained
+video diffusion transformer (VideoDiT)
+.
+Unlike prior perceptual codecs
+[
+31
+]
+constrained by
+image
+generative priors and thus limited to frame-wise enhancement,
+GNVC-VD redesigns the entire coding pipeline around
+sequence-level
+compression and generative refinement,
+enabling the diffusion prior to guide reconstruction beyond frame-wise prediction.
+At its core, GNVC-VD integrates two tightly coupled components:
+(1) a conditional contextual transform codec that compresses the spatio-temporal latent representations while preserving long-range temporal structure, and
+(2) a flow-matching–based latent refinement module that performs sequence-level generative denoising across both intra- and inter-frame latents, driven by the video DiT.
+Rather than denoising from pure Gaussian noise—as done in video generation—
+GNVC-VD refines the decoded spatio-temporal latents directly, learning a
+correction term
+that adapts the pre-trained diffusion prior to
+compression-induced distortions.
+A compression-aware conditioning adapter modulates intermediate DiT activations,
+allowing the generative prior to restore sharp textures while maintaining temporal
+coherence even at ultra-low bitrates.
+We further ensure compatibility between compressed latents and the diffusion
+manifold by adopting a two-stage training strategy that first aligns the codec’s
+latent space with the generative prior and then fine-tunes in the pixel domain,
+yielding stable and coherent refinement across diverse bitrate settings.
+Figure 2
+:
+(a) Spatial and
+t
+t
+–
+x
+x
+comparisons. Traditional and learned codecs lose fine textures,
+while GLC-Video
+[
+38
+]
+exhibits sharp but unstable structures that cause
+temporal flickering. GNVC-VD preserves clean textures and stable motion.
+(b) Frame-wise warp error
+E
+warp
+E_{\text{warp}}
+further confirms GNVC-VD’s temporal stability,
+in contrast to the large fluctuations of GLC-Video.
+Powered by a video-native generative prior and a unified codec design, GNVC-VD
+consistently outperforms both traditional and learned codecs in perceptual quality,
+while markedly reducing the flickering artifacts that persist in prior generative
+approaches—even under extreme bitrate constraints—as illustrated in
+Fig.
+1
+and Fig.
+2
+.
+In summary, our main contributions are as follows:
+•
+We introduce
+GNVC-VD
+, the first generative NVC framework that leverages a video-native
+diffusion model to enable
+sequence-level
+latent compression and refinement,
+overcoming the frame-wise limitations of image-based generative priors.
+•
+We propose a DiT-based latent refinement mechanism that uses flow-matching and
+compression-aware conditioning to adapt the video diffusion prior for reconstructing
+compressed spatio-temporal latents, enabling effective generative correction within the codec.
+•
+Extensive experiments across multiple benchmarks demonstrate that GNVC-VD delivers
+state-of-the-art perceptual performance below 0.03 bpp
+, restoring sharper textures
+and significantly reducing flickering compared with traditional, learned, and
+prior generative codecs.
+2
+Related Works
+Neural Video Compression
+[
+30
+,
+15
+,
+40
+,
+10
+,
+23
+,
+43
+,
+24
+,
+25
+,
+26
+,
+16
+,
+31
+,
+38
+]
+has made substantial progress in recent years, achieving strong RD performance across a wide range of bitrates.
+By learning compact latent representations and temporal dependencies in an end-to-end manner, NVC methods outperform traditional hybrid codecs in both PSNR and MS-SSIM metrics.
+Prior works can be broadly categorized into residual-based
+[
+30
+,
+15
+]
+, 3D autoencoder-based
+[
+40
+,
+10
+]
+, and conditional coding-based architectures
+[
+23
+,
+43
+,
+24
+,
+25
+,
+26
+,
+16
+]
+.
+Among these, conditional coding approaches—such as the DCVC family
+[
+23
+,
+43
+,
+24
+,
+25
+,
+26
+,
+16
+]
+—have set new state-of-the-art results by using decoded features as context to guide motion estimation, latent prediction, and entropy modeling.
+However, as these methods are primarily optimized for distortion-oriented objectives (
+e.g.
+, MSE), their reconstructions tend to be overly smooth and lack fine textures at extremely low bitrates.
+This reveals the inherent limitation of current NVC frameworks and calls for perceptually optimized compression to better preserve visual realism under extreme bitrate constraints.
+Perceptual Compression with Generative Prior.
+To enhance perceptual quality at ultra-low bitrates, recent studies introduce
+generative priors
+—termed
+generative compression
+[
+1
+,
+34
+,
+36
+,
+32
+,
+50
+,
+17
+,
+22
+,
+3
+,
+28
+,
+27
+,
+55
+,
+19
+,
+38
+,
+31
+]
+—which leverage learned generative models to guide reconstruction and recover realistic textures beyond pixel fidelity.
+In the image domain, early works incorporate adversarial losses
+[
+1
+,
+34
+,
+36
+]
+or VQ-based tokenization
+[
+32
+,
+50
+,
+17
+]
+to achieve perceptually convincing reconstructions under extreme rate constraints.
+Diffusion-based frameworks
+[
+22
+,
+3
+,
+28
+,
+27
+,
+55
+,
+19
+]
+further improve perceptual quality by reformulating decoding as conditional denoising guided by compact latents and leveraging large-scale text-to-image diffusion models prior
+[
+42
+]
+.
+Extending this paradigm to videos, recent methods such as GLC-Video
+[
+38
+]
+and DiffVC
+[
+31
+]
+adapt pre-trained
+image
+generative models by
+either encoding frame-wise generative embeddings or applying diffusion-based frame
+enhancement.
+However, these approaches still depend on image-domain priors without explicit
+temporal modeling, leading to flickering and motion inconsistency at ultra-low
+bitrates, as illustrated in Fig.
+2
+(b).
+In contrast, our work is the first to introduce a
+video generative prior
+into
+NVC, jointly encoding spatio-temporal latents and performing unified latent refinement
+to achieve temporally coherent and perceptually realistic reconstructions under
+extreme compression.
+Video Diffusion Models
+have emerged as powerful generative frameworks capable of synthesizing high-quality, temporally coherent video sequences.
+Early works
+[
+44
+,
+14
+]
+extended 2D UNet-based image diffusion into 3D UNets for spatio-temporal generation, while latent diffusion approaches
+[
+13
+,
+41
+,
+49
+,
+4
+]
+improved efficiency by operating in compressed latent spaces.
+More recent DiT-based architectures
+[
+29
+,
+53
+,
+20
+,
+47
+]
+represent videos as sequences of latent tokens, enabling long-range temporal reasoning and disentangled modeling of appearance and motion.
+Building on these advances, we employ a pre-trained video diffusion model as a video-native prior within NVC.
+Instead of initializing diffusion from Gaussian noise as in video generation,
+GNVC-VD performs refinement directly on decoded spatio-temporal latents, learning a
+correction term that compensates for compression-induced degradation.
+Figure 3
+:
+Overview of the proposed GNVC-VD framework.
+(a) Overall pipeline composed of two key modules:
+(b) a
+Contextual Latent Codec
+for spatio-temporal latent compression (Section
+3.2
+),
+and (c) a
+VideoDiT-based refinement module
+that performs flow-matching latent refinement (Section
+3.3
+).
+3
+Proposed Method
+In this work, we aim to achieve perceptually faithful and temporally coherent video reconstruction under
+extreme compression
+(
+<
+<
+0.03 bpp).
+Unlike prior generative codecs
+[
+31
+,
+38
+]
+that operate at the frame level with image-based priors
+[
+7
+,
+42
+]
+, our GNVC-VD processes entire video sequences using a pre-trained video diffusion model
+[
+47
+]
+, enabling joint spatio-temporal latent compression and refinement across intra- and inter-frames.
+This design effectively captures long-range temporal dependencies and restores fine details while mitigating flickering artifacts.
+We first outline the overall framework (Section
+3.1
+), followed by the spatio-temporal latent compression (Section
+3.2
+),
+the diffusion-based latent refinement (Section
+3.3
+),
+and the two-stage training strategy (Section
+3.4
+).
+3.1
+Framework of GNVC-VD
+As illustrated in Fig.
+3
+(a), given an input video
+V
+∈
+ℝ
+(
+1
++
+T
+)
+×
+H
+×
+W
+×
+3
+V\in\mathbb{R}^{(1+T)\times H\times W\times 3}
+,
+a 3D causal VAE encoder
+ℰ
+\mathcal{E}
+from Wan2.1
+[
+47
+]
+encodes it into a compact spatio-temporal latent sequence:
+𝒙
+1
+=
+ℰ
+⁡
+(
+V
+)
+,
+𝒙
+1
+=
+{
+l
+t
+}
+t
+=
+1
+1
++
+T
+/
+4
+.
+\boldsymbol{x}_{1}=\mathcal{E}(V),\quad\boldsymbol{x}_{1}=\{l_{t}\}_{t=1}^{1+T/4}.
+(1)
+Here
+𝒙
+1
+\boldsymbol{x}_{1}
+is a spatio-temporal latent sequence, and each
+l
+t
+∈
+ℝ
+H
+/
+8
+×
+W
+/
+8
+×
+16
+l_{t}\in\mathbb{R}^{H/8\times W/8\times 16}
+.
+To reduce latent-wise redundancy, each latent
+l
+t
+l_{t}
+is compressed by a
+contextual transform coding module
+as shown in Fig.
+3
+(b),
+which consists of an analysis transform
+g
+a
+g_{a}
+and a synthesis transform
+g
+s
+g_{s}
+:
+y
+^
+t
+=
+Quant
+​
+(
+g
+a
+​
+(
+l
+t
+∣
+l
+^
+t
+−
+1
+)
+)
+,
+l
+^
+t
+=
+g
+s
+​
+(
+y
+^
+t
+,
+l
+^
+t
+−
+1
+)
+,
+\hat{y}_{t}=\text{Quant}\big(g_{a}(l_{t}\mid\hat{l}_{t-1})\big),\quad\hat{l}_{t}=g_{s}(\hat{y}_{t},\hat{l}_{t-1}),
+(2)
+where
+l
+^
+t
+−
+1
+\hat{l}_{t-1}
+provides temporal context to reduce redundancy across frames.
+The quantized latent
+y
+^
+t
+\hat{y}_{t}
+is entropy-coded with a learned probabilistic model to produce a compact bitstream.
+The reconstructed latent sequence
+𝒙
+c
+=
+{
+l
+^
+t
+}
+t
+=
+1
+1
++
+T
+/
+4
+\boldsymbol{x}_{c}=\{\hat{l}_{t}\}_{t=1}^{1+T/4}
+is refined using the pre-trained VideoDiT from Wan2.1
+[
+47
+]
+.
+Gaussian noise
+ϵ
+∼
+𝒩
+⁡
+(
+0
+,
+I
+)
+\epsilon\sim\mathcal{N}(0,I)
+is added to obtain the noisy initialization
+𝒙
+t
+N
+=
+𝒙
+c
++
+ϵ
+\boldsymbol{x}_{t_{N}}=\boldsymbol{x}_{c}+\epsilon
+,
+which is iteratively denoised under the flow-matching formulation to generate the refined latent sequence
+𝒙
+~
+1
+=
+{
+l
+~
+t
+}
+t
+=
+1
+1
++
+T
+/
+4
+\tilde{\boldsymbol{x}}_{1}=\{\tilde{l}_{t}\}_{t=1}^{1+T/4}
+:
+𝒙
+~
+1
+=
+VideoDiT
+​
+(
+𝒙
+t
+N
+∣
+{
+f
+t
+}
+t
+=
+1
+1
++
+T
+/
+4
+)
+,
+\tilde{\boldsymbol{x}}_{1}=\text{VideoDiT}\big(\boldsymbol{x}_{t_{N}}\mid\{f_{t}\}_{t=1}^{1+T/4}\big),
+(3)
+where
+{
+f
+t
+}
+t
+=
+1
+1
++
+T
+/
+4
+\{f_{t}\}_{t=1}^{1+T/4}
+denotes the contextual feature sequence extracted from the compression domain.
+During this process, conditioning adapter blocks are inserted into the transformer layers
+to inject contextual features
+𝒇
+=
+{
+f
+t
+}
+t
+=
+1
+1
++
+T
+/
+4
+\boldsymbol{f}=\{f_{t}\}_{t=1}^{1+T/4}
+extracted by the contextual
+transform codec, aligning compression-domain cues with the diffusion latent space and
+promoting stable refinement over time.
+Finally, the 3D causal decoder
+𝒟
+\mathcal{D}
+reconstructs the video:
+V
+~
+=
+𝒟
+⁡
+(
+𝒙
+~
+1
+)
+.
+\tilde{V}=\mathcal{D}(\tilde{\boldsymbol{x}}_{1}).
+(4)
+This pipeline integrates transform-based compression with diffusion-based generative refinement, achieving perceptually faithful and temporally coherent reconstruction under extreme compression.
+For clarity, the main symbols and notations used in this paper are summarized in Table
+1
+.
+Table 1
+:
+Main symbols and notations.
+Symbol
+Definition
+V
+,
+V
+~
+V,\tilde{V}
+Input / reconstructed video
+ℰ
+,
+𝒟
+\mathcal{E},\mathcal{D}
+3D causal encoder / decoder (Wan2.1
+[
+47
+]
+)
+𝒙
+1
+,
+𝒙
+c
+\boldsymbol{x}_{1},\boldsymbol{x}_{c}
+Clean / compressed latent sequences
+l
+t
+,
+l
+^
+t
+,
+l
+~
+t
+l_{t},\hat{l}_{t},\tilde{l}_{t}
+Original, decoded, refined latent at time
+t
+t
+f
+t
+f_{t}
+Contextual feature extracted from
+l
+^
+t
+\hat{l}_{t}
+𝒇
+\boldsymbol{f}
+Contextual feature sequence,
+𝒇
+=
+{
+f
+t
+}
+t
+=
+1
+1
++
+T
+/
+4
+\boldsymbol{f}=\{f_{t}\}_{t=1}^{1+T/4}
+𝒙
+0
+,
+𝒙
+t
+N
+\boldsymbol{x}_{0},\boldsymbol{x}_{t_{N}}
+Gaussian noise / noised latent
+t
+N
+,
+τ
+t_{N},\tau
+Flow start time / intermediate time
+𝒙
+~
+1
+\tilde{\boldsymbol{x}}_{1}
+Refined latent at
+τ
+=
+1
+\tau=1
+L
+,
+Δ
+​
+τ
+L,\Delta\tau
+Flow steps / time interval
+𝒗
+τ
+,
+𝒗
+pre
+,
+Δ
+​
+𝒗
+\boldsymbol{v}_{\tau},\boldsymbol{v}_{\text{pre}},\Delta\boldsymbol{v}
+Target / pre-trained / residual velocity fields
+3.2
+Spatio-Temporal Latent Compression
+To exploit temporal correlations in the latent space, GNVC-VD employs a
+contextual latent codec
+that performs transform coding on the spatio-temporal representations extracted by the 3D causal encoder, as illustrated in Fig.
+3
+(b).
+The latent sequence
+𝒙
+1
+=
+{
+l
+t
+}
+t
+=
+1
+1
++
+T
+/
+4
+\boldsymbol{x}_{1}=\{l_{t}\}_{t=1}^{1+T/4}
+is partitioned along the
+temporal axis, where each
+l
+t
+l_{t}
+captures compact
+sequence-level
+appearance
+and motion cues due to the encoder’s temporal downsampling (T/4).
+For the anchor latent
+l
+1
+l_{1}
+(corresponding to the I-frame), we apply a separate transform coding module
+[
+11
+]
+without temporal conditioning to initialize the sequence.
+For predictive latents
+{
+l
+t
+}
+t
+>
+1
+\{l_{t}\}_{t>1}
+, each
+l
+t
+l_{t}
+is encoded conditioned on the previously decoded latent
+l
+^
+t
+−
+1
+\hat{l}_{t-1}
+to reduce temporal redundancy, following the design philosophy of DCVC-RT
+[
+16
+]
+.
+A temporal context feature
+f
+t
+−
+1
+f_{t-1}
+is extracted from
+l
+^
+t
+−
+1
+\hat{l}_{t-1}
+and injected into both the analysis transform
+g
+a
+g_{a}
+and the synthesis transform
+g
+s
+g_{s}
+, extending Eq. (
+2
+) to:
+y
+^
+t
+=
+Quant
+​
+(
+g
+a
+​
+(
+l
+t
+∣
+f
+t
+−
+1
+)
+)
+,
+l
+^
+t
+=
+g
+s
+​
+(
+y
+^
+t
+,
+f
+t
+−
+1
+)
+,
+\hat{y}_{t}=\text{Quant}\big(g_{a}(l_{t}\mid f_{t-1})\big),\quad\hat{l}_{t}=g_{s}(\hat{y}_{t},f_{t-1}),
+(5)
+where
+y
+^
+t
+\hat{y}_{t}
+is entropy-coded by a learned probabilistic model.
+This conditional coding process yields compact, motion-aware latent representations that preserve temporal continuity and serve as the foundation for the diffusion-based refinement described in Section
+3.3
+.
+3.3
+Flow-Matching Latent Refinement
+To further enhance perceptual quality at extremely low bitrates, GNVC-VD introduces a unified latent refinement module that leverages the pre-trained VideoDiT as a powerful video-native prior.
+Unlike prior diffusion-enhanced codec
+[
+38
+]
+that refine frame-wise latents independently, our method performs refinement directly in the 3D latent space and jointly enhances the entire sequence of I- and P-frame latents, ensuring spatio-temporal coherence and texture consistency.
+Preliminary on Flow Matching.
+Recent VideoDiT architectures adopt a flow-matching formulation
+[
+20
+,
+47
+]
+to train the diffusion models, which
+formulates generative modeling as learning a continuous velocity field
+𝒗
+τ
+\boldsymbol{v}_{\tau}
+that transports a noisy sample
+𝒙
+0
+∼
+𝒩
+⁡
+(
+0
+,
+𝑰
+)
+\boldsymbol{x}_{0}\!\sim\!\mathcal{N}(0,\boldsymbol{I})
+toward the data manifold
+𝒙
+1
+\boldsymbol{x}_{1}
+.
+Given a probability path
+𝒙
+τ
+\boldsymbol{x}_{\tau}
+, the model predicts the instantaneous velocity
+𝒗
+τ
+=
+d
+​
+𝒙
+τ
+d
+​
+τ
+\boldsymbol{v}_{\tau}=\frac{d\boldsymbol{x}_{\tau}}{d\tau}
+that aligns with the target flow from
+𝒙
+0
+\boldsymbol{x}_{0}
+to
+𝒙
+1
+\boldsymbol{x}_{1}
+, allowing deterministic generation and partial denoising without stochastic sampling.
+Motivation and Formulation.
+After compression in Section
+3.2
+, the decoded latent
+𝒙
+c
+\boldsymbol{x}_{c}
+can be regarded as a perturbed version of the original latent
+𝒙
+1
+\boldsymbol{x}_{1}
+:
+𝒙
+c
+=
+𝒙
+1
++
+𝒆
+,
+\boldsymbol{x}_{c}=\boldsymbol{x}_{1}+\boldsymbol{e},
+(6)
+where
+𝒆
+\boldsymbol{e}
+denotes the quantization error.
+In video generation, flow-matching models reconstruct data by traversing the full probability path from Gaussian noise
+𝒙
+0
+∼
+𝒩
+⁡
+(
+0
+,
+𝑰
+)
+\boldsymbol{x}_{0}\!\sim\!\mathcal{N}(0,\boldsymbol{I})
+to
+𝒙
+1
+\boldsymbol{x}_{1}
+,
+which is inefficient in video compression scenarios since
+𝐱
+c
+\boldsymbol{x}_{c}
+already lies close to the data manifold.
+We instead initialize the refinement from
+𝒙
+c
+\boldsymbol{x}_{c}
+, injecting Gaussian noise
+𝒙
+0
+\boldsymbol{x}_{0}
+at a partial noise level
+t
+N
+∈
+[
+0
+,
+1
+]
+t_{N}\!\in\![0,1]
+,
+where
+t
+N
+t_{N}
+controls the degree of perturbation applied to
+𝒙
+c
+\boldsymbol{x}_{c}
+—a larger
+t
+N
+t_{N}
+introduces stronger noise and thus a longer refinement path:
+𝒙
+t
+N
+=
+t
+N
+​
+𝒙
+c
++
+(
+1
+−
+t
+N
+)
+​
+𝒙
+0
+,
+\boldsymbol{x}_{t_{N}}=t_{N}\boldsymbol{x}_{c}+(1-t_{N})\boldsymbol{x}_{0},
+(7)
+and define a continuous probability flow path parameterized by
+τ
+∈
+[
+t
+N
+,
+1
+]
+\tau\!\in\![t_{N},1]
+,
+where
+τ
+\tau
+denotes the flow time variable integrating from the partially noised state
+𝒙
+t
+N
+\boldsymbol{x}_{t_{N}}
+to the clean latent
+𝒙
+1
+\boldsymbol{x}_{1}
+:
+𝒙
+τ
+=
+τ
+−
+t
+N
+1
+−
+t
+N
+​
+𝒙
+1
++
+1
+−
+τ
+1
+−
+t
+N
+​
+𝒙
+t
+N
+.
+\boldsymbol{x}_{\tau}=\frac{\tau-t_{N}}{1-t_{N}}\boldsymbol{x}_{1}+\frac{1-\tau}{1-t_{N}}\boldsymbol{x}_{t_{N}}.
+(8)
+The corresponding target velocity field is expressed as:
+𝒗
+τ
+=
+(
+𝒙
+1
+−
+𝒙
+0
+)
+⏟
+𝒗
+pre-train
+−
+t
+N
+1
+−
+t
+N
+​
+(
+𝒙
+c
+−
+𝒙
+1
+)
+⏟
+Δ
+​
+𝒗
+fine
+,
+\boldsymbol{v}_{\tau}=\underbrace{(\boldsymbol{x}_{1}-\boldsymbol{x}_{0})}_{\boldsymbol{v}_{\text{pre-train}}}-\underbrace{\tfrac{t_{N}}{1-t_{N}}(\boldsymbol{x}_{c}-\boldsymbol{x}_{1})}_{\Delta\boldsymbol{v}_{\text{fine}}},
+(9)
+where
+𝒗
+pre-train
+\boldsymbol{v}_{\text{pre-train}}
+is the velocity field learned by the pre-trained diffusion model, and
+Δ
+​
+𝒗
+fine
+\Delta\boldsymbol{v}_{\text{fine}}
+denotes the correction term adapting the generative prior to compression-induced degradation.
+Implementation.
+In practice, Gaussian noise is injected into the decoded latent sequence
+𝒙
+c
+=
+{
+l
+^
+t
+}
+t
+=
+1
+1
++
+T
+/
+4
+\boldsymbol{x}_{c}=\{\hat{l}_{t}\}_{t=1}^{1+T/4}
+at noise level
+t
+N
+t_{N}
+to obtain
+𝒙
+t
+N
+\boldsymbol{x}_{t_{N}}
+,
+which is refined via
+L
+L
+deterministic flow integration steps with step size
+Δ
+​
+τ
+=
+(
+1
+−
+t
+N
+)
+/
+L
+\Delta\tau=(1-t_{N})/L
+using the frozen VideoDiT backbone.
+While the pre-trained VideoDiT provides the baseline velocity field
+𝒗
+pre-train
+\boldsymbol{v}_{\text{pre-train}}
+,
+we introduce conditioning adapter layers into its transformer blocks to estimate the correction term
+Δ
+​
+𝒗
+fine
+\Delta\boldsymbol{v}_{\text{fine}}
+in Eq. (
+9
+).
+These adapters take the contextual feature sequence
+{
+f
+t
+}
+t
+=
+1
+1
++
+T
+/
+4
+\{f_{t}\}_{t=1}^{1+T/4}
+produced by the contextual latent codec in Section
+3.2
+as conditioning input,
+and modulate intermediate VideoDiT representations accordingly, thereby aligning the generative prior with the compressed latent distribution.
+The refined latent sequence
+𝒙
+~
+1
+=
+{
+l
+~
+t
+}
+t
+=
+1
+1
++
+T
+/
+4
+\tilde{\boldsymbol{x}}_{1}=\{\tilde{l}_{t}\}_{t=1}^{1+T/4}
+is then decoded by the 3D causal decoder
+𝒟
+\mathcal{D}
+to produce the perceptually enhanced video
+V
+~
+\tilde{V}
+.
+As illustrated in Fig.
+3
+(c),
+this adapter-driven refinement efficiently compensates for quantization artifacts while maintaining spatio-temporal coherence under extreme bitrate constraints.
+Figure 4
+:
+Rate–distortion curves on the HEVC-B
+[
+8
+]
+, UVG
+[
+35
+]
+, and MCL-JCV
+[
+48
+]
+in the ultra-low bitrate regime
+(
+<
+0.03
+<0.03
+bpp).
+We report perceptual quality in terms of LPIPS and DISTS in the ultra-low bitrate regime
+(
+<
+0.03
+<0.03
+bpp).
+GNVC-VD consistently achieves the best perceptual quality, clearly outperforming traditional codecs (HEVC, VVC), learned codecs (DCVC-FM, DCVC-RT),
+and generative baselines (GLC-Video).
+3.4
+Two-Stage Training Strategies
+To effectively integrate the video diffusion prior under practical bitrate constraints,
+GNVC-VD adopts a
+two-stage compression-aware training scheme
+that progressively bridges the gap between codec learning and generative refinement.
+Direct end-to-end optimization is unstable due to the mismatch between the diffusion manifold
+and the quantized latent representations from the codec.
+Hence, training proceeds in two phases:
+(1) latent-level alignment to make enhanced latents consistent with the ground-truth diffusion latents, and
+(2) pixel-level fine-tuning for perceptually faithful reconstruction.
+Stage I: Latent-Level Alignment.
+Given the pre-trained 3D VAE encoder–decoder
+(
+ℰ
+,
+𝒟
+)
+(\mathcal{E},\mathcal{D})
+,
+we first align the enhanced latent
+𝒙
+~
+1
+\tilde{\boldsymbol{x}}_{1}
+(produced by the diffusion refinement)
+with the ground-truth latent
+𝒙
+1
+\boldsymbol{x}_{1}
+obtained from
+ℰ
+\mathcal{E}
+.
+This stage jointly trains the conditional transform codec and the diffusion adapter
+to ensure that the refined latents recover the semantic and structural details
+lost during quantization.
+The latent-level objective combines rate–distortion optimization with a conditional flow-matching loss:
+ℒ
+latent
+=
+R
+⁡
+(
+y
+^
+)
++
+λ
+r
+​
+‖
+𝒙
+~
+1
+−
+𝒙
+1
+‖
+2
+2
++
+ℒ
+CFM
+,
+\mathcal{L}_{\text{latent}}=R(\hat{y})+\lambda_{r}\|\tilde{\boldsymbol{x}}_{1}-\boldsymbol{x}_{1}\|_{2}^{2}+\mathcal{L}_{\text{CFM}},
+(10)
+where
+λ
+r
+\lambda_{r}
+controls the strength of latent reconstruction fidelity.
+ℒ
+CFM
+=
+𝔼
+τ
+∼
+𝒰
+⁡
+[
+t
+N
+,
+1
+]
+,
+𝒙
+τ
+,
+𝒙
+c
+​
+[
+‖
+v
+θ
+​
+(
+𝒙
+τ
+,
+τ
+,
+𝒙
+c
+)
+−
+𝒗
+τ
+‖
+2
+2
+]
+.
+\mathcal{L}_{\text{CFM}}=\mathbb{E}_{\tau\sim\mathcal{U}[t_{N},1],\,\boldsymbol{x}_{\tau},\,\boldsymbol{x}_{c}}\!\left[\|v_{\theta}(\boldsymbol{x}_{\tau},\tau,\boldsymbol{x}_{c})-\boldsymbol{v}_{\tau}\|_{2}^{2}\right].
+(11)
+Here,
+v
+θ
+​
+(
+⋅
+)
+v_{\theta}(\cdot)
+is the velocity field predicted by the VideoDiT backbone,
+and
+𝒗
+τ
+\boldsymbol{v}_{\tau}
+is the target velocity field defined in Eq. (
+9
+).
+This latent-level training encourages the codec and diffusion adapter to recover semantically faithful latents consistent with the ground-truth diffusion manifold.
+Stage II: Pixel-Level Fine-Tuning.
+After latent-level alignment, we fine-tune the entire GNVC-VD pipeline
+in the pixel domain to enhance perceptual quality and temporal coherence.
+Partially noised latents
+𝒙
+t
+N
+\boldsymbol{x}_{t_{N}}
+are initialized from
+𝒙
+c
+\boldsymbol{x}_{c}
+and refined into
+𝒙
+~
+1
+\tilde{\boldsymbol{x}}_{1}
+through
+L
+L
+fixed flow steps,
+which are then decoded into reconstructed frames
+V
+~
+=
+𝒟
+⁡
+(
+𝒙
+~
+1
+)
+\tilde{V}=\mathcal{D}(\tilde{\boldsymbol{x}}_{1})
+.
+The training objective combines perceptual, distortion, and rate regularization:
+ℒ
+pixel
+=
+R
+⁡
+(
+y
+^
+)
++
+λ
+r
+​
+(
+CLOSE
+\displaystyle\mathcal{L}_{\text{pixel}}=R(\hat{y})+\lambda_{r}\Big(
+‖
+V
+−
+V
+~
+‖
+2
+2
++
+λ
+lpips
+​
+ℒ
+LPIPS
+​
+(
+V
+,
+V
+~
+)
+\displaystyle\|V-\tilde{V}\|_{2}^{2}+\lambda_{\text{lpips}}\mathcal{L}_{\text{LPIPS}}(V,\tilde{V})
+(12)
+OPEN
++
+‖
+𝒙
+c
+−
+𝒙
+1
+‖
+2
+2
++
+‖
+𝒙
+~
+1
+−
+𝒙
+1
+‖
+2
+2
+)
+,
+\displaystyle+\|\boldsymbol{x}_{c}-\boldsymbol{x}_{1}\|_{2}^{2}+\|\tilde{\boldsymbol{x}}_{1}-\boldsymbol{x}_{1}\|_{2}^{2}\Big),
+where
+λ
+r
+\lambda_{r}
+controls the overall strength of the reconstruction and alignment terms,
+and
+λ
+lpips
+\lambda_{\text{lpips}}
+balances perceptual quality against pixel fidelity.
+Through this fine-tuning, the diffusion prior is adapted to the compression domain,
+enabling visually coherent and perceptually rich reconstructions under extreme bitrate constraints.
+Figure 5
+:
+Qualitative comparison across different codecs at ultra-low bitrates.
+Compared with traditional, learned, and prior generative codecs, GNVC-VD preserves finer structures.
+More visual examples are available in the Appendix Section
+C.5
+.
+4
+Experiments
+Figure 6
+:
+Visual comparison of temporal consistency.
+Ground-truth frames at
+t
+=
+0
+,
+1
+,
+5
+t{=}0,1,5
+are shown on the left.
+On the right, GLC-Video
+[
+38
+]
+displays clear temporal flickering—textures drift and vary across frames—while GNVC-VD produces stable, temporally coherent reconstructions.
+4.1
+Experimental Setup
+Datasets.
+For training, we use the Vimeo-90k dataset
+[
+51
+]
+with 5-frame clips to pre-train GNVC-VD,
+and extend the original Vimeo videos
+[
+37
+]
+into longer 25-frame sequences for fine-tuning.
+Evaluation is conducted on widely used benchmarks, including HEVC Class B
+[
+8
+]
+, UVG
+[
+35
+]
+, and MCL-JCV
+[
+48
+]
+.
+Implementation Details.
+We adopt Wan2.1
+[
+47
+]
+as the pre-trained video diffusion model.
+The contextual transform coding network follows the architecture of DCVC-RT
+[
+16
+]
+,
+and we use conditioning adapter blocks similar to those in VACE
+[
+18
+]
+.
+In Stage I, GNVC-VD is trained on 5-frame Vimeo-90k clips using
+256
+×
+256
+256\times 256
+patches,
+a batch size of 8, and a learning rate of
+1
+×
+10
+−
+4
+1\times 10^{-4}
+for 40k iterations with
+λ
+r
+=
+0.5
+\lambda_{r}=0.5
+.
+We then fine-tune on longer Vimeo sequences by resizing the shorter side to 512 pixels
+and randomly cropping
+256
+×
+256
+256\times 256
+patches. The model is trained for 30k iterations
+on 9-frame clips and another 30k on 13-frame clips, both with a learning rate of
+1
+×
+10
+−
+4
+1\times 10^{-4}
+.
+In Stage II, we fine-tune for an additional 100k iterations with
+λ
+r
+∈
+{
+0.05
+,
+0.1
+,
+0.25
+,
+0.5
+}
+\lambda_{r}\in\{0.05,0.1,0.25,0.5\}
+and a batch size of 2, while progressively reducing
+the learning rate from
+5
+×
+10
+−
+5
+5\times 10^{-5}
+to
+1
+×
+10
+−
+5
+1\times 10^{-5}
+.
+The partial noise level is fixed at
+t
+N
+=
+0.7
+t_{N}=0.7
+, and the number of flow refinement steps
+L
+L
+is set to 5.
+All experiments are conducted on two NVIDIA A800 GPUs.
+Additional implementation details are provided in Appendix Section
+A
+.
+Table 2
+:
+Temporal consistency and semantic continuity comparison on HEVC-B.
+Lower
+E
+warp
+E_{\text{warp}}
+and higher CLIP-F indicate better low-level temporal and semantic coherence.
+Additional results are provided in Appendix Section
+C.2
+.
+Method
+E
+warp
+↓
+E_{\text{warp}}\downarrow
+CLIP-F
+↑
+\uparrow
+Traditional / Learned Codecs
+HEVC
+23.3
+0.982
+VVC
+24.4
+0.984
+DCVC-FM
+59.8
+0.984
+DCVC-RT
+59.2
+0.984
+Generative Codec
+GLC-Video
+86.5
+0.979
+W/o Latent Refinement
+43.1
+0.968
+W/o Stage I Loss
+60.6
+0.982
+W/o Stage II Loss
+145.9
+0.957
+GNVC-VD (Ours)
+66.6
+0.982
+Compared Methods.
+We compare GNVC-VD against several state-of-the-art video compression approaches spanning traditional hybrids (HEVC
+[
+45
+]
+and VVC
+[
+2
+]
+), neural codecs (DCVC-FM
+[
+26
+]
+and DCVC-RT
+[
+16
+]
+), and recent generative compression models (PLVC
+[
+52
+]
+and GLC-Video
+[
+38
+]
+).
+All learned baselines are evaluated using official implementations or author-reported results for fair comparison.
+Following prior NVC studies
+[
+23
+,
+43
+,
+24
+,
+25
+,
+26
+,
+16
+]
+,
+we evaluate the first 96 frames of each test sequence under a low-delay prediction configuration.
+Since the video diffusion prior is pre-trained in RGB space, all baselines are tested under the same RGB mode to ensure a fair comparison protocol.
+Evaluation Metrics.
+We evaluate GNVC-VD along three dimensions: perceptual quality, compression efficiency, and temporal consistency.
+Perceptual quality
+is measured using LPIPS-VGG
+[
+54
+]
+and DISTS
+[
+6
+]
+, where the VGG-based LPIPS variant is used as it aligns better with subjective perception in generative compression.
+Compression efficiency
+is quantified by Bits Per Pixel (BPP).
+Temporal consistency
+is assessed using CLIP-F
+[
+39
+]
+and the warp error
+E
+warp
+E_{\text{warp}}
+[
+21
+]
+, where CLIP-F evaluates semantic continuity across frames, and
+E
+warp
+E_{\text{warp}}
+measures low-level alignment by comparing
+X
+^
+t
+\hat{X}_{t}
+with the flow-warped
+X
+^
+t
++
+1
+\hat{X}_{t+1}
+as
+E
+warp
+=
+(
+∑
+i
+M
+t
+i
+)
+−
+1
+​
+∑
+i
+M
+t
+i
+​
+‖
+X
+^
+t
+i
+−
+W
+​
+(
+X
+^
+t
++
+1
+,
+F
+t
+→
+t
++
+1
+)
+i
+‖
+2
+2
+E_{\text{warp}}=\big(\sum_{i}M_{t}^{i}\big)^{-1}\sum_{i}M_{t}^{i}\|\hat{X}_{t}^{i}-W(\hat{X}_{t+1},F_{t\rightarrow t+1})^{i}\|_{2}^{2}
+,
+with
+F
+t
+→
+t
++
+1
+F_{t\rightarrow t+1}
+estimated by RAFT
+[
+46
+]
+and
+M
+t
+M_{t}
+denoting the non-occlusion mask.
+Additional metrics and results are provided in Appendix Section
+C.1
+.
+Table 3
+:
+BD-Rate (%) comparisons anchoring by VVC
+[
+2
+]
+.
+Method
+HEVC-B
+MCL-JCV
+UVG
+LPIPS
+DISTS
+LPIPS
+DISTS
+LPIPS
+DISTS
+VVC
+0.0
+0.0
+0.0
+0.0
+0.0
+0.0
+HEVC
+32.0
+-2.64
+35.7
+-12.2
+27.7
+-6.5
+DCVC-FM
+-10.7
+33.6
+-2.1
+-53.9
+-27.7
+12.9
+DCVC-RT
+-20.9
+15.4
+-14.0
+30.2
+-30.7
+2.03
+PLVC
+-3.4
+-22.75
+37.3
+88.4
+-20.6
+-85.0
+GLC-Video
+-79.1
+-94.8
+-74.8
+-99.7
+-60.0
+-10.3
+GNVC-VD (Ours)
+-89.4
+-94.5
+-90.8
+-96.2
+-86.5
+-96.1
+4.2
+Comparison Results
+Quantitative Comparisons.
+We quantitatively evaluate GNVC-VD against representative learned and generative
+video codecs on UVG
+[
+35
+]
+, MCL-JCV
+[
+48
+]
+, and HEVC Class B
+[
+8
+]
+.
+As summarized in Fig.
+4
+, GNVC-VD delivers consistent gains across perceptual quality metrics.
+On UVG, GNVC-VD achieves over
+98%
+BD-rate reduction in DISTS and
+56%
+in LPIPS compared with the distortion-oriented baseline
+DCVC-RT
+[
+16
+]
+.
+Compared with the generative codec GLC-Video
+[
+38
+]
+, GNVC-VD further reduces BD-rate by
+86%
+in
+DISTS and
+21%
+in LPIPS, as reported in Table
+3
+.
+Beyond spatial perceptual quality, GNVC-VD also demonstrates superior temporal
+coherence, achieving higher CLIP-F scores and substantially lower
+E
+warp
+E_{\text{warp}}
+than GLC-Video, indicating more stable motion reconstruction
+and reduced frame-level flickering, as illustrated in Table
+2
+.
+Qualitative Comparisons.
+Fig.
+5
+illustrates visual comparisons among representative methods.
+GNVC-VD produces perceptually sharper and more realistic reconstructions under extreme compression.
+In contrast, traditional and distortion-oriented neural codecs (
+e.g.
+DCVC-RT) yield spatially over-smoothed results, while generative codecs like GLC-Video exhibit temporal flickering and motion inconsistencies, as illustrated in Fig.
+6
+.
+Benefiting from our flow-matching latent refinement, GNVC-VD preserves motion continuity and spatio-temporal coherence across frames, achieving stable visual quality even below 0.03 bpp.
+Table 4
+:
+Ablation studies on BD-LPIPS
+↓
+\downarrow
+and BD-DISTS
+↓
+\downarrow
+, anchoring by our full model.
+Negative values indicate improvements over the anchor, while positive values indicate degradations.
+Method
+HEVC-B
+UVG
+LPIPS
+↓
+\downarrow
+DISTS
+↓
+\downarrow
+LPIPS
+↓
+\downarrow
+DISTS
+↓
+\downarrow
+W/o Latent Refinement
++0.181
++0.132
++0.159
++0.129
+W/o Stage I Loss in Eq. (
+10
+)
++0.016
++0.021
++0.016
++0.017
+W/o Stage II Loss in Eq. (
+12
+)
++0.252
++0.217
++0.242
++0.183
+GNVC-VD (Ours)
+0
+0
+0
+0
+Figure 7
+:
+Qualitative ablation results.
+We visualize the impact of each module in GNVC-VD.
+Without flow-matching refinement, results become over-smoothed;
+removing Stage I weakens latent–prior alignment and reduces detail reconstruction;
+removing Stage II limits pixel-level adaptation.
+The full model consistently restores sharper details, validating the effectiveness of all components.
+4.3
+Ablation Studies
+We conduct ablation studies on three key components of GNVC-VD:
+(1) the flow-matching latent refinement module,
+(2) the Stage I latent-level alignment loss in Eq. (
+10
+), and
+(3) the Stage II pixel-level fine-tuning loss in Eq. (
+12
+).
+As shown in Table
+4
+, Table
+2
+, and Fig.
+7
+, the codec-only baseline produces strong over-smoothing and severely degraded perceptual quality.
+Removing the Stage I loss weakens the compatibility between codec latents and the diffusion prior, resulting in poorer detail recovery.
+Training without Stage II converges faster but yields inferior reconstructions due to insufficient pixel-level adaptation.
+In contrast, the full GNVC-VD model achieves the best perceptual quality while preserving motion consistency—rather than relying on the artificial temporal stability that
+over-smoothed variants exhibit simply because fine details are lost.
+5
+Conclusion and Future Work
+We introduced GNVC-VD, a generative NVC framework that leverages a pre-trained
+video diffusion prior to achieve perceptually coherent reconstruction at extremely
+low bitrates. Unlike approaches based on image-domain priors, GNVC-VD performs
+sequence-level latent denoising guided by spatio-temporal diffusion dynamics,
+enabling the recovery of sharp textures and temporally consistent motion within
+a unified codec architecture.
+Extensive experiments demonstrate that GNVC-VD substantially improves perceptual
+quality and markedly reduces flickering artifacts, preserving realistic motion
+and fine details even below 0.03 bpp.
+While GNVC-VD exhibits strong perceptual
+and temporal performance, further advances remain possible. The transform coding
+module could be made more efficient, and accelerating diffusion-based refinement
+is an important direction for future research.
+Overall, GNVC-VD underscores the potential of video-native generative priors for
+next-generation perceptual video compression.
+References
+[1]
+E. Agustsson, M. Tschannen, F. Mentzer, R. Timofte, and L. V. Gool
+(2019)
+Generative adversarial networks for extreme learned image compression
+.
+In
+Proceedings of the IEEE/CVF international conference on computer vision
+,
+pp. 221–231
+.
+Cited by:
+§2
+.
+[2]
+B. Bross, Y. Wang, Y. Ye, S. Liu, J. Chen, G. J. Sullivan, and J. Ohm
+(2021)
+Overview of the versatile video coding (VVC) standard and its applications
+.
+IEEE TCSVT
+31
+(
+10
+),
+pp. 3736–3764
+.
+Cited by:
+§1
+,
+§4.1
+,
+Table 3
+,
+Table 3
+.
+[3]
+M. Careil, M. J. Muckley, J. Verbeek, and S. Lathuilière
+(2023)
+Towards image compression with perfect realism at ultra-low bitrates
+.
+In
+The Twelfth International Conference on Learning Representations
+,
+Cited by:
+§1
+,
+§2
+.
+[4]
+H. Chen, Y. Zhang, X. Cun, M. Xia, X. Wang, C. Weng, and Y. Shan
+(2024)
+Videocrafter2: overcoming data limitations for high-quality video diffusion models
+.
+In
+CVPR
+,
+pp. 7310–7320
+.
+Cited by:
+§2
+.
+[5]
+Z. Cheng, H. Sun, M. Takeuchi, and J. Katto
+(2020)
+Learned image compression with discretized gaussian mixture likelihoods and attention modules
+.
+In
+Proceedings of the IEEE/CVF conference on computer vision and pattern recognition
+,
+pp. 7939–7948
+.
+Cited by:
+Appendix B
+.
+[6]
+K. Ding, K. Ma, S. Wang, and E. P. Simoncelli
+(2020)
+Image quality assessment: unifying structure and texture similarity
+.
+CoRR
+abs/2004.07728
+.
+External Links:
+Link
+Cited by:
+§4.1
+.
+[7]
+P. Esser, R. Rombach, and B. Ommer
+(2021)
+Taming transformers for high-resolution image synthesis
+.
+In
+Proceedings of the IEEE/CVF conference on computer vision and pattern recognition
+,
+pp. 12873–12883
+.
+Cited by:
+§1
+,
+§1
+,
+§3
+.
+[8]
+D. Flynn, K. Sharman, and C. Rosewarne
+Common Test Conditions and Software Reference Configurations for HEVC Range Extensions, document JCTVC-N1006
+.
+Joint Collaborative Team Video Coding ITU-T SG
+16
+.
+Cited by:
+Figure 4
+,
+Figure 4
+,
+§4.1
+,
+§4.2
+.
+[9]
+I. Goodfellow, J. Pouget-Abadie, M. Mirza, B. Xu, D. Warde-Farley, S. Ozair, A. Courville, and Y. Bengio
+(2020)
+Generative adversarial networks
+.
+Communications of the ACM
+63
+(
+11
+),
+pp. 139–144
+.
+Cited by:
+§1
+.
+[10]
+A. Habibian, T. v. Rozendaal, J. M. Tomczak, and T. S. Cohen
+(2019)
+Video compression with rate-distortion autoencoders
+.
+In
+Proceedings of the IEEE/CVF international conference on computer vision
+,
+pp. 7033–7042
+.
+Cited by:
+§2
+.
+[11]
+D. He, Z. Yang, W. Peng, R. Ma, H. Qin, and Y. Wang
+(2022)
+Elic: efficient learned image compression with unevenly grouped space-channel contextual adaptive coding
+.
+In
+Proceedings of the IEEE/CVF conference on computer vision and pattern recognition
+,
+pp. 5718–5727
+.
+Cited by:
+Appendix B
+,
+§3.2
+.
+[12]
+K. He, X. Zhang, S. Ren, and J. Sun
+(2016)
+Deep residual learning for image recognition
+.
+In
+Proceedings of the IEEE conference on computer vision and pattern recognition
+,
+pp. 770–778
+.
+Cited by:
+Appendix B
+.
+[13]
+Y. He, T. Yang, Y. Zhang, Y. Shan, and Q. Chen
+(2022)
+Latent video diffusion models for high-fidelity long video generation
+.
+arXiv preprint arXiv:2211.13221
+.
+Cited by:
+§2
+.
+[14]
+J. Ho, W. Chan, C. Saharia, J. Whang, R. Gao, A. A. Gritsenko, D. P. Kingma, B. Poole, M. Norouzi, D. J. Fleet, and T. Salimans
+(2022)
+Imagen video: high definition video generation with diffusion models
+.
+ArXiv
+abs/2210.02303
+.
+External Links:
+Link
+Cited by:
+§2
+.
+[15]
+Z. Hu, G. Lu, and D. Xu
+(2021)
+FVC: a new framework towards deep video compression in feature space
+.
+In
+Proceedings of the IEEE/CVF conference on computer vision and pattern recognition
+,
+pp. 1502–1511
+.
+Cited by:
+§1
+,
+§2
+.
+[16]
+Z. Jia, B. Li, J. Li, W. Xie, L. Qi, H. Li, and Y. Lu
+(2025)
+Towards practical real-time neural video compression
+.
+In
+IEEE/CVF Conference on Computer Vision and Pattern Recognition,
+CVPR 2025, Nashville, TN, USA, June 11-25, 2024
+,
+Cited by:
+Appendix B
+,
+§1
+,
+§2
+,
+§3.2
+,
+§4.1
+,
+§4.1
+,
+§4.2
+.
+[17]
+Z. Jia, J. Li, B. Li, H. Li, and Y. Lu
+(2024)
+Generative latent coding for ultra-low bitrate image compression
+.
+In
+Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition
+,
+pp. 26088–26098
+.
+Cited by:
+§1
+,
+§2
+.
+[18]
+Z. Jiang, Z. Han, C. Mao, J. Zhang, Y. Pan, and Y. Liu
+(2025)
+Vace: all-in-one video creation and editing
+.
+arXiv preprint arXiv:2503.07598
+.
+Cited by:
+§4.1
+.
+[19]
+A. Ke, X. Zhang, T. Chen, M. Lu, C. Zhou, J. Gu, and Z. Ma
+(2025)
+Ultra lowrate image compression with semantic residual coding and compression-aware diffusion
+.
+arXiv preprint arXiv:2505.08281
+.
+Cited by:
+§1
+,
+§2
+.
+[20]
+W. Kong, Q. Tian, Z. Zhang, R. Min, Z. Dai, J. Zhou, J. Xiong, X. Li, B. Wu, J. Zhang,
+et al.
+(2024)
+Hunyuanvideo: a systematic framework for large video generative models
+.
+arXiv preprint arXiv:2412.03603
+.
+Cited by:
+§1
+,
+§2
+,
+§3.3
+.
+[21]
+W. Lai, J. Huang, O. Wang, E. Shechtman, E. Yumer, and M. Yang
+(2018)
+Learning blind video temporal consistency
+.
+In
+Proceedings of the European conference on computer vision (ECCV)
+,
+pp. 170–185
+.
+Cited by:
+§4.1
+.
+[22]
+E. Lei, Y. B. Uslu, H. Hassani, and S. S. Bidokhti
+(2023)
+Text+ sketch: image compression at ultra low rates
+.
+arXiv preprint arXiv:2307.01944
+.
+Cited by:
+§2
+.
+[23]
+J. Li, B. Li, and Y. Lu
+(2021)
+Deep contextual video compression
+.
+Advances in Neural Information Processing Systems
+34
+,
+pp. 18114–18125
+.
+Cited by:
+§1
+,
+§2
+,
+§4.1
+.
+[24]
+J. Li, B. Li, and Y. Lu
+(2022)
+Hybrid spatial-temporal entropy modelling for neural video compression
+.
+In
+Proceedings of the 30th ACM International Conference on Multimedia
+,
+Cited by:
+Appendix B
+,
+§1
+,
+§2
+,
+§4.1
+.
+[25]
+J. Li, B. Li, and Y. Lu
+(2023)
+Neural video compression with diverse contexts
+.
+In
+IEEE/CVF Conference on Computer Vision and Pattern Recognition,
+CVPR 2023, Vancouver, Canada, June 18-22, 2023
+,
+Cited by:
+§1
+,
+§2
+,
+§4.1
+.
+[26]
+J. Li, B. Li, and Y. Lu
+(2024)
+Neural video compression with feature modulation
+.
+In
+IEEE/CVF Conference on Computer Vision and Pattern Recognition,
+CVPR 2024, Seattle, WA, USA, June 17-21, 2024
+,
+Cited by:
+§1
+,
+§2
+,
+§4.1
+.
+[27]
+Z. Li, Y. Zhou, H. Wei, C. Ge, and J. Jiang
+(2024)
+Towards extreme image compression with latent feature guidance and diffusion prior
+.
+IEEE Transactions on Circuits and Systems for Video Technology
+.
+Cited by:
+§2
+.
+[28]
+Z. Li, Y. Zhou, H. Wei, C. Ge, and A. Mian
+(2025)
+RDEIC: accelerating diffusion-based extreme image compression with relay residual diffusion
+.
+IEEE Transactions on Circuits and Systems for Video Technology
+.
+Cited by:
+§1
+,
+§2
+.
+[29]
+Y. Liu, K. Zhang, Y. Li, Z. Yan, C. Gao, R. Chen, Z. Yuan, Y. Huang, H. Sun, J. Gao,
+et al.
+(2024)
+Sora: a review on background, technology, limitations, and opportunities of large vision models
+.
+arXiv preprint arXiv:2402.17177
+.
+Cited by:
+§1
+,
+§2
+.
+[30]
+G. Lu, W. Ouyang, D. Xu, X. Zhang, C. Cai, and Z. Gao
+(2019)
+Dvc: an end-to-end deep video compression framework
+.
+In
+Proceedings of the IEEE/CVF conference on computer vision and pattern recognition
+,
+pp. 11006–11015
+.
+Cited by:
+§1
+,
+§2
+.
+[31]
+W. Ma and Z. Chen
+(2025)
+Diffusion-based perceptual neural video compression with temporal diffusion information reuse
+.
+arXiv preprint arXiv:2501.13528
+.
+Cited by:
+§1
+,
+§1
+,
+§2
+,
+§2
+,
+§2
+,
+§3
+.
+[32]
+Q. Mao, T. Yang, Y. Zhang, Z. Wang, M. Wang, S. Wang, L. Jin, and S. Ma
+(2024)
+Extreme image compression using fine-tuned vqgans
+.
+In
+2024 Data Compression Conference (DCC)
+,
+pp. 203–212
+.
+Cited by:
+§1
+,
+§2
+.
+[33]
+F. Mentzer, G. D. Toderici, M. Tschannen, and E. Agustsson
+(2020)
+High-fidelity generative image compression
+.
+Advances in neural information processing systems
+33
+,
+pp. 11913–11924
+.
+Cited by:
+3rd item
+.
+[34]
+F. Mentzer, G. Toderici, M. Tschannen, and E. Agustsson
+(2020)
+High‑fidelity generative image compression
+.
+In
+Advances in Neural Information Processing Systems (NeurIPS)
+,
+Note:
+arXiv:2006.09965
+Cited by:
+§2
+.
+[35]
+A. Mercat, M. Viitanen, and J. Vanne
+(2020)
+UVG dataset: 50/120fps 4K sequences for video codec analysis and development
+.
+In
+Proceedings of the 11th ACM Multimedia Systems Conference
+,
+pp. 297–302
+.
+Cited by:
+Figure 4
+,
+Figure 4
+,
+§4.1
+,
+§4.2
+.
+[36]
+M. J. Muckley, A. El-Nouby, K. Ullrich, H. Jégou, and J. Verbeek
+(2023)
+Improving statistical fidelity for neural image compression with implicit local likelihood models
+.
+In
+International Conference on Machine Learning
+,
+pp. 25426–25443
+.
+Cited by:
+§1
+,
+§2
+.
+[37]
+Original Vimeo links
+.
+Note:
+https://github.com/anchen1011/toflow/blob/master/data/original_vimeo_links.txt
+.
+Cited by:
+§4.1
+.
+[38]
+L. Qi, Z. Jia, J. Li, B. Li, H. Li, and Y. Lu
+(2025)
+Generative latent coding for ultra-low bitrate image and video compression
+.
+IEEE Transactions on Circuits and Systems for Video Technology
+.
+Cited by:
+2nd item
+,
+§C.1
+,
+Figure 1
+,
+Figure 1
+,
+Figure 2
+,
+Figure 2
+,
+§1
+,
+§2
+,
+§2
+,
+§2
+,
+§3.3
+,
+§3
+,
+Figure 6
+,
+Figure 6
+,
+§4.1
+,
+§4.2
+.
+[39]
+A. Radford, J. W. Kim, C. Hallacy, A. Ramesh, G. Goh, S. Agarwal, G. Sastry, A. Askell, P. Mishkin, J. Clark,
+et al.
+(2021)
+Learning transferable visual models from natural language supervision
+.
+In
+ICML
+,
+pp. 8748–8763
+.
+Cited by:
+§4.1
+.
+[40]
+O. Rippel, S. Nair, C. Lew, S. Branson, A. G. Anderson, and L. Bourdev
+(2019)
+Learned video compression
+.
+In
+Proceedings of the IEEE/CVF International Conference on Computer Vision
+,
+pp. 3454–3463
+.
+Cited by:
+§2
+.
+[41]
+R. Rombach, A. Blattmann, D. Lorenz, P. Esser, and B. Ommer
+(2022)
+High-resolution image synthesis with latent diffusion models
+.
+In
+CVPR
+,
+pp. 10684–10695
+.
+Cited by:
+§2
+.
+[42]
+R. Rombach, A. Blattmann, D. Lorenz, P. Esser, and B. Ommer
+(2022)
+High-resolution image synthesis with latent diffusion models
+.
+In
+Proceedings of the IEEE/CVF conference on computer vision and pattern recognition
+,
+pp. 10684–10695
+.
+Cited by:
+§1
+,
+§1
+,
+§2
+,
+§3
+.
+[43]
+X. Sheng, J. Li, B. Li, L. Li, D. Liu, and Y. Lu
+(2022)
+Temporal context mining for learned video compression
+.
+IEEE Transactions on Multimedia
+.
+Cited by:
+§1
+,
+§2
+,
+§4.1
+.
+[44]
+U. Singer, A. Polyak, T. Hayes, X. Yin, J. An, S. Zhang, Q. Hu, H. Yang, O. Ashual, O. Gafni, D. Parikh, S. Gupta, and Y. Taigman
+(2023)
+Make-a-video: text-to-video generation without text-video data
+.
+In
+ICLR
+,
+External Links:
+Link
+Cited by:
+§2
+.
+[45]
+G. J. Sullivan, J. Ohm, W. Han, and T. Wiegand
+(2012)
+Overview of the high efficiency video coding (HEVC) standard
+.
+IEEE TCSVT
+22
+(
+12
+),
+pp. 1649–1668
+.
+Cited by:
+§1
+,
+§4.1
+.
+[46]
+Z. Teed and J. Deng
+(2020)
+Raft: recurrent all-pairs field transforms for optical flow
+.
+In
+European conference on computer vision
+,
+pp. 402–419
+.
+Cited by:
+§4.1
+.
+[47]
+T. Wan, A. Wang, B. Ai, B. Wen, C. Mao, C. Xie, D. Chen, F. Yu, H. Zhao, J. Yang,
+et al.
+(2025)
+Wan: open and advanced large-scale video generative models
+.
+arXiv preprint arXiv:2503.20314
+.
+Cited by:
+§1
+,
+§2
+,
+§3.1
+,
+§3.1
+,
+§3.3
+,
+Table 1
+,
+§3
+,
+§4.1
+.
+[48]
+H. Wang, W. Gan, S. Hu, J. Y. Lin, L. Jin, L. Song, P. Wang, I. Katsavounidis, A. Aaron, and C. J. Kuo
+(2016)
+MCL-JCV: a JND-based H. 264/AVC video quality assessment dataset
+.
+In
+2016 IEEE international conference on image processing (ICIP)
+,
+pp. 1509–1513
+.
+Cited by:
+Figure 4
+,
+Figure 4
+,
+§4.1
+,
+§4.2
+.
+[49]
+J. Wang, H. Yuan, D. Chen, Y. Zhang, X. Wang, and S. Zhang
+(2023)
+Modelscope text-to-video technical report
+.
+arXiv preprint arXiv:2308.06571
+.
+Cited by:
+§2
+.
+[50]
+N. Xue, Q. Mao, Z. Wang, Y. Zhang, and S. Ma
+(2024)
+Unifying generation and compression: ultra-low bitrate image coding via multi-stage transformer
+.
+In
+2024 IEEE International Conference on Multimedia and Expo (ICME)
+,
+pp. 1–6
+.
+Cited by:
+§1
+,
+§2
+.
+[51]
+T. Xue, B. Chen, J. Wu, D. Wei, and W. T. Freeman
+(2019)
+Video enhancement with task-oriented flow
+.
+International Journal of Computer Vision
+127
+(
+8
+),
+pp. 1106–1125
+.
+Cited by:
+§4.1
+.
+[52]
+R. Yang, R. Timofte, and L. Van Gool
+(2022)
+Perceptual learned video compression with recurrent conditional gan.
+.
+In
+IJCAI
+,
+pp. 1537–1544
+.
+Cited by:
+3rd item
+,
+§C.1
+,
+§4.1
+.
+[53]
+Z. Yang, J. Teng, W. Zheng, M. Ding, S. Huang, J. Xu, Y. Yang, W. Hong, X. Zhang, G. Feng,
+et al.
+(2024)
+Cogvideox: text-to-video diffusion models with an expert transformer
+.
+arXiv preprint arXiv:2408.06072
+.
+Cited by:
+§1
+,
+§2
+.
+[54]
+R. Zhang, P. Isola, A. A. Efros, E. Shechtman, and O. Wang
+(2018)
+The unreasonable effectiveness of deep features as a perceptual metric
+.
+In
+CVPR
+,
+Cited by:
+§4.1
+.
+[55]
+T. Zhang, X. Luo, L. Li, and D. Liu
+(2025)
+StableCodec: taming one-step diffusion for extreme image compression
+.
+arXiv preprint arXiv:2506.21977
+.
+Cited by:
+§1
+,
+§2
+.
+Appendix A
+Test Settings
+For fair comparison with both traditional codecs and neural video compression methods, all approaches are evaluated in the RGB color space.
+A.1
+Test Sequences
+The raw videos are stored in YUV420 format. We convert them to RGB using the BT.709 standard. For evaluation, we extract the first 96 frames of each sequence. For codecs that require input resolutions to be multiples of 64, we apply zero-padding before encoding and crop the decoded frames back to their original size.
+A.2
+Traditional Codecs
+We evaluate two representative traditional codecs, HM-16.25
+1
+1
+1
+https://vcgit.hhi.fraunhofer.de/jvet/HM
+and VTM-17.0
+2
+2
+2
+https://vcgit.hhi.fraunhofer.de/jvet/VVCSoftware_VTM
+.
+Both operate internally in 10-bit YUV444, and final results are computed in RGB. We use the official low-delay configurations
+encoder_lowdelay_rext.cfg
+(HM) and
+encoder_lowdelay_vtm.cfg
+(VTM).
+A.3
+Neural-based Codecs
+Implementation details for neural codecs are summarized below:
+•
+DCVC-FM / DCVC-RT
+.
+We use the official code and checkpoints from the authors’ GitHub repository
+3
+3
+3
+https://github.com/microsoft/DCVC
+. All frames are processed in RGB, and the GOP size is set to 96.
+•
+GLC-Video
+.
+We use the reconstructed videos and bitrates provided directly by the original authors of GLC-Video
+[
+38
+]
+. All evaluation metrics are computed from the provided reconstructions.
+•
+PLVC
+.
+PLVC
+[
+52
+]
+is evaluated using its official implementation
+4
+4
+4
+https://github.com/RenYang-home/PLVC
+and pre-trained weights. Since PLVC adopts HiFiC
+[
+33
+]
+for I-frame coding, we use its PyTorch implementation
+5
+5
+5
+https://github.com/Justin-Tan/high-fidelity-generative-compression
+for consistency.
+•
+GNVC-VD
+.
+Due to training and inference constraints, GNVC-VD processes each 96-frame sequence as four GOPs with lengths of 25, 25, 25, and 21 frames, respectively.
+Appendix B
+Model Implementation Details
+Figure 8
+:
+Architecture of the Contextual Latent Codec module.
+Fig.
+8
+illustrates the detailed architecture of the proposed Contextual Latent Codec module. We use two separate neural networks to perform transform coding on the anchor latent
+l
+1
+l_{1}
+and the predictive latents
+{
+l
+t
+}
+t
+>
+1
+\{l_{t}\}_{t>1}
+.
+Anchor latent (I-frame).
+The processing pipeline for the anchor latent is shown in Fig.
+3
+(a). We adopt a design similar to ELIC
+[
+11
+]
+, where the analysis and synthesis transforms (
+g
+s
+g_{s}
+and
+g
+a
+g_{a}
+) are constructed from cascaded residual bottleneck blocks
+[
+12
+]
+and attention blocks
+[
+5
+]
+. A joint space–channel context model estimates the probability distribution of the quantized anchor latent
+y
+^
+1
+\hat{y}_{1}
+.
+Predictive latents (P-frames).
+As illustrated in Fig.
+3
+(b), for the predictive latents, we follow the architecture of DCVC-RT
+[
+16
+]
+, where the transforms
+g
+s
+g_{s}
+and
+g
+a
+g_{a}
+are built from cascaded DC Blocks
+[
+16
+]
+. To balance coding efficiency and reconstruction quality, we adopt the two-step distribution estimation scheme described in
+[
+24
+]
+.
+Appendix C
+Additional Experiments
+C.1
+Additional Metrics Evaluation
+For a more comprehensive comparison, we report the rate–distortion curves of all baseline methods and our GNVC-VD in terms of PSNR, MS-SSIM, and LPIPS-Alex in Fig.
+9
+.
+The VGG-based LPIPS variant correlates more strongly with human perception in generative compression. Therefore, in the main paper, perceptual comparisons are reported using LPIPS-VGG, which provides a more reliable indicator of perceptual fidelity. However, because the AlexNet-based LPIPS metric is more commonly used in the learned compression literature, we additionally include LPIPS-Alex results here for completeness.
+Compared with perceptual codecs such as GLC-Video
+[
+38
+]
+and PLVC
+[
+52
+]
+, GNVC-VD achieves clear improvements in distortion-oriented metrics (PSNR and MS-SSIM) while also delivering notably better perceptual quality (LPIPS-Alex), consistent with the LPIPS-VGG and DISTS improvements reported in the main paper.
+Relative to MSE-optimized codecs, although a small gap remains in PSNR and MS-SSIM, GNVC-VD provides substantially superior perceptual fidelity.
+Figure 9
+:
+Rate–distortion curves of all codecs evaluated using LPIPS-Alex, PSNR, and MS-SSIM.
+C.2
+Additional Analysis on
+E
+warp
+E_{\text{warp}}
+and CLIP-F
+Table
+5
+presents the
+E
+warp
+E_{\text{warp}}
+and CLIP-F results, including bpp,
+E
+warp
+E_{\text{warp}}
+, and CLIP-F for each video sequence.
+GLC-Video, as an image-prior-based generative codec, shows weak temporal consistency across most sequences, whereas our video-prior-based GNVC-VD achieves markedly stronger temporal coherence. Although GNVC-VD attains slightly lower semantic consistency than traditional and MSE-optimized codecs, it still substantially outperforms the image-prior-based GLC-Video.
+Table 5
+:
+Detailed bpp,
+E
+warp
+E_{\text{warp}}
+, and CLIP-F results for all codecs on HEVC-B.
+Video name
+HEVC
+VVC
+DCVC-FM
+DCVC-RT
+GLC-Video
+GNVC-VD
+bpp
+E
+warp
+↓
+E_{\text{warp}}\downarrow
+CLIP-F
+↑
+\uparrow
+bpp
+E
+warp
+↓
+E_{\text{warp}}\downarrow
+CLIP-F
+↑
+\uparrow
+bpp
+E
+warp
+↓
+E_{\text{warp}}\downarrow
+CLIP-F
+↑
+\uparrow
+bpp
+E
+warp
+↓
+E_{\text{warp}}\downarrow
+CLIP-F
+↑
+\uparrow
+bpp
+E
+warp
+↓
+E_{\text{warp}}\downarrow
+CLIP-F
+↑
+\uparrow
+bpp
+E
+warp
+↓
+E_{\text{warp}}\downarrow
+CLIP-F
+↑
+\uparrow
+BasketballDrive
+0.0098
+61.14
+0.974
+0.0087
+65.34
+0.976
+0.0069
+259.44
+0.972
+0.0052
+255.84
+0.972
+0.0089
+263.77
+0.967
+0.0057
+263.33
+0.967
+BQTerrace
+0.0073
+7.98
+0.993
+0.0066
+7.89
+0.991
+0.0060
+5.61
+0.993
+0.0050
+5.61
+0.992
+0.0066
+41.47
+0.984
+0.0065
+15.69
+0.991
+Cactus
+0.0098
+15.06
+0.972
+0.0077
+15.27
+0.973
+0.0060
+9.35
+0.976
+0.0051
+9.12
+0.976
+0.0064
+27.45
+0.973
+0.0061
+14.96
+0.979
+Kimono1
+0.0091
+24.18
+0.986
+0.0082
+25.45
+0.988
+0.0066
+17.42
+0.989
+0.0051
+17.78
+0.991
+0.0097
+40.30
+0.987
+0.0060
+20.89
+0.988
+ParkScene
+0.0087
+8.07
+0.990
+0.0081
+8.03
+0.991
+0.0063
+7.24
+0.989
+0.0057
+7.45
+0.990
+0.0056
+59.88
+0.983
+0.0064
+18.48
+0.986
+average result
+0.0089
+23.29
+0.982
+0.0079
+24.40
+0.984
+0.0064
+59.81
+0.984
+0.0052
+59.16
+0.984
+0.0074
+86.57
+0.979
+0.0061
+66.67
+0.982
+C.3
+Complexity
+We analyze the computational complexity of the proposed GNVC-VD in terms of model size and inference latency.
+As summarized in Table
+6
+, GNVC-VD contains a total of 2334.5M parameters, including 126.9M in the 3D VAE, 53.1M in the Contextual Latent Codec module, and 2154.5M in the VideoDiT.
+Table
+7
+reports the per-frame encoding and decoding time on a single A800 GPU. At a resolution of
+1920
+×
+1080
+1920\times 1080
+, GNVC-VD runs at 153 ms for encoding and 1557 ms for decoding. The latency decreases to 58/386 ms at
+1080
+×
+720
+1080\times 720
+and 25/129 ms at
+640
+×
+480
+640\times 480
+, respectively.
+Table 6
+:
+Parameter count of each major module in the proposed GNVC-VD framework.
+Module Name
+Parameters (M)
+3D VAE
+126.9
+Contextual Latent Codec
+53.1
+VideoDiT
+2154.5
+Total
+2334.5
+Table 7
+:
+Coding speed with different resolutions on a single A800 GPU.
+Resolutions
+1920
+×
+1080
+1920\times 1080
+1080
+×
+720
+1080\times 720
+640
+×
+480
+640\times 480
+Encoding
+153 ms
+58 ms
+25 ms
+Decoding
+1557 ms
+386 ms
+129 ms
+C.4
+User Study
+Figure 10
+:
+User study results comparing GNVC-VD against VVC, DCVC-RT, DCVC-FM, and GLC-Video.
+The bars show the percentage of participants who preferred GNVC-VD in pairwise comparisons.
+To assess perceptual quality and temporal stability, we conducted a user study comparing GNVC-VD with VVC, DCVC-RT, DCVC-FM, and GLC-Video. In each trial, participants viewed the reference video at the top and two reconstructed versions below it—one produced by GNVC-VD and the other by a baseline codec. The left–right order was randomized to avoid positional bias. Participants were instructed to select the reconstruction that better matched the reference in terms of perceptual quality and temporal stability.
+As illustrated in Fig.
+10
+, across all pairwise comparisons, GNVC-VD received strong user preference, achieving over
+85%
+preference against both traditional and neural codecs, and nearly unanimous preference against the image-prior-based GLC-Video. These subjective findings are consistent with the objective evaluations, providing a complementary assessment of GNVC-VD’s perceptual fidelity and temporal coherence.
+C.5
+Additional Visual Examples
+We provide additional qualitative comparisons on three datasets: HEVC Class B, MCL-JCV, and UVG. As shown in Fig.
+11
+, GNVC-VD consistently outperforms prior state-of-the-art methods, delivering higher visual fidelity across diverse content while operating at the lowest bitrate.
+Figure 11
+:
+Visual comparisons across several test sequences, including ground truth, VVC, DCVC-RT, DCVC-FM, GLC-Video, and our GNVC-VD.
+Zoomed-in patches highlight texture preservation and perceptual differences. Bitrate (bpp) and LPIPS scores are shown beneath each reconstruction.
+Experimental support, please
+view the build logs
+for errors. Generated by
+L
+A
+T
+E
+xml
+.
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+      support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+      methods listed below:
+Click the "Report Issue"
+(
+)
+button, located in the page header.
+Tip:
+You can select the relevant text first, to include it in your report.
+Our team has already identified
+the following issues
+. We appreciate your time reviewing and reporting rendering errors we
+      may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+      should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+      all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a
+list of packages that need conversion
+, and welcome
+developer contributions
+.
+We gratefully acknowledge support from our
+major funders
+,
+member institutions
+,
+,
+        and all contributors.
+About
+·
+Help
+·
+Contact
+·
+Subscribe
+·
+Copyright
+·
+Privacy
+·
+Accessibility
+·
+Operational Status
+(opens in new tab)

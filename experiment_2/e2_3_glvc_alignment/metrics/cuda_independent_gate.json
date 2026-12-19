@@ -1,0 +1,10 @@
+{
+  "pass_gate": true,
+  "encoder_gpu": "A100 device 0",
+  "decoder_gpu": "A100 device 1",
+  "tf32": false,
+  "independent_process": true,
+  "symbols_cdf_memory_exact": true,
+  "float_reconstruction_exact": true,
+  "cross_cpu_cuda_portability": "not claimed; explicit backend ABI in CUDA stream header"
+}

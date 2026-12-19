@@ -1,0 +1,34 @@
+{
+  "sample": "sample_1025",
+  "tag": "step1_full",
+  "family": "step1_token_skip",
+  "backend": "step1_flash_sdpa_bf16",
+  "selector": "full",
+  "mode": "full",
+  "skip_ratio": 0.0,
+  "skip_start": 10,
+  "seed": 702,
+  "sampling_config": {
+    "steps": 20,
+    "solver": "FlowUniPC",
+    "shift": 8,
+    "cfg": 6.0,
+    "resolution": "17x480x832"
+  },
+  "latent_sha256": "06fa5e2f0dd37855e0249dca982420703db5752a244cc9eac44785f3a0e5811a",
+  "rgb_sha256": "33cff4518971cad886594b1ff19bd6674c53772ad653b2fd78c17736a2726053",
+  "cross_backend_e25_diff": {
+    "max_abs": 1.7650060653686523,
+    "mse": 0.007349982857704163
+  },
+  "historical_denoising_ms": 12113.343561533839,
+  "historical_late_half_ms": 6687.68536997959,
+  "export_denoising_ms": 12104.932577349246,
+  "lpips_measured": 0.0,
+  "lpips_historical": 0.0,
+  "lpips_abs_diff": 0.0,
+  "psnr_y_measured": 348.13080360867906,
+  "psnr_y_historical": 348.13080360867906,
+  "psnr_y_abs_diff": 0.0,
+  "verification_passed": true
+}

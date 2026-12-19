@@ -1,0 +1,4103 @@
+{
+  "generated_at": "2026-12-08T23:05:47+0800",
+  "policy": "historical_development 18 samples only; sealed test untouched; all historical directories read-only",
+  "backend_note": "E2.5 P0/P3 used historical run_remote_baseline17.sdpa whereas E2.6 Step 1 SparseWanRunner used bf16 FlashAttention-2 fast_sdpa (sample_0000 max_abs diff = 0.5538, mse = 6.44e-4). B1 pairs every accelerated latent strictly with its same-backend full reference so A matches historical CSVs exactly.",
+  "codecs": [
+    {
+      "codec_config": "I3_lambda16",
+      "codec_family": "E2_I3",
+      "path": "/home/luoxiangyu/video-compression-e2/experiment_2/checkpoints/I3_lambda16.pt",
+      "exists": true,
+      "bytes": 1137638,
+      "sha256": "0ad606ae0905bf49cc8d837820f15787c17f7b41a4c545754d81b59dc26d326f",
+      "kind": "I3",
+      "channels": 32
+    },
+    {
+      "codec_config": "I3_lambda128",
+      "codec_family": "E2_I3",
+      "path": "/home/luoxiangyu/video-compression-e2/experiment_2/checkpoints/I3_lambda128.pt",
+      "exists": true,
+      "bytes": 1137687,
+      "sha256": "9a446cda23af1cb668c8e384154e842ef002d0b31a03010e67eb4a0f343ce102",
+      "kind": "I3",
+      "channels": 32
+    },
+    {
+      "codec_config": "I3_lambda1024",
+      "codec_family": "E2_I3",
+      "path": "/home/luoxiangyu/video-compression-e2/experiment_2/checkpoints/I3_lambda1024.pt",
+      "exists": true,
+      "bytes": 1137736,
+      "sha256": "75b9b1cd994f75a047f102b2b361c4e8de372ceee77be93f67940b22d280af4a",
+      "kind": "I3",
+      "channels": 32
+    },
+    {
+      "codec_config": "LVC1_INT3_none",
+      "codec_family": "LVC1",
+      "path": "/home/luoxiangyu/video-compression-e2/codec/lvc.py",
+      "exists": true,
+      "sha256": "19cb36bc5b48abf14bcc67fbfad17fd81ec2b8605c2416b51898efa2b938c4c5",
+      "quant_config": {
+        "bits": 3,
+        "granularity": "channel",
+        "percentile": 100,
+        "temporal": "none"
+      }
+    },
+    {
+      "codec_config": "LVC1_INT4_none",
+      "codec_family": "LVC1",
+      "path": "/home/luoxiangyu/video-compression-e2/codec/lvc.py",
+      "exists": true,
+      "sha256": "19cb36bc5b48abf14bcc67fbfad17fd81ec2b8605c2416b51898efa2b938c4c5",
+      "quant_config": {
+        "bits": 4,
+        "granularity": "channel",
+        "percentile": 100,
+        "temporal": "none"
+      }
+    },
+    {
+      "codec_config": "LVC1_INT5_none",
+      "codec_family": "LVC1",
+      "path": "/home/luoxiangyu/video-compression-e2/codec/lvc.py",
+      "exists": true,
+      "sha256": "19cb36bc5b48abf14bcc67fbfad17fd81ec2b8605c2416b51898efa2b938c4c5",
+      "quant_config": {
+        "bits": 5,
+        "granularity": "channel",
+        "percentile": 100,
+        "temporal": "none"
+      }
+    },
+    {
+      "codec_config": "LVC1_INT6_none",
+      "codec_family": "LVC1",
+      "path": "/home/luoxiangyu/video-compression-e2/codec/lvc.py",
+      "exists": true,
+      "sha256": "19cb36bc5b48abf14bcc67fbfad17fd81ec2b8605c2416b51898efa2b938c4c5",
+      "quant_config": {
+        "bits": 6,
+        "granularity": "channel",
+        "percentile": 100,
+        "temporal": "none"
+      }
+    }
+  ],
+  "historical_tables": {
+    "step1_all_rows_csv": {
+      "path": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_6_token_skip_oracle_probe/results/all_rows.csv",
+      "exists": true,
+      "bytes": 57315,
+      "sha256": "bba968c329dc85386b71a7bafdf2bc2e80bc2dee3744baaa8a9b9f3ee7728e0b"
+    },
+    "e25_p1_quality_csv": {
+      "path": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_5_intermediate_latent_probe/results/p1_quality.csv",
+      "exists": true,
+      "bytes": 12636,
+      "sha256": "6b458b3ee9ea2a8c543035af7dd802e1e852dd377dea95578d0e0622888d063c"
+    },
+    "e25_p1_trajectory_stats_csv": {
+      "path": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_5_intermediate_latent_probe/results/p1_trajectory_stats.csv",
+      "exists": true,
+      "bytes": 42108,
+      "sha256": "0303fdf8d3a948c9d901ec20201576ebe8c8394e3fb08282a1d56a09bd186569"
+    },
+    "e25_p3_skip_benchmark_csv": {
+      "path": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_5_intermediate_latent_probe/results/p3_skip_benchmark.csv",
+      "exists": true,
+      "bytes": 136607,
+      "sha256": "bd350cdff1149b2599393125d5ebd1ff4d6a4f8bcdc5c67e063852b274bcca7f"
+    },
+    "dataset_manifest_json": {
+      "path": "/home/luoxiangyu/video-compression-e2/experiment_2/dataset_manifest.json",
+      "exists": true,
+      "bytes": 33213,
+      "sha256": "41293f7e48b4ddd62dc64f1e838295786cde76960eb5713fadc600daf5c5ecc7"
+    }
+  },
+  "num_samples": 18,
+  "num_missing_outputs": 0,
+  "samples": [
+    {
+      "sample": "sample_0000",
+      "prompt_group": "static_teacup",
+      "seed": 101,
+      "prompt": "A fixed camera shows a white ceramic teacup on a wooden table in steady daylight. Nothing moves.",
+      "historical_dataset_latent": {
+        "path": "/mnt/data_hdd/luoxiangyu/dit_pairs/exp_expand32_20261106/sample_0000/final_latent.pt",
+        "exists": true,
+        "shape": [
+          16,
+          5,
+          60,
+          104
+        ],
+        "dtype": "torch.float32",
+        "sha256": "cd6365473cd9e8c786fe27597117b899e9df74a8f6f6ecc03f51de9454c1e4b1"
+      },
+      "e25_p0_final_latent": {
+        "path": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_5_intermediate_latent_probe/results/trajectories/sample_0000/final_latent.pt",
+        "exists": true,
+        "shape": [
+          1,
+          16,
+          5,
+          60,
+          104
+        ],
+        "dtype": "torch.float32",
+        "sha256": "e36817fd61d8f3da409666788b1ae673a41462de74307f222e41957088dd2f42"
+      },
+      "configs": {
+        "step1_full": {
+          "family": "step1_token_skip",
+          "selector": "full",
+          "mode": "full",
+          "skip_ratio": 0.0,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0000/step1_full/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0000/step1_full/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "bac60ca58474dc4783540765ec1c53d22393db8fb632edf7d9fb3e197caca566",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "2e756e2f933f23513b35c80d6ab21c929ba6384edfb3778f1d1c43f5a368bb4a"
+        },
+        "oracle_l2__reuse_kv__skip30__start10": {
+          "family": "step1_token_skip",
+          "selector": "oracle_l2",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.3,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0000/oracle_l2__reuse_kv__skip30__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0000/oracle_l2__reuse_kv__skip30__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "5ab23cb0381ddfc23da8b06e2936c8db410d83a3166f2e5720f0f499e08ba8a0",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "432ca790a07409f6509d19c8d0345fad196614703f55dbc86fd06102e97eba8f"
+        },
+        "oracle_l2__reuse_kv__skip50__start10": {
+          "family": "step1_token_skip",
+          "selector": "oracle_l2",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.5,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0000/oracle_l2__reuse_kv__skip50__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0000/oracle_l2__reuse_kv__skip50__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "cee9216f782856996e5aebd133d9c5768b6ab1e588f58b1515e42674405b28ef",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "d2052c4ae765a51bed58f2e1adb9853a65ab4c3a8c74d28ebed08b950f468b8d"
+        },
+        "random__reuse_kv__skip30__start10": {
+          "family": "step1_token_skip",
+          "selector": "random",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.3,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0000/random__reuse_kv__skip30__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0000/random__reuse_kv__skip30__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "f026c72cba99a22f35702e336a2ecc87859fad69dc60226e66094422b964f245",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "43b45f09c51930fe7cc94d877481c348bf397c5ee58dd86c5cba9ea60e858ba4"
+        },
+        "random__reuse_kv__skip50__start10": {
+          "family": "step1_token_skip",
+          "selector": "random",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.5,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0000/random__reuse_kv__skip50__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0000/random__reuse_kv__skip50__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "1859402ca66ad1611817a07e488fc9aa34541071e2b7ee5feda1b20ac0303600",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "3bda7041787e7d81cd0cf564b52eed5c68518cc2dd029b8a0d8d4adeb4d7eafd"
+        },
+        "oracle_l2__active_only__skip30__start10": {
+          "family": "step1_token_skip",
+          "selector": "oracle_l2",
+          "mode": "active_only",
+          "skip_ratio": 0.3,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0000/oracle_l2__active_only__skip30__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0000/oracle_l2__active_only__skip30__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "8eb6b1559dadae0e68a520cd6058dc42e02276b8121250b7506024765199a3e0",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "0c440b0d9cc4532415996069e8ac85e1772557301d5762d0f117be7663a5a2cd"
+        },
+        "e25_full": {
+          "family": "e25_step_skip",
+          "selector": "e25_full",
+          "mode": "step_full",
+          "effective_steps": 20,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_5_intermediate_latent_probe/results/trajectories/sample_0000/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0000/e25_full/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "e36817fd61d8f3da409666788b1ae673a41462de74307f222e41957088dd2f42",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "597c54c5f7e7e5411433b9343adb7b2ba2af78edd47359113906d7f4cddeba57"
+        },
+        "e25__S_delta__steps14": {
+          "family": "e25_step_skip",
+          "selector": "S_delta",
+          "mode": "step_skip",
+          "effective_steps": 14,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0000/e25__S_delta__steps14/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0000/e25__S_delta__steps14/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "57862b54839ae2ee7cbef224b2cae7fbb4df16d26b421a4102c67fc4bbb00b9c",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "e14b945bdef407bcc6def982af1c76e77a9a957dd77f7753c50864eea6709c10"
+        },
+        "e25__S_regrid__steps14": {
+          "family": "e25_step_skip",
+          "selector": "S_regrid",
+          "mode": "step_regrid",
+          "effective_steps": 14,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0000/e25__S_regrid__steps14/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0000/e25__S_regrid__steps14/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "5f29a32002d2f357e51c138ebff4294d2bf2bd7e0bc717b791f0c44b5922ff97",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "8b4879d49907ec599449abdf80204516e35181274aa084c3f1c31a544544bd96"
+        }
+      }
+    },
+    {
+      "sample": "sample_0020",
+      "prompt_group": "occlusion_cyclist",
+      "seed": 101,
+      "prompt": "A cyclist rides behind a tree and emerges on the other side, filmed by a fixed camera.",
+      "historical_dataset_latent": {
+        "path": "/mnt/data_hdd/luoxiangyu/dit_pairs/exp_expand32_20261106/sample_0020/final_latent.pt",
+        "exists": true,
+        "shape": [
+          16,
+          5,
+          60,
+          104
+        ],
+        "dtype": "torch.float32",
+        "sha256": "3abfb4ec381fdbce7bc12afaad833abdebf1baf3010dfc74868e2e715fa41fc7"
+      },
+      "e25_p0_final_latent": {
+        "path": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_5_intermediate_latent_probe/results/trajectories/sample_0020/final_latent.pt",
+        "exists": true,
+        "shape": [
+          1,
+          16,
+          5,
+          60,
+          104
+        ],
+        "dtype": "torch.float32",
+        "sha256": "d35d20fc63e9eb453ad5391dca45f0a8ed9f869fb0b97ecb8d97a403e85826b2"
+      },
+      "configs": {
+        "step1_full": {
+          "family": "step1_token_skip",
+          "selector": "full",
+          "mode": "full",
+          "skip_ratio": 0.0,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0020/step1_full/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0020/step1_full/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "fafcfb4a66586dc7e373c569ca826ad0d539e440bf0c6fc2fd78e6b16b762ba8",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "0899e86d8ed0218a293de56299d02c1a08be6a0407a422385862b4cac0312320"
+        },
+        "oracle_l2__reuse_kv__skip30__start10": {
+          "family": "step1_token_skip",
+          "selector": "oracle_l2",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.3,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0020/oracle_l2__reuse_kv__skip30__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0020/oracle_l2__reuse_kv__skip30__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "de8cbe449551ff9c596755c9365ce7f2818665154675afb06db00548e6f42965",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "63a366cc809f63450d64a9c9fdf5a0466339c069a59747d5b746e07b940ff403"
+        },
+        "oracle_l2__reuse_kv__skip50__start10": {
+          "family": "step1_token_skip",
+          "selector": "oracle_l2",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.5,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0020/oracle_l2__reuse_kv__skip50__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0020/oracle_l2__reuse_kv__skip50__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "858234652ec8c2a2e876d82272e3c9fcf84aca06a5951ad98ae6f6da9608b2f0",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "a5751c75f9550e414cf8bd297c9f4f344d585cd6638397f6fdc507a58f1d1b74"
+        },
+        "random__reuse_kv__skip30__start10": {
+          "family": "step1_token_skip",
+          "selector": "random",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.3,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0020/random__reuse_kv__skip30__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0020/random__reuse_kv__skip30__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "fd432368e7acd727af069f07001e047db0ab39088f838475a3efa367b937b712",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "5faf26eaa2f5d743c204e7cc3d3f0ebbf932e6903606584bdb521cc915311bca"
+        },
+        "random__reuse_kv__skip50__start10": {
+          "family": "step1_token_skip",
+          "selector": "random",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.5,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0020/random__reuse_kv__skip50__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0020/random__reuse_kv__skip50__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "41809af2648683c4642bbb9a96510ede21070bd43fea7d740b0e56acfb664fcb",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "971aa8304a1423bbeb1542de314a0a6b2cf964f3c7f09adf020a00d3f74c71a7"
+        },
+        "oracle_l2__active_only__skip30__start10": {
+          "family": "step1_token_skip",
+          "selector": "oracle_l2",
+          "mode": "active_only",
+          "skip_ratio": 0.3,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0020/oracle_l2__active_only__skip30__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0020/oracle_l2__active_only__skip30__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "f4529a4c31037e2ce82aff1dcb6bc6d2004892c345d6a9e1afbba5ca9f7dce4e",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "b1e4133d0291a032e2fd73471e66f75218e30cd8e458d5e992774b769d7b6531"
+        },
+        "e25_full": {
+          "family": "e25_step_skip",
+          "selector": "e25_full",
+          "mode": "step_full",
+          "effective_steps": 20,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_5_intermediate_latent_probe/results/trajectories/sample_0020/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0020/e25_full/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "d35d20fc63e9eb453ad5391dca45f0a8ed9f869fb0b97ecb8d97a403e85826b2",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "8bb8a7aec6222f59fc59a84c4be4175eb564f952c935564cdde1b5dbfa3c76f3"
+        },
+        "e25__S_delta__steps14": {
+          "family": "e25_step_skip",
+          "selector": "S_delta",
+          "mode": "step_skip",
+          "effective_steps": 14,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0020/e25__S_delta__steps14/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0020/e25__S_delta__steps14/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "f29abe8c84b3479dc44e151eb3975bd52298fb78a19ec3a6afec0261b5a28f46",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "1c41a1cac05f3c8dcb7a87f3747e30ec42ccd687dc4f794d804143e229a4ac97"
+        },
+        "e25__S_regrid__steps14": {
+          "family": "e25_step_skip",
+          "selector": "S_regrid",
+          "mode": "step_regrid",
+          "effective_steps": 14,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0020/e25__S_regrid__steps14/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0020/e25__S_regrid__steps14/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "dac1b09bd170c823536a4a3708dc59f826e605aefe8e03dbbc80b7c04ccef497",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "2881a7fa898ff8f08502eb68a07ed86109c0caa8aca90dc58e48f47e10a4df16"
+        }
+      }
+    },
+    {
+      "sample": "sample_0021",
+      "prompt_group": "occlusion_cyclist",
+      "seed": 102,
+      "prompt": "A cyclist rides behind a tree and emerges on the other side, filmed by a fixed camera.",
+      "historical_dataset_latent": {
+        "path": "/mnt/data_hdd/luoxiangyu/dit_pairs/exp_expand32_20261106/sample_0021/final_latent.pt",
+        "exists": true,
+        "shape": [
+          16,
+          5,
+          60,
+          104
+        ],
+        "dtype": "torch.float32",
+        "sha256": "a60ce81755cffc6d9d51274f9f16ea9644a673fd06b1ecb2e6fa556fe1de7856"
+      },
+      "e25_p0_final_latent": {
+        "path": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_5_intermediate_latent_probe/results/trajectories/sample_0021/final_latent.pt",
+        "exists": true,
+        "shape": [
+          1,
+          16,
+          5,
+          60,
+          104
+        ],
+        "dtype": "torch.float32",
+        "sha256": "16fc398567e1d1c0f2c9c07560e5bdf1f7fb4b1537f85e89f8b92af922768564"
+      },
+      "configs": {
+        "step1_full": {
+          "family": "step1_token_skip",
+          "selector": "full",
+          "mode": "full",
+          "skip_ratio": 0.0,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0021/step1_full/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0021/step1_full/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "f71a496628230ce939a005f753fec524c6f8e467a461558b4dcfb18e30ddb70e",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "d808c4d91cf276d21bd050873bcacd617ecafe2b4ed8f4a90fddde0d4f993882"
+        },
+        "oracle_l2__reuse_kv__skip30__start10": {
+          "family": "step1_token_skip",
+          "selector": "oracle_l2",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.3,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0021/oracle_l2__reuse_kv__skip30__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0021/oracle_l2__reuse_kv__skip30__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "7f8da8cd56e5aab25f35d56279a28514b3f4aee7bbef00703068686ce2b01d81",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "a8d18a9bbf12a35fdd631558911f6c1420d80a7ef6cd147ecb9c38859ffe786c"
+        },
+        "oracle_l2__reuse_kv__skip50__start10": {
+          "family": "step1_token_skip",
+          "selector": "oracle_l2",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.5,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0021/oracle_l2__reuse_kv__skip50__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0021/oracle_l2__reuse_kv__skip50__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "f52d76dc211c8b832698d752e3a4cbaa77f8c7e52f483751422bd03ddadc4c02",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "687ab8de6db98e95a85ad55d3b0e5f2d9a9b0317c223e9283aabfb719ccfdcde"
+        },
+        "random__reuse_kv__skip30__start10": {
+          "family": "step1_token_skip",
+          "selector": "random",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.3,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0021/random__reuse_kv__skip30__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0021/random__reuse_kv__skip30__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "8807bae74977d8c26bb0e6573f4a87c0b3535774b457481d90aba75bf84d8467",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "586ea91876c4a05930bd67964cdaf62f5b168ce60c677f2194f9c53f71dff009"
+        },
+        "random__reuse_kv__skip50__start10": {
+          "family": "step1_token_skip",
+          "selector": "random",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.5,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0021/random__reuse_kv__skip50__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0021/random__reuse_kv__skip50__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "e8d526a820be2dbe7aae986ab703df101b2b67a02c01ec07384e7c6edd2d0c57",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "b2e8648c2afc60f631d8cb188329e614ceeb135f014a99a2211f51ac42cc4a45"
+        },
+        "oracle_l2__active_only__skip30__start10": {
+          "family": "step1_token_skip",
+          "selector": "oracle_l2",
+          "mode": "active_only",
+          "skip_ratio": 0.3,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0021/oracle_l2__active_only__skip30__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0021/oracle_l2__active_only__skip30__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "05b40dc6a614031aececb2ac2971b5c17d586cc0e28525e640a6496afc5033d8",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "3c75e6f2fc423b10b194e989b2c61052b09283a2a526a57adfadaa2a7c59f3e2"
+        }
+      }
+    },
+    {
+      "sample": "sample_0022",
+      "prompt_group": "occlusion_cyclist",
+      "seed": 103,
+      "prompt": "A cyclist rides behind a tree and emerges on the other side, filmed by a fixed camera.",
+      "historical_dataset_latent": {
+        "path": "/mnt/data_hdd/luoxiangyu/dit_pairs/exp_expand32_20261106/sample_0022/final_latent.pt",
+        "exists": true,
+        "shape": [
+          16,
+          5,
+          60,
+          104
+        ],
+        "dtype": "torch.float32",
+        "sha256": "4403ec8ead755f61451f7bfe571bf43f4b1f34f362ad4d9b7044219f75b44eb3"
+      },
+      "e25_p0_final_latent": {
+        "path": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_5_intermediate_latent_probe/results/trajectories/sample_0022/final_latent.pt",
+        "exists": true,
+        "shape": [
+          1,
+          16,
+          5,
+          60,
+          104
+        ],
+        "dtype": "torch.float32",
+        "sha256": "aaaed13ec0544630117f3bf57dbda6530024edb00eee780a003d8a641a369408"
+      },
+      "configs": {
+        "step1_full": {
+          "family": "step1_token_skip",
+          "selector": "full",
+          "mode": "full",
+          "skip_ratio": 0.0,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0022/step1_full/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0022/step1_full/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "0e0da9ec3d5ed5ebc30e2aae33f0c461b3ba8429fa60ca50271457fa57c1fef8",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "2c43c79b2cdac1b3dc442583ef763e1943811fc64b1ca7e7796f7d186bb8b0fc"
+        },
+        "oracle_l2__reuse_kv__skip30__start10": {
+          "family": "step1_token_skip",
+          "selector": "oracle_l2",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.3,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0022/oracle_l2__reuse_kv__skip30__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0022/oracle_l2__reuse_kv__skip30__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "f1fbcb7f426700772b8344b7c0111877cef1757d78e95c6d48084d597a69e6aa",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "261b845985c783cbcdd2662fcb703afb453db3e7fb3f6512d5cf7d7b11ace77a"
+        },
+        "oracle_l2__reuse_kv__skip50__start10": {
+          "family": "step1_token_skip",
+          "selector": "oracle_l2",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.5,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0022/oracle_l2__reuse_kv__skip50__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0022/oracle_l2__reuse_kv__skip50__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "fbab4b559c8891d47de1ecb1c61766865415d53cabd8bb48750e0bbf259b55e0",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "f964b1ec92d3785be0d414a406b1bd9e4ff6b56fe83dad9af30c14b146d1eabf"
+        },
+        "random__reuse_kv__skip30__start10": {
+          "family": "step1_token_skip",
+          "selector": "random",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.3,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0022/random__reuse_kv__skip30__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0022/random__reuse_kv__skip30__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "21436a43d53efc54ff9ba820d5a2bece8faecfa7c9a559ae93782d954b305a65",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "e6e1cac5e28b793465c672ee91db5170982146f115b4c3796ed0b80fadffcf53"
+        },
+        "random__reuse_kv__skip50__start10": {
+          "family": "step1_token_skip",
+          "selector": "random",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.5,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0022/random__reuse_kv__skip50__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0022/random__reuse_kv__skip50__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "7d2cbc2351522851492a34f0afba3479d3b1825c068d31e2281cbcc4df897140",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "360dcdf9409e5733b309874e01aaaa3c5233f5103be8ecddd99e6185317c6f22"
+        },
+        "oracle_l2__active_only__skip30__start10": {
+          "family": "step1_token_skip",
+          "selector": "oracle_l2",
+          "mode": "active_only",
+          "skip_ratio": 0.3,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0022/oracle_l2__active_only__skip30__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0022/oracle_l2__active_only__skip30__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "6b34956afb70438e63262220b90e615dbd68b98d035b8d069f21e9f228363c9d",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "f0367a15bb59353111e17fbb2c6ebe5d7b05c0e7ca2a1723ee315279d0fb3ef4"
+        }
+      }
+    },
+    {
+      "sample": "sample_0023",
+      "prompt_group": "occlusion_cyclist",
+      "seed": 104,
+      "prompt": "A cyclist rides behind a tree and emerges on the other side, filmed by a fixed camera.",
+      "historical_dataset_latent": {
+        "path": "/mnt/data_hdd/luoxiangyu/dit_pairs/exp_expand32_20261106/sample_0023/final_latent.pt",
+        "exists": true,
+        "shape": [
+          16,
+          5,
+          60,
+          104
+        ],
+        "dtype": "torch.float32",
+        "sha256": "2d224debf00858c09406d1f9f7eca3bd6d697ac334d068a339542f9686d9994f"
+      },
+      "e25_p0_final_latent": {
+        "path": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_5_intermediate_latent_probe/results/trajectories/sample_0023/final_latent.pt",
+        "exists": true,
+        "shape": [
+          1,
+          16,
+          5,
+          60,
+          104
+        ],
+        "dtype": "torch.float32",
+        "sha256": "547d53f22c0ff68639530acd30be636d26bcf29fd5711faaba0041d5cd720356"
+      },
+      "configs": {
+        "step1_full": {
+          "family": "step1_token_skip",
+          "selector": "full",
+          "mode": "full",
+          "skip_ratio": 0.0,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0023/step1_full/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0023/step1_full/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "f7aea7aeba608e889070b527c570281d4447997758c3d034388e8d8dfb6df23d",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "4c29674ba7e53e760a898cd6984a6a6343122c8ee774900908468c039426b110"
+        },
+        "oracle_l2__reuse_kv__skip30__start10": {
+          "family": "step1_token_skip",
+          "selector": "oracle_l2",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.3,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0023/oracle_l2__reuse_kv__skip30__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0023/oracle_l2__reuse_kv__skip30__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "4805557192fd59ad599157c935cf617cba17090d9efeaf2fe3c57cd03615e21e",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "7e3adf282efee33321ffdd120d9efe57d1ae0989b3f8770067faa923e5abbd80"
+        },
+        "oracle_l2__reuse_kv__skip50__start10": {
+          "family": "step1_token_skip",
+          "selector": "oracle_l2",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.5,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0023/oracle_l2__reuse_kv__skip50__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0023/oracle_l2__reuse_kv__skip50__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "97589f4776fe57beb45df9ad4bf27de1a63a935217dbc7621e592a1f359a8f16",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "d3488be7fcf6a86e2ee7c1fd415e797e52a2a197448d0d3072f88b12c5765d11"
+        },
+        "random__reuse_kv__skip30__start10": {
+          "family": "step1_token_skip",
+          "selector": "random",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.3,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0023/random__reuse_kv__skip30__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0023/random__reuse_kv__skip30__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "21a9304be1f363ed1f5498ed4fe10674a1d71af5e99e7710732d51b6ddec7604",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "ce3296efa4bed3e5fce3ca348911a988fb85af0ffa80f6bb44596db5944a565f"
+        },
+        "random__reuse_kv__skip50__start10": {
+          "family": "step1_token_skip",
+          "selector": "random",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.5,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0023/random__reuse_kv__skip50__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0023/random__reuse_kv__skip50__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "95188e79ef93e6edd0d9f94d5261d4b1a894f6db7b44d447ed7d15220f414dbf",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "ceaf54a6c0c0e4522fe0e04dd7f5e37bdc16479a66fc53e285d7840f9c6e5348"
+        },
+        "oracle_l2__active_only__skip30__start10": {
+          "family": "step1_token_skip",
+          "selector": "oracle_l2",
+          "mode": "active_only",
+          "skip_ratio": 0.3,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0023/oracle_l2__active_only__skip30__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_0023/oracle_l2__active_only__skip30__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "b8cb8492b86034a54bddd509ba02903e429fa3c38df02b69f4bd5e7ddbcb5ea3",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "e7f0ec8ae64c9496e44e649fc2f7f6fa8efa7db8cb3fc692a0f45ea00afd06b0"
+        }
+      }
+    },
+    {
+      "sample": "sample_1004",
+      "prompt_group": "linear_toy_car",
+      "seed": 701,
+      "prompt": "A red toy car rolls left to right along a tiled floor, filmed at ground level by a fixed camera.",
+      "historical_dataset_latent": {
+        "path": "/mnt/data_hdd/luoxiangyu/dit_pairs/exp_a_new48_20261107/sample_1004/final_latent.pt",
+        "exists": true,
+        "shape": [
+          16,
+          5,
+          60,
+          104
+        ],
+        "dtype": "torch.float32",
+        "sha256": "efa0260702a73d0af06a542272148be2de8df1ec06bcd29dc17c95c08fb97066"
+      },
+      "e25_p0_final_latent": {
+        "path": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_5_intermediate_latent_probe/results/trajectories/sample_1004/final_latent.pt",
+        "exists": true,
+        "shape": [
+          1,
+          16,
+          5,
+          60,
+          104
+        ],
+        "dtype": "torch.float32",
+        "sha256": "72df592357506064cec6231e34be394b9128800770bebce5d7a9577a9f011869"
+      },
+      "configs": {
+        "step1_full": {
+          "family": "step1_token_skip",
+          "selector": "full",
+          "mode": "full",
+          "skip_ratio": 0.0,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1004/step1_full/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1004/step1_full/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "953c7e5f2f09deaf297eb5cd0236265faa3fd222c0d707b1db0a8495638e3f85",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "0000f4aae3218b7841d40e2813bc76f41d54a16b5bd339025dcc082712228d7b"
+        },
+        "oracle_l2__reuse_kv__skip30__start10": {
+          "family": "step1_token_skip",
+          "selector": "oracle_l2",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.3,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1004/oracle_l2__reuse_kv__skip30__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1004/oracle_l2__reuse_kv__skip30__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "90e8b385c42203997dfbabe032ff447e11bf83b469fa4f06f54f60ca13d5b7a7",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "6989a10271f7633140a4eee0c16f4b2aa48f14210d0e3a0da3acab0d35a72e05"
+        },
+        "oracle_l2__reuse_kv__skip50__start10": {
+          "family": "step1_token_skip",
+          "selector": "oracle_l2",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.5,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1004/oracle_l2__reuse_kv__skip50__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1004/oracle_l2__reuse_kv__skip50__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "f658ae06458e2d318f305d7bd953d7c1a4c2ab231de599f5fd90ef56b7c8e370",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "747fc957fe789ba951c8bdebf81fcb16388ad4cd6bb1cb21ed8972d66c56e2f0"
+        },
+        "random__reuse_kv__skip30__start10": {
+          "family": "step1_token_skip",
+          "selector": "random",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.3,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1004/random__reuse_kv__skip30__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1004/random__reuse_kv__skip30__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "f656ac23114f110181f607da2acf391cccdf79084c7e628db561d1972ec11f08",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "5e9a3ae179560526768c6c9fddf9f8c218e1eac846fa807b21cc0545129fd742"
+        },
+        "random__reuse_kv__skip50__start10": {
+          "family": "step1_token_skip",
+          "selector": "random",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.5,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1004/random__reuse_kv__skip50__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1004/random__reuse_kv__skip50__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "43726f5d787ac1228c3ab89ec6169ee434975b48e42af7c96e43771852cc0f99",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "4279dad7514e202f593ed56cfea00614abf129e502fcbdd1d972291d663409a3"
+        },
+        "oracle_l2__active_only__skip30__start10": {
+          "family": "step1_token_skip",
+          "selector": "oracle_l2",
+          "mode": "active_only",
+          "skip_ratio": 0.3,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1004/oracle_l2__active_only__skip30__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1004/oracle_l2__active_only__skip30__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "1b72c149d93b44b354138511df0a6885f7230396c2b2fdfe50ad3896231628d3",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "81fbec6e4299825dee926f7ec673a1d517d4a1719f4735ab242bb3ac5626da5f"
+        },
+        "e25_full": {
+          "family": "e25_step_skip",
+          "selector": "e25_full",
+          "mode": "step_full",
+          "effective_steps": 20,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_5_intermediate_latent_probe/results/trajectories/sample_1004/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1004/e25_full/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "72df592357506064cec6231e34be394b9128800770bebce5d7a9577a9f011869",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "372a46045bdf18240c19445e2870875c990a94cf22b70b4a77060c1f42b0f814"
+        },
+        "e25__S_delta__steps14": {
+          "family": "e25_step_skip",
+          "selector": "S_delta",
+          "mode": "step_skip",
+          "effective_steps": 14,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1004/e25__S_delta__steps14/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1004/e25__S_delta__steps14/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "c4f17b529627aa55eb7ba4629a30a8f62ec01bcbcbded31388411e3e92bf6217",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "46aeac37b6d3aafa05d40fc6607ce5953cb48a7b16d52099939d6515829decb0"
+        },
+        "e25__S_regrid__steps14": {
+          "family": "e25_step_skip",
+          "selector": "S_regrid",
+          "mode": "step_regrid",
+          "effective_steps": 14,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1004/e25__S_regrid__steps14/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1004/e25__S_regrid__steps14/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "4ffe168192a66dc3dd84cef78c5d8867ec384524e48ad733a4cdc1126ca6d58e",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "265549de3bd4c016a990a4de23ea45dcaf78867b4e6c4ecdeda2ecbe16df043e"
+        }
+      }
+    },
+    {
+      "sample": "sample_1024",
+      "prompt_group": "periodic_metronome",
+      "seed": 701,
+      "prompt": "A wooden metronome swings against a dark shelf, with the camera fixed.",
+      "historical_dataset_latent": {
+        "path": "/mnt/data_hdd/luoxiangyu/dit_pairs/exp_a_new48_20261107/sample_1024/final_latent.pt",
+        "exists": true,
+        "shape": [
+          16,
+          5,
+          60,
+          104
+        ],
+        "dtype": "torch.float32",
+        "sha256": "5cb9d3af5c9c9812361d63dc65ffb4239d4d95935a69e971f5ba4e3a96f9edd2"
+      },
+      "e25_p0_final_latent": {
+        "path": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_5_intermediate_latent_probe/results/trajectories/sample_1024/final_latent.pt",
+        "exists": true,
+        "shape": [
+          1,
+          16,
+          5,
+          60,
+          104
+        ],
+        "dtype": "torch.float32",
+        "sha256": "f2e396e9eea9430df5dd58ea61a2d30774eae232be8a981f004b0371884f40a7"
+      },
+      "configs": {
+        "step1_full": {
+          "family": "step1_token_skip",
+          "selector": "full",
+          "mode": "full",
+          "skip_ratio": 0.0,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1024/step1_full/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1024/step1_full/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "bae183a9d19b3c6ae36554811266a67855bc523cbda5ae7c301c25e747373bc2",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "d6857e82b97f87dfe753b27f4b09cfb19a0c71c24d2dd6447139011316e1491b"
+        },
+        "oracle_l2__reuse_kv__skip30__start10": {
+          "family": "step1_token_skip",
+          "selector": "oracle_l2",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.3,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1024/oracle_l2__reuse_kv__skip30__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1024/oracle_l2__reuse_kv__skip30__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "59a32f02e4f8fe467587db445ecedfb1b443f2523db583e14eab2232946cb6bf",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "ba815a3f4f308295b0dd9b970b46cd7fe5c01cc21007a62e5837333f6c739151"
+        },
+        "oracle_l2__reuse_kv__skip50__start10": {
+          "family": "step1_token_skip",
+          "selector": "oracle_l2",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.5,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1024/oracle_l2__reuse_kv__skip50__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1024/oracle_l2__reuse_kv__skip50__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "d0833c5f1db55ef6ea86abb902a41a3289efd17ac4da2db9e82c7a537a4c6f1e",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "a6bd8b6e907aa439d3372f64b94f8530fe0ad400c7f70978ccff3313d14d21d0"
+        },
+        "random__reuse_kv__skip30__start10": {
+          "family": "step1_token_skip",
+          "selector": "random",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.3,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1024/random__reuse_kv__skip30__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1024/random__reuse_kv__skip30__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "e60cf86e54aeb217257d26efe29037cef3de916f784e5f8785a838ff7398f7ea",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "daa156b88b8f9ae1e3315eebf44291ef90c7d34518598515740be850e1da2b69"
+        },
+        "random__reuse_kv__skip50__start10": {
+          "family": "step1_token_skip",
+          "selector": "random",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.5,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1024/random__reuse_kv__skip50__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1024/random__reuse_kv__skip50__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "d650e0063b69f8b31475e814bd849b5eeabeda8d503c693d923d3d53f66d673b",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "acc27392fee01e91fc26b1399e0e339c64cbeefc04fbbef0be8e0cd90ef4d590"
+        },
+        "oracle_l2__active_only__skip30__start10": {
+          "family": "step1_token_skip",
+          "selector": "oracle_l2",
+          "mode": "active_only",
+          "skip_ratio": 0.3,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1024/oracle_l2__active_only__skip30__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1024/oracle_l2__active_only__skip30__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "d8211e33db2b15119f1149573eec5c9430373b6fef67ec60c6abad31484ec70e",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "f0819ea7c6ea7151e20bbf38123be050ca11bf708967a64d7b0f6c199adc6de2"
+        },
+        "e25_full": {
+          "family": "e25_step_skip",
+          "selector": "e25_full",
+          "mode": "step_full",
+          "effective_steps": 20,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_5_intermediate_latent_probe/results/trajectories/sample_1024/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1024/e25_full/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "f2e396e9eea9430df5dd58ea61a2d30774eae232be8a981f004b0371884f40a7",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "73caf27ef2e62f65beb9a5ef9799e3bdafc8312c5223667af6451060b01ada40"
+        },
+        "e25__S_delta__steps14": {
+          "family": "e25_step_skip",
+          "selector": "S_delta",
+          "mode": "step_skip",
+          "effective_steps": 14,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1024/e25__S_delta__steps14/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1024/e25__S_delta__steps14/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "17f25ad5b2d2e10081724845e396383b405a59b7f43e35363580ef0e3a84d623",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "6f7594f051fa1a5728e915191d85cb9a7fe8a23027d659750d882e457807bdc7"
+        },
+        "e25__S_regrid__steps14": {
+          "family": "e25_step_skip",
+          "selector": "S_regrid",
+          "mode": "step_regrid",
+          "effective_steps": 14,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1024/e25__S_regrid__steps14/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1024/e25__S_regrid__steps14/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "8bdacba648185dd46fde1519c7b75ab1fdbe3ad065a3fffa7965cd4b562fb8f4",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "fa223008ead2596662e5c8abcf387c499c12d45947532b225cccd602a9e38c22"
+        }
+      }
+    },
+    {
+      "sample": "sample_1025",
+      "prompt_group": "periodic_metronome",
+      "seed": 702,
+      "prompt": "A wooden metronome swings against a dark shelf, with the camera fixed.",
+      "historical_dataset_latent": {
+        "path": "/mnt/data_hdd/luoxiangyu/dit_pairs/exp_a_new48_20261107/sample_1025/final_latent.pt",
+        "exists": true,
+        "shape": [
+          16,
+          5,
+          60,
+          104
+        ],
+        "dtype": "torch.float32",
+        "sha256": "95081570e8811a090c22684a7971c8ac5c149e31b59e15419e6a246ec832fe51"
+      },
+      "e25_p0_final_latent": {
+        "path": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_5_intermediate_latent_probe/results/trajectories/sample_1025/final_latent.pt",
+        "exists": true,
+        "shape": [
+          1,
+          16,
+          5,
+          60,
+          104
+        ],
+        "dtype": "torch.float32",
+        "sha256": "dbd323ba662c04d8d12f693737d1b5571245106594cac7e11c2d92ad74245124"
+      },
+      "configs": {
+        "step1_full": {
+          "family": "step1_token_skip",
+          "selector": "full",
+          "mode": "full",
+          "skip_ratio": 0.0,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1025/step1_full/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1025/step1_full/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "06fa5e2f0dd37855e0249dca982420703db5752a244cc9eac44785f3a0e5811a",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "33cff4518971cad886594b1ff19bd6674c53772ad653b2fd78c17736a2726053"
+        },
+        "oracle_l2__reuse_kv__skip30__start10": {
+          "family": "step1_token_skip",
+          "selector": "oracle_l2",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.3,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1025/oracle_l2__reuse_kv__skip30__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1025/oracle_l2__reuse_kv__skip30__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "13452ada0a7b9790b47a565888d1ccfac22a9d6b8f81a909a1644a87e6c462ca",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "96fbb01d630b95f4d1e340c1cff7cfb9933b73ae3da2079dbcae749e921a3762"
+        },
+        "oracle_l2__reuse_kv__skip50__start10": {
+          "family": "step1_token_skip",
+          "selector": "oracle_l2",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.5,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1025/oracle_l2__reuse_kv__skip50__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1025/oracle_l2__reuse_kv__skip50__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "c10d4c2c4798ac90ac965f84e09c73d1611ebb8bffa53a4818b6f6d9c634e13b",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "87a9a85c443f855a4fa0d42456c021927dd323c1ac8622dbf7fe97cbf3003f77"
+        },
+        "random__reuse_kv__skip30__start10": {
+          "family": "step1_token_skip",
+          "selector": "random",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.3,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1025/random__reuse_kv__skip30__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1025/random__reuse_kv__skip30__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "8c60bd4a6a9123581d5310aa37f8251b15278350ab3c6e4ae7b66a12a0903325",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "f4dcbb5fe4cd18fb0a1354582c47b75a14a5b39a56faf9c4605f8b782cd8138a"
+        },
+        "random__reuse_kv__skip50__start10": {
+          "family": "step1_token_skip",
+          "selector": "random",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.5,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1025/random__reuse_kv__skip50__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1025/random__reuse_kv__skip50__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "1cc4c9a029e9f3bc0908fa1c1034f62b60ff124444d26c9d849c4b7fc9bd0a3c",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "1feb97f824511962afe864df0c3184858c5ccfd4686a36ef7b09081107ec5a58"
+        },
+        "oracle_l2__active_only__skip30__start10": {
+          "family": "step1_token_skip",
+          "selector": "oracle_l2",
+          "mode": "active_only",
+          "skip_ratio": 0.3,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1025/oracle_l2__active_only__skip30__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1025/oracle_l2__active_only__skip30__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "09b16cdfacac51f2e5c6586ea15bc5839b97a451c6cba72ab347ecf4bea7c9a9",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "d06a892f914dce79d09839d7e34b2ffcf7318423aeeb204649221e392a6fce0c"
+        }
+      }
+    },
+    {
+      "sample": "sample_1026",
+      "prompt_group": "periodic_metronome",
+      "seed": 703,
+      "prompt": "A wooden metronome swings against a dark shelf, with the camera fixed.",
+      "historical_dataset_latent": {
+        "path": "/mnt/data_hdd/luoxiangyu/dit_pairs/exp_a_new48_20261107/sample_1026/final_latent.pt",
+        "exists": true,
+        "shape": [
+          16,
+          5,
+          60,
+          104
+        ],
+        "dtype": "torch.float32",
+        "sha256": "daaa518c949e7b7b6b1aa03771ac4802edb51d2dcce61d4540bee33e8954c9db"
+      },
+      "e25_p0_final_latent": {
+        "path": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_5_intermediate_latent_probe/results/trajectories/sample_1026/final_latent.pt",
+        "exists": true,
+        "shape": [
+          1,
+          16,
+          5,
+          60,
+          104
+        ],
+        "dtype": "torch.float32",
+        "sha256": "0250b1b5cce3d6f72f49d62719736afba0f2b0932a46228085a85ef62be0d1fd"
+      },
+      "configs": {
+        "step1_full": {
+          "family": "step1_token_skip",
+          "selector": "full",
+          "mode": "full",
+          "skip_ratio": 0.0,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1026/step1_full/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1026/step1_full/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "139d92b32daa640cc05175b15fb750180b8cd5ab31e7c449a6d257a4fdb71cec",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "1b03dea7f262a0659221090ec8e0f12ae9e2af236105585559898b548a14f474"
+        },
+        "oracle_l2__reuse_kv__skip30__start10": {
+          "family": "step1_token_skip",
+          "selector": "oracle_l2",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.3,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1026/oracle_l2__reuse_kv__skip30__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1026/oracle_l2__reuse_kv__skip30__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "360cf5389dd4784e399288e0dcdd64e4c6db183a87b431a28dfcd25623f2a089",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "39efedee25f528fa75ac4af4a9e64dc3c6a238cca8a553f5c86ae876ff1672ae"
+        },
+        "oracle_l2__reuse_kv__skip50__start10": {
+          "family": "step1_token_skip",
+          "selector": "oracle_l2",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.5,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1026/oracle_l2__reuse_kv__skip50__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1026/oracle_l2__reuse_kv__skip50__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "82e7d685a20589e58807e51f14a691f0c3dd6138330eca6c66c8c99a540ec808",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "2ef52844db6f80f8c62845fbfa6e4b50ac6af026499558c3b7c2767271eaea12"
+        },
+        "random__reuse_kv__skip30__start10": {
+          "family": "step1_token_skip",
+          "selector": "random",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.3,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1026/random__reuse_kv__skip30__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1026/random__reuse_kv__skip30__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "3433f58989e313d73a131119aa7a02d7466d234b852371454b2b696c5d6619f1",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "236ac549d116299b06c22bc8840a53f5ff39b05d31b42551cf39003f4887cefe"
+        },
+        "random__reuse_kv__skip50__start10": {
+          "family": "step1_token_skip",
+          "selector": "random",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.5,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1026/random__reuse_kv__skip50__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1026/random__reuse_kv__skip50__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "8a3e7fb730746f817823be25ace59cbadfbf89262dc4a26177d3706ae09d806e",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "4f2a329b3b9c345fe72866102a7f0b072b4b4ee37c714a67502671283844f9f2"
+        },
+        "oracle_l2__active_only__skip30__start10": {
+          "family": "step1_token_skip",
+          "selector": "oracle_l2",
+          "mode": "active_only",
+          "skip_ratio": 0.3,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1026/oracle_l2__active_only__skip30__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1026/oracle_l2__active_only__skip30__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "ac4319082ed0b93f5d70ef5ec0457dffd28d7992d03b44df017f004860c60685",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "dfcc5e48414b74a13ce45b867ebbaf0aec52dc12438c398fd7797e18b2715fe8"
+        }
+      }
+    },
+    {
+      "sample": "sample_1027",
+      "prompt_group": "periodic_metronome",
+      "seed": 704,
+      "prompt": "A wooden metronome swings against a dark shelf, with the camera fixed.",
+      "historical_dataset_latent": {
+        "path": "/mnt/data_hdd/luoxiangyu/dit_pairs/exp_a_new48_20261107/sample_1027/final_latent.pt",
+        "exists": true,
+        "shape": [
+          16,
+          5,
+          60,
+          104
+        ],
+        "dtype": "torch.float32",
+        "sha256": "dc0058d57b223aa893a71c176971b4bd238c8f2a54ff372016b502392e64f51c"
+      },
+      "e25_p0_final_latent": {
+        "path": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_5_intermediate_latent_probe/results/trajectories/sample_1027/final_latent.pt",
+        "exists": true,
+        "shape": [
+          1,
+          16,
+          5,
+          60,
+          104
+        ],
+        "dtype": "torch.float32",
+        "sha256": "465a6a78cec5bb70130dee149a4ab8f59d50750fbaa66162f7a99c19f5534ecb"
+      },
+      "configs": {
+        "step1_full": {
+          "family": "step1_token_skip",
+          "selector": "full",
+          "mode": "full",
+          "skip_ratio": 0.0,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1027/step1_full/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1027/step1_full/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "ea006d1c0201354806290086a4f552c994e16938665c7a1598d4236a3277b75c",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "f803ccad077a0719654fd432905aa5991b35104580818785638f57fcdcdc4c65"
+        },
+        "oracle_l2__reuse_kv__skip30__start10": {
+          "family": "step1_token_skip",
+          "selector": "oracle_l2",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.3,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1027/oracle_l2__reuse_kv__skip30__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1027/oracle_l2__reuse_kv__skip30__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "61f1e6844ca8e74ce641c54d0e5325452d030dc82e9e6bedf8b1618469befea9",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "f60e6fe2edeb1bfb77ece922f70d55cad89744ec11893ed0b7b58988d4aebee8"
+        },
+        "oracle_l2__reuse_kv__skip50__start10": {
+          "family": "step1_token_skip",
+          "selector": "oracle_l2",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.5,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1027/oracle_l2__reuse_kv__skip50__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1027/oracle_l2__reuse_kv__skip50__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "16dd6c1c562aaa57205c8fba198d97d3b8b29870efb2a09d8e60ea0ec98b17e0",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "f8f7d853f81dddbc93989885de61152775098cb962c9cf2003358781af21b600"
+        },
+        "random__reuse_kv__skip30__start10": {
+          "family": "step1_token_skip",
+          "selector": "random",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.3,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1027/random__reuse_kv__skip30__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1027/random__reuse_kv__skip30__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "a0bebc0b70aec39ca38a16e4210b865c8bc53fd217cc215a6a26929202ba89be",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "091a88806660de94a5c2e2a85ea5504ce16ae3fdbceab9a4320dbe2a0c6e2c0a"
+        },
+        "random__reuse_kv__skip50__start10": {
+          "family": "step1_token_skip",
+          "selector": "random",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.5,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1027/random__reuse_kv__skip50__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1027/random__reuse_kv__skip50__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "bdb822265471b3d8c045e27ec83d04d1f31927bf3b58febde38543ca06be37a6",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "ed04f0e47c395afb0c3c25b8c09630924173a8ada9a40e6c2b7b58c351ce18c4"
+        },
+        "oracle_l2__active_only__skip30__start10": {
+          "family": "step1_token_skip",
+          "selector": "oracle_l2",
+          "mode": "active_only",
+          "skip_ratio": 0.3,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1027/oracle_l2__active_only__skip30__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1027/oracle_l2__active_only__skip30__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "0fc708d7c13b420c50cf20a56c301958c19919d7059a7399d1fd82b625b4e497",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "9135858e1a69a309fe036939daf06ccf659dfbf6d8714d4a1dc985c6a3bcf216"
+        }
+      }
+    },
+    {
+      "sample": "sample_1028",
+      "prompt_group": "occlusion_skater",
+      "seed": 701,
+      "prompt": "A skater passes behind a stone column and reappears, filmed from the side.",
+      "historical_dataset_latent": {
+        "path": "/mnt/data_hdd/luoxiangyu/dit_pairs/exp_a_new48_20261107/sample_1028/final_latent.pt",
+        "exists": true,
+        "shape": [
+          16,
+          5,
+          60,
+          104
+        ],
+        "dtype": "torch.float32",
+        "sha256": "392056c401984b181c4960ca6b3b8937521ff47c6fabf38ef012508c3c0371af"
+      },
+      "e25_p0_final_latent": {
+        "path": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_5_intermediate_latent_probe/results/trajectories/sample_1028/final_latent.pt",
+        "exists": true,
+        "shape": [
+          1,
+          16,
+          5,
+          60,
+          104
+        ],
+        "dtype": "torch.float32",
+        "sha256": "04efe9b69ad88bcc5a905cb64240b0e3488e0d2c1f602d94647e7b9dca268255"
+      },
+      "configs": {
+        "step1_full": {
+          "family": "step1_token_skip",
+          "selector": "full",
+          "mode": "full",
+          "skip_ratio": 0.0,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1028/step1_full/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1028/step1_full/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "3e3f6b960881966f6be3e386eef56de80c8828bbeefa77b70daa18ca6288c8e6",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "9b18c70358491e4dba8c75d184777a9aa992bc697b0c5bbaa706b249c7534b80"
+        },
+        "oracle_l2__reuse_kv__skip30__start10": {
+          "family": "step1_token_skip",
+          "selector": "oracle_l2",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.3,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1028/oracle_l2__reuse_kv__skip30__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1028/oracle_l2__reuse_kv__skip30__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "5a878c4b6d4e43e95b715cb070fc220cb02878eec22f689e3e0e9be33778e2d6",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "5fa228d6b74fe32a255c0f3acab218d5aa510400f3796a6af75c1311d14a6485"
+        },
+        "oracle_l2__reuse_kv__skip50__start10": {
+          "family": "step1_token_skip",
+          "selector": "oracle_l2",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.5,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1028/oracle_l2__reuse_kv__skip50__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1028/oracle_l2__reuse_kv__skip50__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "7c263085c512a51f60ed1ffcbc952b1d282d66ceef3fea4cec6dd02a2a5e72cd",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "1b96e3c7cf88d564e8eb4729eb469f3d692b6b4e238e84a780a4a6b17b5bbb90"
+        },
+        "random__reuse_kv__skip30__start10": {
+          "family": "step1_token_skip",
+          "selector": "random",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.3,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1028/random__reuse_kv__skip30__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1028/random__reuse_kv__skip30__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "2669cffec96e71b89d00906be59b60027b54078cc1020b788531969163440d34",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "a6269f4ff6ce0bab3783023e30c8ebe3fcd28e995af1c5dd721e1797859ec57e"
+        },
+        "random__reuse_kv__skip50__start10": {
+          "family": "step1_token_skip",
+          "selector": "random",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.5,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1028/random__reuse_kv__skip50__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1028/random__reuse_kv__skip50__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "ae15a142d44d84595c819f12f4301c1f62d0418ad6227b3c4c1237c78f5dfbd0",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "d0f28441fcb7da2cc069eb1db22621fa9717ede27c8066492aa1c67859ce83bc"
+        },
+        "oracle_l2__active_only__skip30__start10": {
+          "family": "step1_token_skip",
+          "selector": "oracle_l2",
+          "mode": "active_only",
+          "skip_ratio": 0.3,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1028/oracle_l2__active_only__skip30__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1028/oracle_l2__active_only__skip30__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "88406ab5a6f350d82b44e41a931897667a68b54a430843638db5e1a72dd6e7e1",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "64c2d0e6a5285e3547a376152bc782afaee1d7482b911f8da3bd7749e87c46bd"
+        },
+        "e25_full": {
+          "family": "e25_step_skip",
+          "selector": "e25_full",
+          "mode": "step_full",
+          "effective_steps": 20,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_5_intermediate_latent_probe/results/trajectories/sample_1028/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1028/e25_full/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "04efe9b69ad88bcc5a905cb64240b0e3488e0d2c1f602d94647e7b9dca268255",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "8504994bc981043995610f663f191391fb7145c412c88afce6e4080a37a3684b"
+        },
+        "e25__S_delta__steps14": {
+          "family": "e25_step_skip",
+          "selector": "S_delta",
+          "mode": "step_skip",
+          "effective_steps": 14,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1028/e25__S_delta__steps14/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1028/e25__S_delta__steps14/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "7cd3168b09d49f06303a398bfb14c3a025033d2fbceaf6317fce52b36ad6c9c1",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "3c524a7a6658ec2795e6018e018055d771f0939908ce74735c2310fde116a350"
+        },
+        "e25__S_regrid__steps14": {
+          "family": "e25_step_skip",
+          "selector": "S_regrid",
+          "mode": "step_regrid",
+          "effective_steps": 14,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1028/e25__S_regrid__steps14/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1028/e25__S_regrid__steps14/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "8c472b05660beb741eea330c5f54ccceb9a80b6e4f87d1423e8425058431189c",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "519774251286820457b3b74e2530cee4d4587f18ba9d5b29841b712da173ba78"
+        }
+      }
+    },
+    {
+      "sample": "sample_1029",
+      "prompt_group": "occlusion_skater",
+      "seed": 702,
+      "prompt": "A skater passes behind a stone column and reappears, filmed from the side.",
+      "historical_dataset_latent": {
+        "path": "/mnt/data_hdd/luoxiangyu/dit_pairs/exp_a_new48_20261107/sample_1029/final_latent.pt",
+        "exists": true,
+        "shape": [
+          16,
+          5,
+          60,
+          104
+        ],
+        "dtype": "torch.float32",
+        "sha256": "7266777b1bcb8821a33579b07abcf7c42e3852eafb5b347f8be14fe960f4aa1d"
+      },
+      "e25_p0_final_latent": {
+        "path": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_5_intermediate_latent_probe/results/trajectories/sample_1029/final_latent.pt",
+        "exists": true,
+        "shape": [
+          1,
+          16,
+          5,
+          60,
+          104
+        ],
+        "dtype": "torch.float32",
+        "sha256": "c6a0fd7883b3111e59c7a111818ff9031873702ac74d015a39878a03d4f5ef72"
+      },
+      "configs": {
+        "step1_full": {
+          "family": "step1_token_skip",
+          "selector": "full",
+          "mode": "full",
+          "skip_ratio": 0.0,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1029/step1_full/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1029/step1_full/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "1ebd8a3fae6264084f10edd4cdc69c65dbd1619f61ded04c84d87e27355ac508",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "f38983540a308d2e13fe61513276000ea022889782558d7482b542cdda51273a"
+        },
+        "oracle_l2__reuse_kv__skip30__start10": {
+          "family": "step1_token_skip",
+          "selector": "oracle_l2",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.3,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1029/oracle_l2__reuse_kv__skip30__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1029/oracle_l2__reuse_kv__skip30__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "00cd90df44a72c84d48e3f9567654e8d6b417f7ca4e1867fe61cfc82a67129b5",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "4260d53435b04a14a970882f6c49c9e7f74d0c1be5b06db4c5cf779b5d41a95f"
+        },
+        "oracle_l2__reuse_kv__skip50__start10": {
+          "family": "step1_token_skip",
+          "selector": "oracle_l2",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.5,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1029/oracle_l2__reuse_kv__skip50__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1029/oracle_l2__reuse_kv__skip50__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "262deee0589b9aacc22287da89154de63d29aba7a64d9dcfb643940f5d2b3074",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "3fb12e457ae4edf33f14a43de8e39a50f5370ebc75869b6e61b59608cf45a685"
+        },
+        "random__reuse_kv__skip30__start10": {
+          "family": "step1_token_skip",
+          "selector": "random",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.3,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1029/random__reuse_kv__skip30__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1029/random__reuse_kv__skip30__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "9ed4ab25d66d39c88ad443b0637270aaa885b9d4dd9469f82741c0c1cf87eb46",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "4f83afa28ab5a9303a13cb97ddcbb22a03769f47b1871babf464a9b9ffd99870"
+        },
+        "random__reuse_kv__skip50__start10": {
+          "family": "step1_token_skip",
+          "selector": "random",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.5,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1029/random__reuse_kv__skip50__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1029/random__reuse_kv__skip50__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "f6c4eade931c230db09bbd723ef9905db08c8661b978807e219884361c72bb09",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "b5353de502a36723ae3fabb8147f4b9aa5ea776e47a3869067b1d6aec93d65e6"
+        },
+        "oracle_l2__active_only__skip30__start10": {
+          "family": "step1_token_skip",
+          "selector": "oracle_l2",
+          "mode": "active_only",
+          "skip_ratio": 0.3,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1029/oracle_l2__active_only__skip30__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1029/oracle_l2__active_only__skip30__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "befcf87b13052093b74d46d5258116b5e8b8a861cc1a7d77edd72a0773ee1313",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "a357e4eb6c9afd9a17a4bdf0f8443c4577a3d7aa4f041964ad343b46eaed87fd"
+        }
+      }
+    },
+    {
+      "sample": "sample_1030",
+      "prompt_group": "occlusion_skater",
+      "seed": 703,
+      "prompt": "A skater passes behind a stone column and reappears, filmed from the side.",
+      "historical_dataset_latent": {
+        "path": "/mnt/data_hdd/luoxiangyu/dit_pairs/exp_a_new48_20261107/sample_1030/final_latent.pt",
+        "exists": true,
+        "shape": [
+          16,
+          5,
+          60,
+          104
+        ],
+        "dtype": "torch.float32",
+        "sha256": "e7b61bc9ca88d568458b19d2f3b130fac1508eb9a616845c6ab2890c21cc4551"
+      },
+      "e25_p0_final_latent": {
+        "path": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_5_intermediate_latent_probe/results/trajectories/sample_1030/final_latent.pt",
+        "exists": true,
+        "shape": [
+          1,
+          16,
+          5,
+          60,
+          104
+        ],
+        "dtype": "torch.float32",
+        "sha256": "9b9ff88ce65a016852bd8a21aa6b19e7687ab02ed328e57b52dace1e1b71c7ad"
+      },
+      "configs": {
+        "step1_full": {
+          "family": "step1_token_skip",
+          "selector": "full",
+          "mode": "full",
+          "skip_ratio": 0.0,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1030/step1_full/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1030/step1_full/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "94ea2f5a19ca54ded4e82d1e05cec0aac304c51ffbce446edadb48dcc9b8e4b7",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "031591c0282dd6e78031b11a57008316d38de6615f57432e0b24a854edf660eb"
+        },
+        "oracle_l2__reuse_kv__skip30__start10": {
+          "family": "step1_token_skip",
+          "selector": "oracle_l2",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.3,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1030/oracle_l2__reuse_kv__skip30__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1030/oracle_l2__reuse_kv__skip30__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "a86b86d66c05f3729e661d3d5f74f203b070c64ebc83b52ccf1d9feadc9021a9",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "4d14064028300195e56a5a36c5cdf24a5d2e1fb2185793df1cd0c419bfbe6673"
+        },
+        "oracle_l2__reuse_kv__skip50__start10": {
+          "family": "step1_token_skip",
+          "selector": "oracle_l2",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.5,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1030/oracle_l2__reuse_kv__skip50__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1030/oracle_l2__reuse_kv__skip50__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "3e7832713ea2b3cb6dc5660c91f66137d2c9d15b3a4e3bcd44bc2a6da0dbe047",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "dd2552fde4934355132347738055dd519abdcd115bd9699b70daaf47b274034a"
+        },
+        "random__reuse_kv__skip30__start10": {
+          "family": "step1_token_skip",
+          "selector": "random",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.3,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1030/random__reuse_kv__skip30__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1030/random__reuse_kv__skip30__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "d002587b40b60f2876a0450726ff6c7e4a5db11719054e7389c17b2b7af9e0c7",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "bbd4b123d970cf7caac1d4d10d6c3d714b63d913465789e9467ed6bb38077e59"
+        },
+        "random__reuse_kv__skip50__start10": {
+          "family": "step1_token_skip",
+          "selector": "random",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.5,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1030/random__reuse_kv__skip50__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1030/random__reuse_kv__skip50__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "4c77dc7aa7e832bb2c8d7a1f87a29d4896f3399f88e325c5d0137cd6048d333d",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "891a337a411ffe96b8d91641f632fca943798ac5ee8ed76b006c1c3e13f460fe"
+        },
+        "oracle_l2__active_only__skip30__start10": {
+          "family": "step1_token_skip",
+          "selector": "oracle_l2",
+          "mode": "active_only",
+          "skip_ratio": 0.3,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1030/oracle_l2__active_only__skip30__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1030/oracle_l2__active_only__skip30__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "9d14be114f3c332db62f1299216bb5e3ad77014ca2832b4b7e3a6b4bfe971437",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "99525adf7029f3dbc246350acee05725a6935247513c82dc7edb03f0ffe7c85e"
+        }
+      }
+    },
+    {
+      "sample": "sample_1031",
+      "prompt_group": "occlusion_skater",
+      "seed": 704,
+      "prompt": "A skater passes behind a stone column and reappears, filmed from the side.",
+      "historical_dataset_latent": {
+        "path": "/mnt/data_hdd/luoxiangyu/dit_pairs/exp_a_new48_20261107/sample_1031/final_latent.pt",
+        "exists": true,
+        "shape": [
+          16,
+          5,
+          60,
+          104
+        ],
+        "dtype": "torch.float32",
+        "sha256": "cb2389c01fd7c83bdb1d83b9c04676ab06f08724a21d3ce3543754ded0ef7588"
+      },
+      "e25_p0_final_latent": {
+        "path": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_5_intermediate_latent_probe/results/trajectories/sample_1031/final_latent.pt",
+        "exists": true,
+        "shape": [
+          1,
+          16,
+          5,
+          60,
+          104
+        ],
+        "dtype": "torch.float32",
+        "sha256": "03149f760bfde7cd59ae757366ea868500c3ff411fc6c8a7ea2642d3b42184bd"
+      },
+      "configs": {
+        "step1_full": {
+          "family": "step1_token_skip",
+          "selector": "full",
+          "mode": "full",
+          "skip_ratio": 0.0,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1031/step1_full/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1031/step1_full/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "6648cec791524e8baccb64a6c70d99b89bd4f21b3e568c7db9f1e9933da45b71",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "c99cba67b5fba5346e3e09f74e29fa40b02931b1049c7c8d3266d6ef5407d085"
+        },
+        "oracle_l2__reuse_kv__skip30__start10": {
+          "family": "step1_token_skip",
+          "selector": "oracle_l2",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.3,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1031/oracle_l2__reuse_kv__skip30__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1031/oracle_l2__reuse_kv__skip30__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "afdbae60e080603d1202c667185af9fdad9792e49a108e7baf41fa1112bf7218",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "5f004f16495ff0cb538dec2caef72f254f49a845b8f275b8700652b8802469b1"
+        },
+        "oracle_l2__reuse_kv__skip50__start10": {
+          "family": "step1_token_skip",
+          "selector": "oracle_l2",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.5,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1031/oracle_l2__reuse_kv__skip50__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1031/oracle_l2__reuse_kv__skip50__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "39e9b0a1b019a8db6a6f3849a1fabd0ffdf525a12460c343193b5d9026b09465",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "fc39ea136795e2d0d912a80cfb31bb1d02e0a0187ac0d40d0bcf269aa336b044"
+        },
+        "random__reuse_kv__skip30__start10": {
+          "family": "step1_token_skip",
+          "selector": "random",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.3,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1031/random__reuse_kv__skip30__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1031/random__reuse_kv__skip30__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "801ee6c7b0d053ec86c9ba56c5cca5b3a82e9b1ea8557b612c522088e7facb00",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "523cf38c1052116464b6efa0e6b725333a2840af2491a34f481b0652b7e58687"
+        },
+        "random__reuse_kv__skip50__start10": {
+          "family": "step1_token_skip",
+          "selector": "random",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.5,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1031/random__reuse_kv__skip50__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1031/random__reuse_kv__skip50__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "15ecdd69ccac389a41e30b18714d0244f8c0f055486402ddde3d151483746bb0",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "26180ab7832186209a7ea89e2d3502af921ab5e3766760f118fc818c10a7a52e"
+        },
+        "oracle_l2__active_only__skip30__start10": {
+          "family": "step1_token_skip",
+          "selector": "oracle_l2",
+          "mode": "active_only",
+          "skip_ratio": 0.3,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1031/oracle_l2__active_only__skip30__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1031/oracle_l2__active_only__skip30__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "913fefcc2b5dd94b9895b799f2bf7e11522d78c1423c521972c5697975aa60fd",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "708aa514fc0559d9240a3a712e88a208931b6d655c95b02c401b59df566e5734"
+        }
+      }
+    },
+    {
+      "sample": "sample_1032",
+      "prompt_group": "pan_market_stalls",
+      "seed": 701,
+      "prompt": "A slow leftward pan shows rows of brightly colored market stalls.",
+      "historical_dataset_latent": {
+        "path": "/mnt/data_hdd/luoxiangyu/dit_pairs/exp_a_new48_20261107/sample_1032/final_latent.pt",
+        "exists": true,
+        "shape": [
+          16,
+          5,
+          60,
+          104
+        ],
+        "dtype": "torch.float32",
+        "sha256": "52724adb2ef40acb4e904286e40f5e1a8c22a852af6776de30b9401942e9fa2d"
+      },
+      "e25_p0_final_latent": {
+        "path": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_5_intermediate_latent_probe/results/trajectories/sample_1032/final_latent.pt",
+        "exists": true,
+        "shape": [
+          1,
+          16,
+          5,
+          60,
+          104
+        ],
+        "dtype": "torch.float32",
+        "sha256": "919cc73f3ae78188a9931018b20211815e2d8b7c1b00538fe3f18fc7ca7c3693"
+      },
+      "configs": {
+        "step1_full": {
+          "family": "step1_token_skip",
+          "selector": "full",
+          "mode": "full",
+          "skip_ratio": 0.0,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1032/step1_full/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1032/step1_full/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "5e3973705895a276955c4c7e262410a4f1827c54ef77960d12192c1c241bb75c",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "e1fc0fc7559367b22afff16ad64399ea59e112692afc4827f28ca8fb6189d2b4"
+        },
+        "oracle_l2__reuse_kv__skip30__start10": {
+          "family": "step1_token_skip",
+          "selector": "oracle_l2",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.3,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1032/oracle_l2__reuse_kv__skip30__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1032/oracle_l2__reuse_kv__skip30__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "1372252448b08d629f6b638ae9db705c3adec7860f1136a873d597e7ba8993b1",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "ac3c002969222f5122afd777329e092d89f0d8f569e60d4d32f9540d01d46ed5"
+        },
+        "oracle_l2__reuse_kv__skip50__start10": {
+          "family": "step1_token_skip",
+          "selector": "oracle_l2",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.5,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1032/oracle_l2__reuse_kv__skip50__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1032/oracle_l2__reuse_kv__skip50__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "591675bb7dd109796398450b01ef399f628569f00a44fb0a8527f29ce8243d86",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "423adb204e3c16b304a25498a92ee5b7e5264869d6a93d2ba5a4dfac1509b405"
+        },
+        "random__reuse_kv__skip30__start10": {
+          "family": "step1_token_skip",
+          "selector": "random",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.3,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1032/random__reuse_kv__skip30__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1032/random__reuse_kv__skip30__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "95af247fa446d4525c1e5682a467b0f1a1711889ed92949a80bf9fbf9ce9a735",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "d63ac505017ce4f72f2716f1bf6713aca14ef3af8620d831f54b1eaeb37880c3"
+        },
+        "random__reuse_kv__skip50__start10": {
+          "family": "step1_token_skip",
+          "selector": "random",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.5,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1032/random__reuse_kv__skip50__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1032/random__reuse_kv__skip50__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "2d47f1dd7954e26049a367315ce8bf807929da5c409a2e7e233c7020dc446505",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "fa4139f2f910a9c9a24853a1707f56599ab1a858e1b265cae7f21e099f14394e"
+        },
+        "oracle_l2__active_only__skip30__start10": {
+          "family": "step1_token_skip",
+          "selector": "oracle_l2",
+          "mode": "active_only",
+          "skip_ratio": 0.3,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1032/oracle_l2__active_only__skip30__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1032/oracle_l2__active_only__skip30__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "928bdf1aed6f738400bdc4b17d0acc20e38600e8c1f88d269b32dbf55ece8257",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "9260bca1f9600ae375f7dc414edda4ac287e8a0789bc11e3e23f8759309ea396"
+        },
+        "e25_full": {
+          "family": "e25_step_skip",
+          "selector": "e25_full",
+          "mode": "step_full",
+          "effective_steps": 20,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_5_intermediate_latent_probe/results/trajectories/sample_1032/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1032/e25_full/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "919cc73f3ae78188a9931018b20211815e2d8b7c1b00538fe3f18fc7ca7c3693",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "a8b72f0dc2cc496ad18b0ed1ab8049aef84d01cd515ff7c2d0cec6a7e5661d21"
+        },
+        "e25__S_delta__steps14": {
+          "family": "e25_step_skip",
+          "selector": "S_delta",
+          "mode": "step_skip",
+          "effective_steps": 14,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1032/e25__S_delta__steps14/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1032/e25__S_delta__steps14/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "9030bc019db133e611ce0a5add4dc7b05a660a1f43f645cec14a757740350387",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "32787c0141850a0688e8d5bda08b7d4031686c75bf79bd5ea0ab8053b8c35b3e"
+        },
+        "e25__S_regrid__steps14": {
+          "family": "e25_step_skip",
+          "selector": "S_regrid",
+          "mode": "step_regrid",
+          "effective_steps": 14,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1032/e25__S_regrid__steps14/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1032/e25__S_regrid__steps14/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "9125cf7fb4c813e7e67d68e0aa6a591c85c42f10e3507befe8a00e5008d0e24f",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "32ca987dcab79dd3703e03bbc35895a6a902f8873b1fd756b5b26cf00fdd4907"
+        }
+      }
+    },
+    {
+      "sample": "sample_1033",
+      "prompt_group": "pan_market_stalls",
+      "seed": 702,
+      "prompt": "A slow leftward pan shows rows of brightly colored market stalls.",
+      "historical_dataset_latent": {
+        "path": "/mnt/data_hdd/luoxiangyu/dit_pairs/exp_a_new48_20261107/sample_1033/final_latent.pt",
+        "exists": true,
+        "shape": [
+          16,
+          5,
+          60,
+          104
+        ],
+        "dtype": "torch.float32",
+        "sha256": "8cf9948c3f01fd842d00041c53707eaae23bb97853c1157434bc69ad52bdab5b"
+      },
+      "e25_p0_final_latent": {
+        "path": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_5_intermediate_latent_probe/results/trajectories/sample_1033/final_latent.pt",
+        "exists": true,
+        "shape": [
+          1,
+          16,
+          5,
+          60,
+          104
+        ],
+        "dtype": "torch.float32",
+        "sha256": "3fdb68114e0379d9475a3c2714d5870223df591355e281074e2fe8e9fc7c2b27"
+      },
+      "configs": {
+        "step1_full": {
+          "family": "step1_token_skip",
+          "selector": "full",
+          "mode": "full",
+          "skip_ratio": 0.0,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1033/step1_full/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1033/step1_full/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "e6c107843c3c6e272dca5bcf68d4084945535184e894dd322d63db64a10ab3dd",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "f862099e0801de2c689d017e1c7b7c2e99d8beccda7f59d812108805bea4e89b"
+        },
+        "oracle_l2__reuse_kv__skip30__start10": {
+          "family": "step1_token_skip",
+          "selector": "oracle_l2",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.3,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1033/oracle_l2__reuse_kv__skip30__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1033/oracle_l2__reuse_kv__skip30__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "9dea3032b694fb48ba7b75135bf52dd343d4542c6f7d33c4f56f129be139aff7",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "53b777e9fc4f15c6169b3312178d9e5757238491e379176be6951702b1c278db"
+        },
+        "oracle_l2__reuse_kv__skip50__start10": {
+          "family": "step1_token_skip",
+          "selector": "oracle_l2",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.5,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1033/oracle_l2__reuse_kv__skip50__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1033/oracle_l2__reuse_kv__skip50__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "6d82ad2355a0227243a14519c341967e388b049132bc3f745167fcbeec54d1ae",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "65c7694322543a6f8345c3afeddc90655c8b9aa01b0fcad94b36127f1b0aab4f"
+        },
+        "random__reuse_kv__skip30__start10": {
+          "family": "step1_token_skip",
+          "selector": "random",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.3,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1033/random__reuse_kv__skip30__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1033/random__reuse_kv__skip30__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "6c4e474a5aade95e0172a46b43540e0b9aca19ff96069e2e4d7f7039985b3705",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "c953e207af6a4d382c7a963fd2a29ba8bdc0c9b0ab8efb590bec50cffa561070"
+        },
+        "random__reuse_kv__skip50__start10": {
+          "family": "step1_token_skip",
+          "selector": "random",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.5,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1033/random__reuse_kv__skip50__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1033/random__reuse_kv__skip50__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "3d9d7b88cb518e6792a6c57400481b1ba2c269e26657afe0b095b789e25bf5f3",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "029cacaec3d4c602e07c3bb8010b90bb063493702cfdca99c18fd2d12dbf18b6"
+        },
+        "oracle_l2__active_only__skip30__start10": {
+          "family": "step1_token_skip",
+          "selector": "oracle_l2",
+          "mode": "active_only",
+          "skip_ratio": 0.3,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1033/oracle_l2__active_only__skip30__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1033/oracle_l2__active_only__skip30__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "3c9e617f7e24bb0c29c77f9f634382b798f3f557542f45fde8224d019beedba8",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "5e7f1e2ab843a270f2594da444e5fef310547fb144ca3f196cf440ac59e119eb"
+        }
+      }
+    },
+    {
+      "sample": "sample_1034",
+      "prompt_group": "pan_market_stalls",
+      "seed": 703,
+      "prompt": "A slow leftward pan shows rows of brightly colored market stalls.",
+      "historical_dataset_latent": {
+        "path": "/mnt/data_hdd/luoxiangyu/dit_pairs/exp_a_new48_20261107/sample_1034/final_latent.pt",
+        "exists": true,
+        "shape": [
+          16,
+          5,
+          60,
+          104
+        ],
+        "dtype": "torch.float32",
+        "sha256": "70a7677a6f33335906676bd163723688d51a84233119cd122f298bbbdfc972a5"
+      },
+      "e25_p0_final_latent": {
+        "path": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_5_intermediate_latent_probe/results/trajectories/sample_1034/final_latent.pt",
+        "exists": true,
+        "shape": [
+          1,
+          16,
+          5,
+          60,
+          104
+        ],
+        "dtype": "torch.float32",
+        "sha256": "cd509cdc0aee46842e81c17c3992378bd79cf85e87003689db51958da2ee4b70"
+      },
+      "configs": {
+        "step1_full": {
+          "family": "step1_token_skip",
+          "selector": "full",
+          "mode": "full",
+          "skip_ratio": 0.0,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1034/step1_full/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1034/step1_full/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "b74df03fb0d6bdb52df7f6d3e3a8b9008c556ea2e85d81ebf0bfffc735b03dd0",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "86169056f9b796311d3243ebadce60538aff8982a6980e99e3135659e0171aad"
+        },
+        "oracle_l2__reuse_kv__skip30__start10": {
+          "family": "step1_token_skip",
+          "selector": "oracle_l2",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.3,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1034/oracle_l2__reuse_kv__skip30__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1034/oracle_l2__reuse_kv__skip30__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "6c20823be3ad612b82f9db11a3bd9c0abb2e261287b8a511e0c4c6b5a9464467",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "c500cec01d4ee354b3c82f0f8592a3ccb799af842552d58d0c91e43d9135ae83"
+        },
+        "oracle_l2__reuse_kv__skip50__start10": {
+          "family": "step1_token_skip",
+          "selector": "oracle_l2",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.5,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1034/oracle_l2__reuse_kv__skip50__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1034/oracle_l2__reuse_kv__skip50__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "df0eed2a5fa7919ae63f7650ea059dbf85b575a86fd6e4dbe39b7841fa463b4a",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "1d613c96e762c89d6c74866475630a43afabe146233d660bfb0bb387a66d891d"
+        },
+        "random__reuse_kv__skip30__start10": {
+          "family": "step1_token_skip",
+          "selector": "random",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.3,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1034/random__reuse_kv__skip30__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1034/random__reuse_kv__skip30__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "d5f1f209894cd4d919ea744a041b4252ffa5408f763397ee3d54744e51e1b2f6",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "657cb3078558d1a4390aff4fe6c4aa20d326a837ba1223ce45a834306d5b12b7"
+        },
+        "random__reuse_kv__skip50__start10": {
+          "family": "step1_token_skip",
+          "selector": "random",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.5,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1034/random__reuse_kv__skip50__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1034/random__reuse_kv__skip50__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "c67a1dbbd94d9987d67c2a4d7c1c82695b49fc456f03bebf7d3007af152614fe",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "d54bc8bb7afb34c6418a01daa4e5b4a662107d0fc2f063685ad78008a1578f7e"
+        },
+        "oracle_l2__active_only__skip30__start10": {
+          "family": "step1_token_skip",
+          "selector": "oracle_l2",
+          "mode": "active_only",
+          "skip_ratio": 0.3,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1034/oracle_l2__active_only__skip30__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1034/oracle_l2__active_only__skip30__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "ca97289513a68f10dcc8b9e94cb6dbeabd3b8d7915679dedd8baf8fd2a7329e1",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "045b8627358cb6bf42fc91b7baff72671cd43b3d48815a5a1b36717f980ec21c"
+        }
+      }
+    },
+    {
+      "sample": "sample_1035",
+      "prompt_group": "pan_market_stalls",
+      "seed": 704,
+      "prompt": "A slow leftward pan shows rows of brightly colored market stalls.",
+      "historical_dataset_latent": {
+        "path": "/mnt/data_hdd/luoxiangyu/dit_pairs/exp_a_new48_20261107/sample_1035/final_latent.pt",
+        "exists": true,
+        "shape": [
+          16,
+          5,
+          60,
+          104
+        ],
+        "dtype": "torch.float32",
+        "sha256": "6ee7cdc02e0a3f5fd922ba5d36c899d56b149bd7348b926e01ec4d272c9e8ce2"
+      },
+      "e25_p0_final_latent": {
+        "path": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_5_intermediate_latent_probe/results/trajectories/sample_1035/final_latent.pt",
+        "exists": true,
+        "shape": [
+          1,
+          16,
+          5,
+          60,
+          104
+        ],
+        "dtype": "torch.float32",
+        "sha256": "2eb9f566bec30aa289f7e997deeeeccc9c1e380f76bbd4a8e82fa27bedc2c725"
+      },
+      "configs": {
+        "step1_full": {
+          "family": "step1_token_skip",
+          "selector": "full",
+          "mode": "full",
+          "skip_ratio": 0.0,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1035/step1_full/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1035/step1_full/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "38d69ae04f0b3247f28b4929a245a1503832207b23f326ce60e2d3593a021bc1",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "7f131b46cff6d9bdfa30f0dc5bb0f08fc0b79933c3d9ba6b58662b205491a6ad"
+        },
+        "oracle_l2__reuse_kv__skip30__start10": {
+          "family": "step1_token_skip",
+          "selector": "oracle_l2",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.3,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1035/oracle_l2__reuse_kv__skip30__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1035/oracle_l2__reuse_kv__skip30__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "1c148940eda97581bad0230ec1abbed9ca880b548bfc31c91c9f51222e77bdaa",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "f003900da14293db6a15e9ee81919892c2577d725aaca1492e9a539d001337c6"
+        },
+        "oracle_l2__reuse_kv__skip50__start10": {
+          "family": "step1_token_skip",
+          "selector": "oracle_l2",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.5,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1035/oracle_l2__reuse_kv__skip50__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1035/oracle_l2__reuse_kv__skip50__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "818e537333c431f1383daa5cffd214b507f0cfd77a850fa026185f807641d7b2",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "e0c59bf00e28051e44f9fdae58c2079ee9567e474430219caaf68a1726d6524f"
+        },
+        "random__reuse_kv__skip30__start10": {
+          "family": "step1_token_skip",
+          "selector": "random",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.3,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1035/random__reuse_kv__skip30__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1035/random__reuse_kv__skip30__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "53147f48c6b84dfcc34356f1d9de64a4e367e5247259e39a7cde52b307a5decc",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "038fc786b29a72f18a628ad57be4e9d7704148f9b81dcd4cb90c36491a0aa007"
+        },
+        "random__reuse_kv__skip50__start10": {
+          "family": "step1_token_skip",
+          "selector": "random",
+          "mode": "reuse_kv",
+          "skip_ratio": 0.5,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1035/random__reuse_kv__skip50__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1035/random__reuse_kv__skip50__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "d13cf03708eb78dd93b8f263b340e8b7628ab9c51dce920d852adcb98b8913da",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "434af040cff0e870de25928feb1a6c88f8761784c55bae9c4c05018e5b44cee2"
+        },
+        "oracle_l2__active_only__skip30__start10": {
+          "family": "step1_token_skip",
+          "selector": "oracle_l2",
+          "mode": "active_only",
+          "skip_ratio": 0.3,
+          "skip_start": 10,
+          "latent_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1035/oracle_l2__active_only__skip30__start10/final_latent.pt",
+          "rgb_path": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/exported/sample_1035/oracle_l2__active_only__skip30__start10/rgb.npy",
+          "available": true,
+          "latent_shape": [
+            1,
+            16,
+            5,
+            60,
+            104
+          ],
+          "latent_dtype": "torch.float32",
+          "latent_sha256": "9ab043fc9444de0d88bbc19df0f8223a964b53f07cd28716b775487ebda5402a",
+          "rgb_shape": [
+            17,
+            480,
+            832,
+            3
+          ],
+          "rgb_dtype": "uint8",
+          "rgb_sha256": "2f6732dc44a0557fdbeac2ff25cd952beb4b9c02a3ee1e735bf921bb3f637caa"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "kind": "E2_I3",
+    "codec_config": "I3_lambda16",
+    "checkpoint": "/home/luoxiangyu/video-compression-e2/experiment_2/checkpoints/I3_lambda16.pt",
+    "checkpoint_sha256": "0ad606ae0905bf49cc8d837820f15787c17f7b41a4c545754d81b59dc26d326f",
+    "streams": [
+      "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/gate0_streams/sample_1027/I3_lambda16/slice_t0.lvc2",
+      "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/gate0_streams/sample_1027/I3_lambda16/slice_t1.lvc2",
+      "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/gate0_streams/sample_1027/I3_lambda16/slice_t2.lvc2",
+      "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/gate0_streams/sample_1027/I3_lambda16/slice_t3.lvc2",
+      "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/gate0_streams/sample_1027/I3_lambda16/slice_t4.lvc2"
+    ],
+    "output": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/gate0_streams/sample_1027/I3_lambda16/decoded_latent.npy"
+  },
+  {
+    "kind": "E2_I3",
+    "codec_config": "I3_lambda128",
+    "checkpoint": "/home/luoxiangyu/video-compression-e2/experiment_2/checkpoints/I3_lambda128.pt",
+    "checkpoint_sha256": "9a446cda23af1cb668c8e384154e842ef002d0b31a03010e67eb4a0f343ce102",
+    "streams": [
+      "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/gate0_streams/sample_1027/I3_lambda128/slice_t0.lvc2",
+      "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/gate0_streams/sample_1027/I3_lambda128/slice_t1.lvc2",
+      "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/gate0_streams/sample_1027/I3_lambda128/slice_t2.lvc2",
+      "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/gate0_streams/sample_1027/I3_lambda128/slice_t3.lvc2",
+      "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/gate0_streams/sample_1027/I3_lambda128/slice_t4.lvc2"
+    ],
+    "output": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/gate0_streams/sample_1027/I3_lambda128/decoded_latent.npy"
+  },
+  {
+    "kind": "E2_I3",
+    "codec_config": "I3_lambda1024",
+    "checkpoint": "/home/luoxiangyu/video-compression-e2/experiment_2/checkpoints/I3_lambda1024.pt",
+    "checkpoint_sha256": "75b9b1cd994f75a047f102b2b361c4e8de372ceee77be93f67940b22d280af4a",
+    "streams": [
+      "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/gate0_streams/sample_1027/I3_lambda1024/slice_t0.lvc2",
+      "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/gate0_streams/sample_1027/I3_lambda1024/slice_t1.lvc2",
+      "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/gate0_streams/sample_1027/I3_lambda1024/slice_t2.lvc2",
+      "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/gate0_streams/sample_1027/I3_lambda1024/slice_t3.lvc2",
+      "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/gate0_streams/sample_1027/I3_lambda1024/slice_t4.lvc2"
+    ],
+    "output": "/home/luoxiangyu/video-compression-e2/experiment_2/b1_codec_aware_acceleration/results/gate0_streams/sample_1027/I3_lambda1024/decoded_latent.npy"
+  }
+]

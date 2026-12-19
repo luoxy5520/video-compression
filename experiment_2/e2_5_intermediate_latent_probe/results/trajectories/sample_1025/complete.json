@@ -1,0 +1,26 @@
+{
+  "sample": "sample_1025",
+  "max_abs": 0.0,
+  "mse": 0.0,
+  "exact": true,
+  "seconds": 40.08220799313858,
+  "reference": "same-trajectory final_latent.pt; x0_hat_20 stored separately",
+  "config": {
+    "shift": 8,
+    "guide_scale": 6,
+    "seed": 702,
+    "steps": 20,
+    "attention": "historical SDPA"
+  },
+  "source": {
+    "path": "/mnt/data_hdd/luoxiangyu/dit_pairs/exp_a_new48_20261107/sample_1025/final_latent.pt",
+    "source": "exp_a_new48_20261107",
+    "prompt": "A wooden metronome swings against a dark shelf, with the camera fixed.",
+    "seed": 702,
+    "original_split": "val",
+    "role": "historical_development",
+    "group": "78d60c7317a1bd39245fa50391cc16bb8082ab1abc0c6c67489e2de32f7b9c83",
+    "exists": true,
+    "reference": "/mnt/data_hdd/luoxiangyu/dit_pairs/exp_a_new48_20261107/sample_1025/final_raw.yuv"
+  }
+}

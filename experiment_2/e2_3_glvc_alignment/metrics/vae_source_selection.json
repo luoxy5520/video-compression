@@ -1,0 +1,50 @@
+{
+  "candidates": [
+    {
+      "model": "R3_B",
+      "score": 1.0501537228649498,
+      "checkpoint": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_3_glvc_alignment/artifacts/resume/R3_B/model.pt"
+    },
+    {
+      "model": "R4_B",
+      "score": 1.2080045582069632,
+      "checkpoint": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_3_glvc_alignment/artifacts/resume/R4_B/model.pt"
+    },
+    {
+      "model": "R5_B",
+      "score": 1.0444232883973,
+      "checkpoint": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_3_glvc_alignment/artifacts/resume/R5_B/model.pt"
+    },
+    {
+      "model": "U3",
+      "score": 1.0590299443098214,
+      "checkpoint": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_3_glvc_alignment/artifacts/resume/U3/model.pt"
+    },
+    {
+      "model": "U4",
+      "score": 1.0247106802701271,
+      "checkpoint": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_3_glvc_alignment/artifacts/resume/U4/model.pt"
+    },
+    {
+      "model": "M5",
+      "score": 1.0072094083341776,
+      "checkpoint": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_3_glvc_alignment/artifacts/resume/M5/model.pt"
+    },
+    {
+      "model": "H5",
+      "score": 1.0197961474950836,
+      "checkpoint": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_3_glvc_alignment/artifacts/resume/H5/model.pt"
+    },
+    {
+      "model": "R3_long",
+      "score": 1.375616115025985,
+      "checkpoint": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_3_glvc_alignment/artifacts/resume/R3_long/model.pt"
+    }
+  ],
+  "selected": {
+    "model": "M5",
+    "score": 1.0072094083341776,
+    "checkpoint": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_3_glvc_alignment/artifacts/resume/M5/model.pt"
+  },
+  "criterion": "predeclared actual bits per source latent element + 16*latent MSE, global development mean; no per-video selection"
+}

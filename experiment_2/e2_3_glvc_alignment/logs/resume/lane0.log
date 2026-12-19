@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/luoxiangyu/video-compression-e2/experiment_2/e2_3_glvc_alignment/scripts/resume_queue.py", line 23, in <module>
+    run('R0','R0',steps=0);run('R2','R2',steps=0);run('R3_A','R3');run('R3_B','R3',steps=2000,stage='B',init='R3_A',lr=.0001)
+    ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/luoxiangyu/video-compression-e2/experiment_2/e2_3_glvc_alignment/scripts/resume_queue.py", line 14, in run
+    if not ev.exists() or len(json.loads(ev.read_text()))!=18:subprocess.run([sys.executable,str(R/'scripts/resume_eval.py'),str(out/'model.pt')],stdout=f,stderr=subprocess.STDOUT,check=True)
+                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/home/luoxiangyu/video-compression-e2/.venv/bin/python', '/home/luoxiangyu/video-compression-e2/experiment_2/e2_3_glvc_alignment/scripts/resume_eval.py', '/home/luoxiangyu/video-compression-e2/experiment_2/e2_3_glvc_alignment/artifacts/resume/R0/model.pt']' returned non-zero exit status 1.

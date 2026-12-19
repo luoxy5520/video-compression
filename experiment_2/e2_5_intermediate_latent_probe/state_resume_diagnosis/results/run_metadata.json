@@ -1,0 +1,39 @@
+{
+  "start": 1796538320.2776644,
+  "device_visibility": "1",
+  "splits": [
+    10,
+    8
+  ],
+  "samples": [
+    "sample_0000",
+    "sample_0020",
+    "sample_0021",
+    "sample_0022",
+    "sample_0023",
+    "sample_1004",
+    "sample_1024",
+    "sample_1025",
+    "sample_1026",
+    "sample_1027",
+    "sample_1028",
+    "sample_1029",
+    "sample_1030",
+    "sample_1031",
+    "sample_1032",
+    "sample_1033",
+    "sample_1034",
+    "sample_1035"
+  ],
+  "scripts": {
+    "run_diagnosis.py": "41ef1a3a963ddd969f7bc6764755ad59415cc389661ad88104710940ba8d0e7b",
+    "attribution.py": "3a348e01cb27cd0d78152a4f195da4ac43f899d27397a6a542ccb7d1b24dec8e",
+    "state_rates.py": "377e34938eac72ee819734cba617ab14c8fc387c21915e0dadc4460ea08a4de7",
+    "rate_worker.py": "7e6dd78e3f93182461e68d5fe43271e00100ff5e2a5d11450d3e7c486c81b1f1",
+    "resume_core.py": "61c52d931e23cb021d3c63f4525798397e1662e2eb65b5ecf4816c170183566d",
+    "summarize_diagnosis.py": "43db79bb74b769e4d861a3144a36c6f1f9e212677a1f17ce076ef2e828ed01c9",
+    "run_staged.py": "d682b91dd158818fc84bbc81eaaa7f07f814f6ea3f9c355d8ae05dce3c21b48f"
+  },
+  "torch": "2.7.1+cu128",
+  "scope": "frozen inference, historical development only; no formal timing claims"
+}

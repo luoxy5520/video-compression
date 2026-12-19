@@ -1,0 +1,57 @@
+[
+  {
+    "kind": "lvc",
+    "method": "INT4_none",
+    "stream": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_5_intermediate_latent_probe/results/streams/sample_1033/k06/INT4_none.lvc1",
+    "output": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_5_intermediate_latent_probe/results/streams/sample_1033/k06/INT4_none.npy",
+    "actual_bytes": 85852
+  },
+  {
+    "kind": "lvc",
+    "method": "INT4_closed_loop",
+    "stream": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_5_intermediate_latent_probe/results/streams/sample_1033/k06/INT4_closed_loop.lvc1",
+    "output": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_5_intermediate_latent_probe/results/streams/sample_1033/k06/INT4_closed_loop.npy",
+    "actual_bytes": 86342
+  },
+  {
+    "kind": "lvc",
+    "method": "INT5_none",
+    "stream": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_5_intermediate_latent_probe/results/streams/sample_1033/k06/INT5_none.lvc1",
+    "output": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_5_intermediate_latent_probe/results/streams/sample_1033/k06/INT5_none.npy",
+    "actual_bytes": 174293
+  },
+  {
+    "kind": "lvc",
+    "method": "INT5_closed_loop",
+    "stream": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_5_intermediate_latent_probe/results/streams/sample_1033/k06/INT5_closed_loop.lvc1",
+    "output": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_5_intermediate_latent_probe/results/streams/sample_1033/k06/INT5_closed_loop.npy",
+    "actual_bytes": 162182
+  },
+  {
+    "kind": "lvc",
+    "method": "INT6_none",
+    "stream": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_5_intermediate_latent_probe/results/streams/sample_1033/k06/INT6_none.lvc1",
+    "output": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_5_intermediate_latent_probe/results/streams/sample_1033/k06/INT6_none.npy",
+    "actual_bytes": 263046
+  },
+  {
+    "kind": "lvc",
+    "method": "INT6_closed_loop",
+    "stream": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_5_intermediate_latent_probe/results/streams/sample_1033/k06/INT6_closed_loop.lvc1",
+    "output": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_5_intermediate_latent_probe/results/streams/sample_1033/k06/INT6_closed_loop.npy",
+    "actual_bytes": 229069
+  },
+  {
+    "kind": "neural",
+    "method": "historical_I3_lambda128",
+    "streams": [
+      "/home/luoxiangyu/video-compression-e2/experiment_2/e2_5_intermediate_latent_probe/results/streams/sample_1033/k06/I3_t0.lvc2",
+      "/home/luoxiangyu/video-compression-e2/experiment_2/e2_5_intermediate_latent_probe/results/streams/sample_1033/k06/I3_t1.lvc2",
+      "/home/luoxiangyu/video-compression-e2/experiment_2/e2_5_intermediate_latent_probe/results/streams/sample_1033/k06/I3_t2.lvc2",
+      "/home/luoxiangyu/video-compression-e2/experiment_2/e2_5_intermediate_latent_probe/results/streams/sample_1033/k06/I3_t3.lvc2",
+      "/home/luoxiangyu/video-compression-e2/experiment_2/e2_5_intermediate_latent_probe/results/streams/sample_1033/k06/I3_t4.lvc2"
+    ],
+    "output": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_5_intermediate_latent_probe/results/streams/sample_1033/k06/I3.npy",
+    "actual_bytes": 46187
+  }
+]

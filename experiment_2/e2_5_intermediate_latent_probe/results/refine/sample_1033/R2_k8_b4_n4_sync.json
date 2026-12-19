@@ -1,0 +1,27 @@
+{
+  "sample": "sample_1033",
+  "method": "R2",
+  "k": 8,
+  "bits": 4,
+  "receiver_steps": 4,
+  "noise": "sync",
+  "receiver_seed": 702,
+  "payload_bytes": 87772,
+  "protocol_bytes": 12,
+  "actual_bytes": 87784,
+  "shared_prompt_model_schedule": true,
+  "sender_saved_steps": 12,
+  "latent_mse": 0.1297835260629654,
+  "dit_forward_calls": 8,
+  "denoising_ms": 3023.7595681101084,
+  "step_ms": [
+    752.2965376265347,
+    756.8725417368114,
+    757.6495497487485,
+    756.9409389980137
+  ],
+  "psnr_y": 18.131802101417673,
+  "psnr_rgb": 15.9031088575058,
+  "ssim": 0.5497559799867517,
+  "lpips": 0.3304338367546306
+}

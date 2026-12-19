@@ -1,0 +1,26 @@
+{
+  "sample": "sample_0022",
+  "max_abs": 0.0,
+  "mse": 0.0,
+  "exact": true,
+  "seconds": 32.476933024823666,
+  "reference": "same-trajectory final_latent.pt; x0_hat_20 stored separately",
+  "config": {
+    "shift": 8,
+    "guide_scale": 6,
+    "seed": 103,
+    "steps": 20,
+    "attention": "historical SDPA"
+  },
+  "source": {
+    "path": "/mnt/data_hdd/luoxiangyu/dit_pairs/exp_expand32_20261106/sample_0022/final_latent.pt",
+    "source": "exp_expand32_20261106",
+    "prompt": "A cyclist rides behind a tree and emerges on the other side, filmed by a fixed camera.",
+    "seed": 103,
+    "original_split": "val",
+    "role": "historical_development",
+    "group": "5790be8621fe99c804242b8b77d178cdc9aea5c029751d3ec1e65bd067b64fd5",
+    "exists": true,
+    "reference": "/mnt/data_hdd/luoxiangyu/dit_pairs/exp_expand32_20261106/sample_0022/final_raw.yuv"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "python": "3.12.3",
+  "torch": "2.7.1+cu128",
+  "cuda": "12.8",
+  "compressai": "1.2.8",
+  "gpus": [
+    "NVIDIA A100 80GB PCIe"
+  ],
+  "remote_git_commit": null,
+  "git_note": "Remote source snapshot has no .git; use source hashes.",
+  "source_sha256": {
+    "scripts/diagnose.py": "463c9c467f4471d0bbc3890df74287caad822c6ed8bd25f865ce440ffca4108f",
+    "scripts/compare_rd.py": "a39a6406eb8d71aeb1f9bf24bd83f8d059c0a3936ceeefccdeb1b000bc87c22c",
+    "scripts/fixed_symbols.py": "cadbb9058bd7ff13f9994a0611c993dd265680f5419fb3edf0b39e28add92e8e",
+    "scripts/archive_metadata.py": "df53d5f992440efda812b954b279e6b2504c5c61890c2fde35dff9647987e60d",
+    "scripts/finalize_report.py": "caa451b1e41455d611c2d3adcfd786bbeec9f1ec231d17e7106d6909442cebaa",
+    "scripts/extra_queue.py": "f76a38be8265c62ce6c572cbb67019f4974ffaab0bb4269aa217246e361f2ed4",
+    "scripts/run_queue.py": "5fd3ae1994e5999b615c23f7fd80761346d4c5d7b5f2ec757764bdb1b7b89133",
+    "scripts/pixel_eval.py": "c57dd8aef49271569ddbe16978d884e509bc78f419fde129399ebadbf04adb25",
+    "scripts/summarize.py": "82c0340a14e75dcddb3b6dcbffbf42cb421679b7c6d4f3c6ceff96fe4fb043b7",
+    "scripts/finish_lane1.py": "ed5d36bb4f6cc22c5a3e698b3aef0c087c49786adcbddb412c510a831c481eee",
+    "scripts/diagnostic_figures.py": "bc1ceecc272dc3fd593caa63d100c170a6fe785c47921427e1ea2f59120a128b",
+    "scripts/finish_pipeline.py": "1ab9e6352031a1c3a45220e178619c8df0445941a53a4344cf25510c31e0bac0",
+    "tests/gradient_probe.py": "3c9c8de21bfc11950c686ffd5e628a9eb35991de1942e5526743d63ad360a395",
+    "tests/symbol_audit.py": "9726a002ab2472c014d869214a016801bbfd8dde0bf57108f2e767596670b806",
+    "tests/module_diagnostics.py": "dcf413a13dc51acfc0d9831949b910b6195447328dbe47239bec5c23e99dcab9",
+    "reports/paper_sources/dcvc_hem_video.py": "a9232e54706aa885a1a448105530fc355c679f94f1d83474c68635b309a3e2a0",
+    "reports/paper_sources/dcvc_rt_video.py": "3ba7094ef0ef938897bdfefcea18ebe2d9c79743768348c2d33a3a70a85ead8a"
+  },
+  "manifest_sha256": "41293f7e48b4ddd62dc64f1e838295786cde76960eb5713fadc600daf5c5ecc7",
+  "updated_unix": 1796221183.6055312
+}

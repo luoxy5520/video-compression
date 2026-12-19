@@ -1,0 +1,11 @@
+{
+  "source": "artifacts/*/evaluation.json and pixels.json; metrics/fixed_symbols.json",
+  "aggregation": "per-video arithmetic mean; incomplete pixel cohorts explicitly labeled",
+  "bootstrap_unit": "video",
+  "bootstrap_seed": 20261202,
+  "formats": [
+    "PNG",
+    "SVG"
+  ],
+  "no_extrapolation": true
+}

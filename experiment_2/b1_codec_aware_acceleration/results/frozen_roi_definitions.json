@@ -1,0 +1,578 @@
+{
+  "sample_0000__e25_full": {
+    "sample": "sample_0000",
+    "full_tag": "e25_full",
+    "prompt_group": "static_teacup",
+    "motion_box": [
+      224,
+      480,
+      0,
+      256
+    ],
+    "motion_box_energy": 0.013284835033118725,
+    "bg_box": [
+      0,
+      256,
+      576,
+      832
+    ],
+    "bg_box_energy": 0.003877015085890889,
+    "crop_size": 256,
+    "crop_area_fraction": 0.1641025641025641,
+    "top20_area_fraction": 0.2,
+    "bot50_area_fraction": 0.500010016025641,
+    "limitation_note": "Fixed temporal frame-difference energy on V; cannot separate camera pan from object motion."
+  },
+  "sample_0000__step1_full": {
+    "sample": "sample_0000",
+    "full_tag": "step1_full",
+    "prompt_group": "static_teacup",
+    "motion_box": [
+      224,
+      480,
+      0,
+      256
+    ],
+    "motion_box_energy": 0.012981145642697811,
+    "bg_box": [
+      0,
+      256,
+      576,
+      832
+    ],
+    "bg_box_energy": 0.003896671812981367,
+    "crop_size": 256,
+    "crop_area_fraction": 0.1641025641025641,
+    "top20_area_fraction": 0.2,
+    "bot50_area_fraction": 0.5,
+    "limitation_note": "Fixed temporal frame-difference energy on V; cannot separate camera pan from object motion."
+  },
+  "sample_0020__e25_full": {
+    "sample": "sample_0020",
+    "full_tag": "e25_full",
+    "prompt_group": "occlusion_cyclist",
+    "motion_box": [
+      224,
+      480,
+      480,
+      736
+    ],
+    "motion_box_energy": 0.14458101987838745,
+    "bg_box": [
+      224,
+      480,
+      176,
+      432
+    ],
+    "bg_box_energy": 0.05492451414465904,
+    "crop_size": 256,
+    "crop_area_fraction": 0.1641025641025641,
+    "top20_area_fraction": 0.2,
+    "bot50_area_fraction": 0.5,
+    "limitation_note": "Fixed temporal frame-difference energy on V; cannot separate camera pan from object motion."
+  },
+  "sample_0020__step1_full": {
+    "sample": "sample_0020",
+    "full_tag": "step1_full",
+    "prompt_group": "occlusion_cyclist",
+    "motion_box": [
+      224,
+      480,
+      480,
+      736
+    ],
+    "motion_box_energy": 0.1423967033624649,
+    "bg_box": [
+      80,
+      336,
+      224,
+      480
+    ],
+    "bg_box_energy": 0.05821735039353371,
+    "crop_size": 256,
+    "crop_area_fraction": 0.1641025641025641,
+    "top20_area_fraction": 0.2,
+    "bot50_area_fraction": 0.5,
+    "limitation_note": "Fixed temporal frame-difference energy on V; cannot separate camera pan from object motion."
+  },
+  "sample_0021__step1_full": {
+    "sample": "sample_0021",
+    "full_tag": "step1_full",
+    "prompt_group": "occlusion_cyclist",
+    "motion_box": [
+      144,
+      400,
+      464,
+      720
+    ],
+    "motion_box_energy": 0.2465152144432068,
+    "bg_box": [
+      224,
+      480,
+      96,
+      352
+    ],
+    "bg_box_energy": 0.05282984673976898,
+    "crop_size": 256,
+    "crop_area_fraction": 0.1641025641025641,
+    "top20_area_fraction": 0.2,
+    "bot50_area_fraction": 0.5,
+    "limitation_note": "Fixed temporal frame-difference energy on V; cannot separate camera pan from object motion."
+  },
+  "sample_0022__step1_full": {
+    "sample": "sample_0022",
+    "full_tag": "step1_full",
+    "prompt_group": "occlusion_cyclist",
+    "motion_box": [
+      0,
+      256,
+      576,
+      832
+    ],
+    "motion_box_energy": 0.15608088672161102,
+    "bg_box": [
+      224,
+      480,
+      80,
+      336
+    ],
+    "bg_box_energy": 0.0560283288359642,
+    "crop_size": 256,
+    "crop_area_fraction": 0.1641025641025641,
+    "top20_area_fraction": 0.2,
+    "bot50_area_fraction": 0.5,
+    "limitation_note": "Fixed temporal frame-difference energy on V; cannot separate camera pan from object motion."
+  },
+  "sample_0023__step1_full": {
+    "sample": "sample_0023",
+    "full_tag": "step1_full",
+    "prompt_group": "occlusion_cyclist",
+    "motion_box": [
+      128,
+      384,
+      0,
+      256
+    ],
+    "motion_box_energy": 0.1987891048192978,
+    "bg_box": [
+      224,
+      480,
+      576,
+      832
+    ],
+    "bg_box_energy": 0.03274892643094063,
+    "crop_size": 256,
+    "crop_area_fraction": 0.1641025641025641,
+    "top20_area_fraction": 0.2,
+    "bot50_area_fraction": 0.5,
+    "limitation_note": "Fixed temporal frame-difference energy on V; cannot separate camera pan from object motion."
+  },
+  "sample_1004__e25_full": {
+    "sample": "sample_1004",
+    "full_tag": "e25_full",
+    "prompt_group": "linear_toy_car",
+    "motion_box": [
+      192,
+      448,
+      416,
+      672
+    ],
+    "motion_box_energy": 0.14403855800628662,
+    "bg_box": [
+      0,
+      256,
+      0,
+      256
+    ],
+    "bg_box_energy": 0.04227667301893234,
+    "crop_size": 256,
+    "crop_area_fraction": 0.1641025641025641,
+    "top20_area_fraction": 0.2,
+    "bot50_area_fraction": 0.5,
+    "limitation_note": "Fixed temporal frame-difference energy on V; cannot separate camera pan from object motion."
+  },
+  "sample_1004__step1_full": {
+    "sample": "sample_1004",
+    "full_tag": "step1_full",
+    "prompt_group": "linear_toy_car",
+    "motion_box": [
+      176,
+      432,
+      416,
+      672
+    ],
+    "motion_box_energy": 0.14416158199310303,
+    "bg_box": [
+      0,
+      256,
+      0,
+      256
+    ],
+    "bg_box_energy": 0.042014606297016144,
+    "crop_size": 256,
+    "crop_area_fraction": 0.1641025641025641,
+    "top20_area_fraction": 0.2,
+    "bot50_area_fraction": 0.5,
+    "limitation_note": "Fixed temporal frame-difference energy on V; cannot separate camera pan from object motion."
+  },
+  "sample_1024__e25_full": {
+    "sample": "sample_1024",
+    "full_tag": "e25_full",
+    "prompt_group": "periodic_metronome",
+    "motion_box": [
+      48,
+      304,
+      256,
+      512
+    ],
+    "motion_box_energy": 0.007744817063212395,
+    "bg_box": [
+      112,
+      368,
+      512,
+      768
+    ],
+    "bg_box_energy": 0.003201879560947418,
+    "crop_size": 256,
+    "crop_area_fraction": 0.1641025641025641,
+    "top20_area_fraction": 0.20001502403846153,
+    "bot50_area_fraction": 0.5000050080128206,
+    "limitation_note": "Fixed temporal frame-difference energy on V; cannot separate camera pan from object motion."
+  },
+  "sample_1024__step1_full": {
+    "sample": "sample_1024",
+    "full_tag": "step1_full",
+    "prompt_group": "periodic_metronome",
+    "motion_box": [
+      48,
+      304,
+      256,
+      512
+    ],
+    "motion_box_energy": 0.010477185249328613,
+    "bg_box": [
+      0,
+      256,
+      512,
+      768
+    ],
+    "bg_box_energy": 0.002934820018708706,
+    "crop_size": 256,
+    "crop_area_fraction": 0.1641025641025641,
+    "top20_area_fraction": 0.20000250400641026,
+    "bot50_area_fraction": 0.5000250400641025,
+    "limitation_note": "Fixed temporal frame-difference energy on V; cannot separate camera pan from object motion."
+  },
+  "sample_1025__step1_full": {
+    "sample": "sample_1025",
+    "full_tag": "step1_full",
+    "prompt_group": "periodic_metronome",
+    "motion_box": [
+      32,
+      288,
+      368,
+      624
+    ],
+    "motion_box_energy": 0.0074970475398004055,
+    "bg_box": [
+      224,
+      480,
+      112,
+      368
+    ],
+    "bg_box_energy": 0.003287313040345907,
+    "crop_size": 256,
+    "crop_area_fraction": 0.1641025641025641,
+    "top20_area_fraction": 0.2000050080128205,
+    "bot50_area_fraction": 0.500498297275641,
+    "limitation_note": "Fixed temporal frame-difference energy on V; cannot separate camera pan from object motion."
+  },
+  "sample_1026__step1_full": {
+    "sample": "sample_1026",
+    "full_tag": "step1_full",
+    "prompt_group": "periodic_metronome",
+    "motion_box": [
+      144,
+      400,
+      272,
+      528
+    ],
+    "motion_box_energy": 0.007259279955178499,
+    "bg_box": [
+      176,
+      432,
+      576,
+      832
+    ],
+    "bg_box_energy": 0.0033556672278791666,
+    "crop_size": 256,
+    "crop_area_fraction": 0.1641025641025641,
+    "top20_area_fraction": 0.2,
+    "bot50_area_fraction": 0.5010717147435897,
+    "limitation_note": "Fixed temporal frame-difference energy on V; cannot separate camera pan from object motion."
+  },
+  "sample_1027__step1_full": {
+    "sample": "sample_1027",
+    "full_tag": "step1_full",
+    "prompt_group": "periodic_metronome",
+    "motion_box": [
+      160,
+      416,
+      16,
+      272
+    ],
+    "motion_box_energy": 0.008978849276900291,
+    "bg_box": [
+      128,
+      384,
+      304,
+      560
+    ],
+    "bg_box_energy": 0.0021951566450297832,
+    "crop_size": 256,
+    "crop_area_fraction": 0.1641025641025641,
+    "top20_area_fraction": 0.20000250400641026,
+    "bot50_area_fraction": 0.500313000801282,
+    "limitation_note": "Fixed temporal frame-difference energy on V; cannot separate camera pan from object motion."
+  },
+  "sample_1028__e25_full": {
+    "sample": "sample_1028",
+    "full_tag": "e25_full",
+    "prompt_group": "occlusion_skater",
+    "motion_box": [
+      0,
+      256,
+      176,
+      432
+    ],
+    "motion_box_energy": 0.1000443622469902,
+    "bg_box": [
+      224,
+      480,
+      432,
+      688
+    ],
+    "bg_box_energy": 0.06396690011024475,
+    "crop_size": 256,
+    "crop_area_fraction": 0.1641025641025641,
+    "top20_area_fraction": 0.2,
+    "bot50_area_fraction": 0.5,
+    "limitation_note": "Fixed temporal frame-difference energy on V; cannot separate camera pan from object motion."
+  },
+  "sample_1028__step1_full": {
+    "sample": "sample_1028",
+    "full_tag": "step1_full",
+    "prompt_group": "occlusion_skater",
+    "motion_box": [
+      0,
+      256,
+      176,
+      432
+    ],
+    "motion_box_energy": 0.1012655720114708,
+    "bg_box": [
+      224,
+      480,
+      432,
+      688
+    ],
+    "bg_box_energy": 0.06467720121145248,
+    "crop_size": 256,
+    "crop_area_fraction": 0.1641025641025641,
+    "top20_area_fraction": 0.2,
+    "bot50_area_fraction": 0.5,
+    "limitation_note": "Fixed temporal frame-difference energy on V; cannot separate camera pan from object motion."
+  },
+  "sample_1029__step1_full": {
+    "sample": "sample_1029",
+    "full_tag": "step1_full",
+    "prompt_group": "occlusion_skater",
+    "motion_box": [
+      224,
+      480,
+      128,
+      384
+    ],
+    "motion_box_energy": 0.1518033742904663,
+    "bg_box": [
+      16,
+      272,
+      576,
+      832
+    ],
+    "bg_box_energy": 0.06516191363334656,
+    "crop_size": 256,
+    "crop_area_fraction": 0.1641025641025641,
+    "top20_area_fraction": 0.2,
+    "bot50_area_fraction": 0.5,
+    "limitation_note": "Fixed temporal frame-difference energy on V; cannot separate camera pan from object motion."
+  },
+  "sample_1030__step1_full": {
+    "sample": "sample_1030",
+    "full_tag": "step1_full",
+    "prompt_group": "occlusion_skater",
+    "motion_box": [
+      208,
+      464,
+      160,
+      416
+    ],
+    "motion_box_energy": 0.1193346306681633,
+    "bg_box": [
+      0,
+      256,
+      416,
+      672
+    ],
+    "bg_box_energy": 0.015439152717590332,
+    "crop_size": 256,
+    "crop_area_fraction": 0.1641025641025641,
+    "top20_area_fraction": 0.2,
+    "bot50_area_fraction": 0.5,
+    "limitation_note": "Fixed temporal frame-difference energy on V; cannot separate camera pan from object motion."
+  },
+  "sample_1031__step1_full": {
+    "sample": "sample_1031",
+    "full_tag": "step1_full",
+    "prompt_group": "occlusion_skater",
+    "motion_box": [
+      224,
+      480,
+      288,
+      544
+    ],
+    "motion_box_energy": 0.0889267697930336,
+    "bg_box": [
+      32,
+      288,
+      576,
+      832
+    ],
+    "bg_box_energy": 0.0056549496948719025,
+    "crop_size": 256,
+    "crop_area_fraction": 0.1641025641025641,
+    "top20_area_fraction": 0.2,
+    "bot50_area_fraction": 0.5,
+    "limitation_note": "Fixed temporal frame-difference energy on V; cannot separate camera pan from object motion."
+  },
+  "sample_1032__e25_full": {
+    "sample": "sample_1032",
+    "full_tag": "e25_full",
+    "prompt_group": "pan_market_stalls",
+    "motion_box": [
+      112,
+      368,
+      576,
+      832
+    ],
+    "motion_box_energy": 0.16158191859722137,
+    "bg_box": [
+      224,
+      480,
+      192,
+      448
+    ],
+    "bg_box_energy": 0.019371917471289635,
+    "crop_size": 256,
+    "crop_area_fraction": 0.1641025641025641,
+    "top20_area_fraction": 0.2,
+    "bot50_area_fraction": 0.5,
+    "limitation_note": "Fixed temporal frame-difference energy on V; cannot separate camera pan from object motion."
+  },
+  "sample_1032__step1_full": {
+    "sample": "sample_1032",
+    "full_tag": "step1_full",
+    "prompt_group": "pan_market_stalls",
+    "motion_box": [
+      112,
+      368,
+      576,
+      832
+    ],
+    "motion_box_energy": 0.16329264640808105,
+    "bg_box": [
+      224,
+      480,
+      192,
+      448
+    ],
+    "bg_box_energy": 0.01951986365020275,
+    "crop_size": 256,
+    "crop_area_fraction": 0.1641025641025641,
+    "top20_area_fraction": 0.2,
+    "bot50_area_fraction": 0.5,
+    "limitation_note": "Fixed temporal frame-difference energy on V; cannot separate camera pan from object motion."
+  },
+  "sample_1033__step1_full": {
+    "sample": "sample_1033",
+    "full_tag": "step1_full",
+    "prompt_group": "pan_market_stalls",
+    "motion_box": [
+      0,
+      256,
+      576,
+      832
+    ],
+    "motion_box_energy": 0.1636763960123062,
+    "bg_box": [
+      224,
+      480,
+      256,
+      512
+    ],
+    "bg_box_energy": 0.028359953314065933,
+    "crop_size": 256,
+    "crop_area_fraction": 0.1641025641025641,
+    "top20_area_fraction": 0.20000250400641026,
+    "bot50_area_fraction": 0.5,
+    "limitation_note": "Fixed temporal frame-difference energy on V; cannot separate camera pan from object motion."
+  },
+  "sample_1034__step1_full": {
+    "sample": "sample_1034",
+    "full_tag": "step1_full",
+    "prompt_group": "pan_market_stalls",
+    "motion_box": [
+      128,
+      384,
+      576,
+      832
+    ],
+    "motion_box_energy": 0.1263331174850464,
+    "bg_box": [
+      0,
+      256,
+      288,
+      544
+    ],
+    "bg_box_energy": 0.013588542118668556,
+    "crop_size": 256,
+    "crop_area_fraction": 0.1641025641025641,
+    "top20_area_fraction": 0.2,
+    "bot50_area_fraction": 0.5,
+    "limitation_note": "Fixed temporal frame-difference energy on V; cannot separate camera pan from object motion."
+  },
+  "sample_1035__step1_full": {
+    "sample": "sample_1035",
+    "full_tag": "step1_full",
+    "prompt_group": "pan_market_stalls",
+    "motion_box": [
+      208,
+      464,
+      0,
+      256
+    ],
+    "motion_box_energy": 0.08519864827394485,
+    "bg_box": [
+      0,
+      256,
+      288,
+      544
+    ],
+    "bg_box_energy": 0.008706455118954182,
+    "crop_size": 256,
+    "crop_area_fraction": 0.1641025641025641,
+    "top20_area_fraction": 0.2,
+    "bot50_area_fraction": 0.5,
+    "limitation_note": "Fixed temporal frame-difference energy on V; cannot separate camera pan from object motion."
+  }
+}

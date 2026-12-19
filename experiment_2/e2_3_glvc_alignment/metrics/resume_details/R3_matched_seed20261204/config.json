@@ -1,0 +1,26 @@
+{
+  "model": {
+    "base": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_3_glvc_alignment/artifacts/A0_10k_l16/model.pt",
+    "history": "previous",
+    "hyper": 0,
+    "neural": true,
+    "original": false,
+    "dc": false,
+    "switch": false,
+    "conditional": false,
+    "spatial": false
+  },
+  "training": {
+    "config": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_3_glvc_alignment/configs/resume_R3.json",
+    "name": "R3_matched_seed20261204",
+    "steps": 5000,
+    "stage": "A",
+    "init": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_3_glvc_alignment/artifacts/resume/R3_seed20261204/model.pt",
+    "lr": 0.001,
+    "lam": 16,
+    "bptt": 1,
+    "seed": 20261204
+  },
+  "train_count": 42,
+  "dev_count": 18
+}
