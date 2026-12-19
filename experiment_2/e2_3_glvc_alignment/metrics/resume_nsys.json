@@ -1,0 +1,20 @@
+{
+  "command": [
+    "/usr/local/cuda-12.8/nsight-systems-2024.6.2/bin/nsys",
+    "profile",
+    "--trace=cuda,nvtx,osrt",
+    "--sample=none",
+    "--cpuctxsw=none",
+    "--force-overwrite=true",
+    "-o",
+    "/home/luoxiangyu/video-compression-e2/experiment_2/e2_3_glvc_alignment/profiling/nsys_codec_v2",
+    "/home/luoxiangyu/video-compression-e2/.venv/bin/python",
+    "/home/luoxiangyu/video-compression-e2/experiment_2/e2_3_glvc_alignment/scripts/resume_profile.py",
+    "raw"
+  ],
+  "returncode": 0,
+  "trace_available": true,
+  "scope": "global includes initialization; NVTX codec_encode isolates actual range",
+  "raw_qdstrm_from_old_tool_preserved": true,
+  "stats_returncode": 0
+}

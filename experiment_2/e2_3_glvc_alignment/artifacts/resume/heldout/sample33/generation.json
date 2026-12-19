@@ -1,0 +1,27 @@
+{
+  "index": 33,
+  "category": "long_sequence",
+  "prompt": "A skateboarder in a yellow jacket makes a fast turn through a plaza of wet black paving stones, camera tracks alongside. The continuous shot lasts longer without a cut.",
+  "seed": 2026120401,
+  "frames": 33,
+  "role": "long_sequence_test",
+  "path": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_3_glvc_alignment/artifacts/resume/heldout/sample33/final_latent.pt",
+  "shape": [
+    16,
+    9,
+    60,
+    104
+  ],
+  "sha256": "dc5e501d52bcfd2e33200c3100b6083c2013efab13bc37f2d7f35d00ec7aeb1a",
+  "seconds": 93.08524703979492,
+  "wan_model_dir": "/mnt/data_hdd/models/Wan2.1-T2V-1.3B",
+  "attention_backend": "torch SDPA with explicit padding mask",
+  "sampling_steps": 50,
+  "shift": 5.0,
+  "guide_scale": 5.0,
+  "solver": "unipc",
+  "fps": 16,
+  "source_vae_decode_executed": false,
+  "selection_checkpoint_sha256": "f7c6e5caaec1cf2ad809dda1b8c47bb1772576d48c732ce07b1a61108451a87a",
+  "selection_frozen_unix": 1796271811.1495748
+}

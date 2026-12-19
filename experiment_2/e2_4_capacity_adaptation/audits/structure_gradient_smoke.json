@@ -1,0 +1,60 @@
+{
+  "capacity": [
+    {
+      "channels": 32,
+      "stride": 2,
+      "y_shape": [
+        2,
+        32,
+        30,
+        52
+      ],
+      "backward_finite": true
+    },
+    {
+      "channels": 64,
+      "stride": 2,
+      "y_shape": [
+        2,
+        64,
+        30,
+        52
+      ],
+      "backward_finite": true
+    },
+    {
+      "channels": 96,
+      "stride": 2,
+      "y_shape": [
+        2,
+        96,
+        30,
+        52
+      ],
+      "backward_finite": true
+    },
+    {
+      "channels": 16,
+      "stride": 1,
+      "y_shape": [
+        2,
+        16,
+        60,
+        104
+      ],
+      "backward_finite": true
+    },
+    {
+      "channels": 32,
+      "stride": 1,
+      "y_shape": [
+        2,
+        32,
+        60,
+        104
+      ],
+      "backward_finite": true
+    }
+  ],
+  "final_unquant_backward_finite": true
+}

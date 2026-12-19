@@ -1,0 +1,30 @@
+[
+  {
+    "model": "F3",
+    "phase": "encode",
+    "cuda_kernel_launches": 2122,
+    "supported_operator_flops": 1318886528,
+    "scope": "one 5-latent-slice sample, actual entropy and sync; inclusive module ranges may overlap; FLOPs supported operators only"
+  },
+  {
+    "model": "F3",
+    "phase": "decode",
+    "cuda_kernel_launches": 1892,
+    "supported_operator_flops": 785491328,
+    "scope": "one 5-latent-slice sample, actual entropy and sync; inclusive module ranges may overlap; FLOPs supported operators only"
+  },
+  {
+    "model": "H5",
+    "phase": "encode",
+    "cuda_kernel_launches": 4482,
+    "supported_operator_flops": 1505937078,
+    "scope": "one 5-latent-slice sample, actual entropy and sync; inclusive module ranges may overlap; FLOPs supported operators only"
+  },
+  {
+    "model": "H5",
+    "phase": "decode",
+    "cuda_kernel_launches": 4342,
+    "supported_operator_flops": 963706038,
+    "scope": "one 5-latent-slice sample, actual entropy and sync; inclusive module ranges may overlap; FLOPs supported operators only"
+  }
+]

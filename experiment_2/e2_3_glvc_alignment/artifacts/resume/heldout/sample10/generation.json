@@ -1,0 +1,27 @@
+{
+  "index": 10,
+  "category": "high_motion",
+  "prompt": "A flock of white birds bursts upward from a red clay field against a stormy sky, the camera tilts to follow.",
+  "seed": 2026120310,
+  "frames": 17,
+  "role": "independent_test",
+  "path": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_3_glvc_alignment/artifacts/resume/heldout/sample10/final_latent.pt",
+  "shape": [
+    16,
+    5,
+    60,
+    104
+  ],
+  "sha256": "70173cc1210dd59d0da48450c833b51197471aa324b4776ce21ae7c27ef16a71",
+  "seconds": 38.27375793457031,
+  "wan_model_dir": "/mnt/data_hdd/models/Wan2.1-T2V-1.3B",
+  "attention_backend": "torch SDPA with explicit padding mask",
+  "sampling_steps": 50,
+  "shift": 5.0,
+  "guide_scale": 5.0,
+  "solver": "unipc",
+  "fps": 16,
+  "source_vae_decode_executed": false,
+  "selection_checkpoint_sha256": "f7c6e5caaec1cf2ad809dda1b8c47bb1772576d48c732ce07b1a61108451a87a",
+  "selection_frozen_unix": 1796271811.1495748
+}

@@ -1,0 +1,27 @@
+{
+  "index": 7,
+  "category": "high_motion",
+  "prompt": "A skateboarder in a yellow jacket makes a fast turn through a plaza of wet black paving stones, camera tracks alongside.",
+  "seed": 2026120307,
+  "frames": 17,
+  "role": "independent_test",
+  "path": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_3_glvc_alignment/artifacts/resume/heldout/sample07/final_latent.pt",
+  "shape": [
+    16,
+    5,
+    60,
+    104
+  ],
+  "sha256": "145aad292aa84dc5002acbe8def0da2c222dc3da34544b017f3d12a3b473449f",
+  "seconds": 39.65751123428345,
+  "wan_model_dir": "/mnt/data_hdd/models/Wan2.1-T2V-1.3B",
+  "attention_backend": "torch SDPA with explicit padding mask",
+  "sampling_steps": 50,
+  "shift": 5.0,
+  "guide_scale": 5.0,
+  "solver": "unipc",
+  "fps": 16,
+  "source_vae_decode_executed": false,
+  "selection_checkpoint_sha256": "f7c6e5caaec1cf2ad809dda1b8c47bb1772576d48c732ce07b1a61108451a87a",
+  "selection_frozen_unix": 1796271811.1495748
+}

@@ -1,0 +1,47 @@
+{
+  "state_tensors": [
+    {
+      "name": "feature",
+      "shape": [
+        1,
+        32,
+        30,
+        52
+      ],
+      "dtype": "torch.float32",
+      "tensor_bytes": 199680,
+      "unique_storage": true,
+      "storage_bytes": 199680
+    },
+    {
+      "name": "memory",
+      "shape": [
+        1,
+        32,
+        30,
+        52
+      ],
+      "dtype": "torch.float32",
+      "tensor_bytes": 199680,
+      "unique_storage": true,
+      "storage_bytes": 199680
+    },
+    {
+      "name": "first",
+      "shape": [
+        1,
+        32,
+        30,
+        52
+      ],
+      "dtype": "torch.float32",
+      "tensor_bytes": 199680,
+      "unique_storage": true,
+      "storage_bytes": 199680
+    }
+  ],
+  "unique_state_storage_bytes": 599040,
+  "peak_cuda_allocator_bytes": 635600896,
+  "hbm_measured_bytes": null,
+  "note": "Tensor sizes and allocator peaks are not measured HBM traffic; hardware-counter result is separate."
+}

@@ -1,0 +1,27 @@
+{
+  "index": 20,
+  "category": "texture",
+  "prompt": "A top-down traveling view shows rippling sand dunes with hundreds of thin dark ridges and small windblown grains.",
+  "seed": 2026120320,
+  "frames": 17,
+  "role": "independent_test",
+  "path": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_3_glvc_alignment/artifacts/resume/heldout/sample20/final_latent.pt",
+  "shape": [
+    16,
+    5,
+    60,
+    104
+  ],
+  "sha256": "3fe4e6001d9773240ebc064412c1d493ac92b27bcd3b348bdd6a5dd956696383",
+  "seconds": 38.29539966583252,
+  "wan_model_dir": "/mnt/data_hdd/models/Wan2.1-T2V-1.3B",
+  "attention_backend": "torch SDPA with explicit padding mask",
+  "sampling_steps": 50,
+  "shift": 5.0,
+  "guide_scale": 5.0,
+  "solver": "unipc",
+  "fps": 16,
+  "source_vae_decode_executed": false,
+  "selection_checkpoint_sha256": "f7c6e5caaec1cf2ad809dda1b8c47bb1772576d48c732ce07b1a61108451a87a",
+  "selection_frozen_unix": 1796271811.1495748
+}

@@ -1,0 +1,27 @@
+{
+  "index": 30,
+  "category": "scene_change",
+  "prompt": "A close view of a spinning blue paper fan transitions to a wide scene of a busy lantern-lit festival street.",
+  "seed": 2026120330,
+  "frames": 17,
+  "role": "independent_test",
+  "path": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_3_glvc_alignment/artifacts/resume/heldout/sample30/final_latent.pt",
+  "shape": [
+    16,
+    5,
+    60,
+    104
+  ],
+  "sha256": "253e0ce8dae1fc46804b14908124671a318def3fcc4a4764e97ea611ac4c3826",
+  "seconds": 38.35737919807434,
+  "wan_model_dir": "/mnt/data_hdd/models/Wan2.1-T2V-1.3B",
+  "attention_backend": "torch SDPA with explicit padding mask",
+  "sampling_steps": 50,
+  "shift": 5.0,
+  "guide_scale": 5.0,
+  "solver": "unipc",
+  "fps": 16,
+  "source_vae_decode_executed": false,
+  "selection_checkpoint_sha256": "f7c6e5caaec1cf2ad809dda1b8c47bb1772576d48c732ce07b1a61108451a87a",
+  "selection_frozen_unix": 1796271811.1495748
+}

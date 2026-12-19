@@ -1,0 +1,24 @@
+{
+  "state": "complete_available_measurements",
+  "hardware_counters": {
+    "command": [
+      "ncu",
+      "--target-processes",
+      "all",
+      "--nvtx",
+      "--nvtx-include",
+      "codec_encode/",
+      "--metrics",
+      "dram__bytes_read.sum,dram__bytes_write.sum,lts__t_sector_hit_rate.pct",
+      "--csv",
+      "--log-file",
+      "/home/luoxiangyu/video-compression-e2/experiment_2/e2_3_glvc_alignment/profiling/ncu_raw.csv",
+      "/home/luoxiangyu/video-compression-e2/.venv/bin/python",
+      "/home/luoxiangyu/video-compression-e2/experiment_2/e2_3_glvc_alignment/scripts/resume_profile.py",
+      "raw"
+    ],
+    "returncode": 6,
+    "measured": false,
+    "note": "Only raw hardware counters count as measured DRAM/HBM; see ncu_raw.csv and stderr."
+  }
+}

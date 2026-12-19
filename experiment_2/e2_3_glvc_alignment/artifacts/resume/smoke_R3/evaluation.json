@@ -1,0 +1,47 @@
+[
+  {
+    "model": "smoke_R3",
+    "video": "/mnt/data_hdd/luoxiangyu/dit_pairs/exp_expand32_20261106/sample_0000/final_latent.pt",
+    "actual_bytes": 18220,
+    "main_bytes": 17720,
+    "hyper_bytes": 0,
+    "metadata_bytes": 500,
+    "estimated_main_bits": 139969.771484375,
+    "slices": [
+      {
+        "main_bytes": 4080,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 3904,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 3036,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 2636,
+        "hyper_bytes": 0
+      },
+      {
+        "main_bytes": 4064,
+        "hyper_bytes": 0
+      }
+    ],
+    "latent_mse": 0.03828537091612816,
+    "mse_per_slice": [
+      0.025092529132962227,
+      0.03633369877934456,
+      0.0404348187148571,
+      0.04222001135349274,
+      0.04734577611088753
+    ],
+    "independent_process": true,
+    "symbols_cdf_memory_exact": true,
+    "float_max_error": 0.0,
+    "reconstruction_equal_to_base": true,
+    "cpu_encode_seconds": 0.14519187808036804,
+    "checkpoint_sha256": "0fa9083b642e11a582d7e38ec0db28305a86f886fff894ea33a230bab6ae1ad4"
+  }
+]

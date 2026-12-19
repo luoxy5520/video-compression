@@ -1,0 +1,27 @@
+{
+  "index": 28,
+  "category": "scene_change",
+  "prompt": "A camera moves from a dim stone archway into a bright courtyard filled with orange flags and a splashing fountain.",
+  "seed": 2026120328,
+  "frames": 17,
+  "role": "independent_test",
+  "path": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_3_glvc_alignment/artifacts/resume/heldout/sample28/final_latent.pt",
+  "shape": [
+    16,
+    5,
+    60,
+    104
+  ],
+  "sha256": "58b59e2394ee462f3debe9108d445dce293b326fdd32b049041e44186dd2a65f",
+  "seconds": 38.33101010322571,
+  "wan_model_dir": "/mnt/data_hdd/models/Wan2.1-T2V-1.3B",
+  "attention_backend": "torch SDPA with explicit padding mask",
+  "sampling_steps": 50,
+  "shift": 5.0,
+  "guide_scale": 5.0,
+  "solver": "unipc",
+  "fps": 16,
+  "source_vae_decode_executed": false,
+  "selection_checkpoint_sha256": "f7c6e5caaec1cf2ad809dda1b8c47bb1772576d48c732ce07b1a61108451a87a",
+  "selection_frozen_unix": 1796271811.1495748
+}

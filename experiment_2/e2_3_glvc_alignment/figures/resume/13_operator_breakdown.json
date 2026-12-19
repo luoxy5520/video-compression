@@ -1,0 +1,134 @@
+[
+  {
+    "operator": "main_entropy/build_indexes",
+    "count": 5,
+    "cpu_us": 0,
+    "device_us": 31523.475000000006,
+    "self_device_us": 31523.475000000006,
+    "flops": 0,
+    "input_shapes": [],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "main_entropy/compress",
+    "count": 5,
+    "cpu_us": 0,
+    "device_us": 19418.02200000002,
+    "self_device_us": 19418.02200000002,
+    "flops": 0,
+    "input_shapes": [],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "codec/synthesis",
+    "count": 15,
+    "cpu_us": 0,
+    "device_us": 9337.229000000021,
+    "self_device_us": 9337.229000000021,
+    "flops": 0,
+    "input_shapes": [],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "codec/analysis",
+    "count": 5,
+    "cpu_us": 0,
+    "device_us": 5139.965,
+    "self_device_us": 5139.965,
+    "flops": 0,
+    "input_shapes": [],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "codec/prior",
+    "count": 5,
+    "cpu_us": 0,
+    "device_us": 5101.181000000011,
+    "self_device_us": 5101.181000000011,
+    "flops": 0,
+    "input_shapes": [],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "main_entropy/build_indexes",
+    "count": 5,
+    "cpu_us": 32211.157999999996,
+    "device_us": 3536.201000000372,
+    "self_device_us": 0.0,
+    "flops": 0,
+    "input_shapes": [],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 998400
+  },
+  {
+    "operator": "codec/update_state",
+    "count": 5,
+    "cpu_us": 0,
+    "device_us": 2166.3610000000044,
+    "self_device_us": 2166.3610000000044,
+    "flops": 0,
+    "input_shapes": [],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "codec/synthesis",
+    "count": 5,
+    "cpu_us": 7030.510999999984,
+    "device_us": 1747.8390000002983,
+    "self_device_us": 0.0,
+    "flops": 0,
+    "input_shapes": [],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 2995200
+  },
+  {
+    "operator": "codec/ctx",
+    "count": 5,
+    "cpu_us": 0,
+    "device_us": 1216.9730000000054,
+    "self_device_us": 1216.9730000000054,
+    "flops": 0,
+    "input_shapes": [],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "codec/analysis",
+    "count": 5,
+    "cpu_us": 11893.894999999993,
+    "device_us": 487.14299999995274,
+    "self_device_us": 0.0,
+    "flops": 0,
+    "input_shapes": [],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 998400
+  },
+  {
+    "operator": "main_entropy/compress",
+    "count": 5,
+    "cpu_us": 50355.155000000006,
+    "device_us": 451.685000000085,
+    "self_device_us": 0.0,
+    "flops": 0,
+    "input_shapes": [],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "codec/prior",
+    "count": 5,
+    "cpu_us": 5815.998000000007,
+    "device_us": 424.32000000003245,
+    "self_device_us": 0.0,
+    "flops": 0,
+    "input_shapes": [],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 1996800
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "model": {
+    "base": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_3_glvc_alignment/artifacts/A0_10k_l16/model.pt",
+    "history": "memory",
+    "hyper": 0,
+    "neural": true,
+    "original": false,
+    "dc": true,
+    "switch": true,
+    "conditional": true,
+    "spatial": false
+  },
+  "training": {
+    "mode": "F3",
+    "source": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_3_glvc_alignment/artifacts/resume/M5/model.pt",
+    "steps": 50
+  }
+}

@@ -1,0 +1,3776 @@
+[
+  {
+    "operator": "aten::split",
+    "count": 1,
+    "cpu_us": 215.26699999999983,
+    "device_us": 0,
+    "self_device_us": 0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        5,
+        16,
+        60,
+        104
+      ],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::narrow",
+    "count": 5,
+    "cpu_us": 174.55699999999342,
+    "device_us": 0,
+    "self_device_us": 0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        5,
+        16,
+        60,
+        104
+      ],
+      [],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::slice",
+    "count": 5,
+    "cpu_us": 133.92800000000716,
+    "device_us": 0,
+    "self_device_us": 0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        5,
+        16,
+        60,
+        104
+      ],
+      [],
+      [],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::as_strided",
+    "count": 5,
+    "cpu_us": 19.379999999993743,
+    "device_us": 0,
+    "self_device_us": 0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        5,
+        16,
+        60,
+        104
+      ],
+      [],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::new_zeros",
+    "count": 5,
+    "cpu_us": 799.0080000000053,
+    "device_us": 20.161000000000058,
+    "self_device_us": 0.0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        16,
+        60,
+        104
+      ],
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 998400
+  },
+  {
+    "operator": "aten::new_empty",
+    "count": 5,
+    "cpu_us": 667.6789999999928,
+    "device_us": 11.360999999997148,
+    "self_device_us": 0.0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        16,
+        60,
+        104
+      ],
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 998400
+  },
+  {
+    "operator": "aten::empty",
+    "count": 66,
+    "cpu_us": 1782.0410000000447,
+    "device_us": 68.1609999999855,
+    "self_device_us": 0.0,
+    "flops": 0,
+    "input_shapes": [
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 2011136
+  },
+  {
+    "operator": "aten::fill_",
+    "count": 352,
+    "cpu_us": 5006.985000000172,
+    "device_us": 616.6400000001995,
+    "self_device_us": 614.5280000001985,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        32,
+        30,
+        52
+      ],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "Activity Buffer Request",
+    "count": 1,
+    "cpu_us": 288.05599999999686,
+    "device_us": 2.1120000000009895,
+    "self_device_us": 2.1120000000009895,
+    "flops": 0,
+    "input_shapes": [],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "cudaLaunchKernel",
+    "count": 2038,
+    "cpu_us": 15718.042000000125,
+    "device_us": 0,
+    "self_device_us": 0,
+    "flops": 0,
+    "input_shapes": [],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "void at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<float>, std::array<char*, 1ul> >(int, at::native::FillFunctor<float>, std::array<char*, 1ul>)",
+    "count": 83,
+    "cpu_us": 0,
+    "device_us": 144.86400000005233,
+    "self_device_us": 144.86400000005233,
+    "flops": 0,
+    "input_shapes": [],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::zero_",
+    "count": 6,
+    "cpu_us": 113.51900000001115,
+    "device_us": 10.560000000004948,
+    "self_device_us": 0.0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        32,
+        30,
+        52
+      ]
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "codec/ctx",
+    "count": 5,
+    "cpu_us": 2779.8760000000148,
+    "device_us": 130.84900000002017,
+    "self_device_us": 0.0,
+    "flops": 0,
+    "input_shapes": [],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 998400
+  },
+  {
+    "operator": "aten::zeros_like",
+    "count": 1,
+    "cpu_us": 136.76800000000003,
+    "device_us": 3.5200000000004366,
+    "self_device_us": 0.0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        32,
+        30,
+        52
+      ],
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 199680
+  },
+  {
+    "operator": "aten::empty_like",
+    "count": 1,
+    "cpu_us": 92.14800000000105,
+    "device_us": 1.7599999999983993,
+    "self_device_us": 0.0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        32,
+        30,
+        52
+      ],
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 199680
+  },
+  {
+    "operator": "aten::empty_strided",
+    "count": 356,
+    "cpu_us": 7907.457000000009,
+    "device_us": 577.1840000001939,
+    "self_device_us": 0.0,
+    "flops": 0,
+    "input_shapes": [
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 5830400,
+    "device_allocator_bytes": 66094080
+  },
+  {
+    "operator": "codec/ctx",
+    "count": 5,
+    "cpu_us": 0,
+    "device_us": 1216.9730000000054,
+    "self_device_us": 1216.9730000000054,
+    "flops": 0,
+    "input_shapes": [],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "[memory]",
+    "count": 176,
+    "cpu_us": 0.0,
+    "device_us": 0,
+    "self_device_us": 0,
+    "flops": 0,
+    "input_shapes": [],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": -28956160
+  },
+  {
+    "operator": "codec/analysis",
+    "count": 5,
+    "cpu_us": 11893.894999999993,
+    "device_us": 487.14299999995274,
+    "self_device_us": 0.0,
+    "flops": 0,
+    "input_shapes": [],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 998400
+  },
+  {
+    "operator": "aten::conv2d",
+    "count": 5,
+    "cpu_us": 764.9090000000033,
+    "device_us": 76.86399999999048,
+    "self_device_us": 0.0,
+    "flops": 287539200,
+    "input_shapes": [
+      [
+        1,
+        16,
+        60,
+        104
+      ],
+      [
+        32,
+        16,
+        3,
+        3
+      ],
+      [
+        32
+      ],
+      [],
+      [],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 3993600
+  },
+  {
+    "operator": "aten::convolution",
+    "count": 5,
+    "cpu_us": 732.4399999999987,
+    "device_us": 76.86399999999048,
+    "self_device_us": 0.0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        16,
+        60,
+        104
+      ],
+      [
+        32,
+        16,
+        3,
+        3
+      ],
+      [
+        32
+      ],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 3993600
+  },
+  {
+    "operator": "aten::_convolution",
+    "count": 5,
+    "cpu_us": 672.330000000009,
+    "device_us": 76.86399999999048,
+    "self_device_us": 0.0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        16,
+        60,
+        104
+      ],
+      [
+        32,
+        16,
+        3,
+        3
+      ],
+      [
+        32
+      ],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 3993600
+  },
+  {
+    "operator": "aten::cudnn_convolution",
+    "count": 5,
+    "cpu_us": 379.5550000000112,
+    "device_us": 57.9199999999837,
+    "self_device_us": 57.9199999999837,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        16,
+        60,
+        104
+      ],
+      [
+        32,
+        16,
+        3,
+        3
+      ],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 3993600
+  },
+  {
+    "operator": "cudaPeekAtLastError",
+    "count": 30,
+    "cpu_us": 7.759999999980209,
+    "device_us": 0,
+    "self_device_us": 0,
+    "flops": 0,
+    "input_shapes": [],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "codec/analysis",
+    "count": 5,
+    "cpu_us": 0,
+    "device_us": 5139.965,
+    "self_device_us": 5139.965,
+    "flops": 0,
+    "input_shapes": [],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "void cudnn::winograd::generateWinogradTilesKernel<0, float, float>(cudnn::winograd::GenerateWinogradTilesParams<float, float>)",
+    "count": 15,
+    "cpu_us": 0,
+    "device_us": 39.42399999996633,
+    "self_device_us": 39.42399999996633,
+    "flops": 0,
+    "input_shapes": [],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "_5x_cudnn_ampere_scudnn_winograd_128x128_ldg1_ldg4_relu_tile148n_nt_v1",
+    "count": 15,
+    "cpu_us": 0,
+    "device_us": 163.45800000000236,
+    "self_device_us": 163.45800000000236,
+    "flops": 0,
+    "input_shapes": [],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::reshape",
+    "count": 72,
+    "cpu_us": 274.8379999999961,
+    "device_us": 0,
+    "self_device_us": 0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        32
+      ],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::view",
+    "count": 72,
+    "cpu_us": 124.78999999996813,
+    "device_us": 0,
+    "self_device_us": 0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        32
+      ],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::add_",
+    "count": 10,
+    "cpu_us": 237.17599999999584,
+    "device_us": 37.53600000001097,
+    "self_device_us": 37.53600000001097,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        32,
+        60,
+        104
+      ],
+      [
+        1,
+        32,
+        1,
+        1
+      ],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<float> >(at::TensorIteratorBase&, at::native::CUDAFunctor_add<float> const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<float> >(at::TensorIteratorBase&, at::native::CUDAFunctor_add<float> const&)::{lambda(int)#1})",
+    "count": 115,
+    "cpu_us": 0,
+    "device_us": 393.86099999999715,
+    "self_device_us": 393.86099999999715,
+    "flops": 0,
+    "input_shapes": [],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::gelu",
+    "count": 10,
+    "cpu_us": 266.86699999999473,
+    "device_us": 28.226000000027852,
+    "self_device_us": 28.226000000027852,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        32,
+        60,
+        104
+      ],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 7987200
+  },
+  {
+    "operator": "void at::native::vectorized_elementwise_kernel<4, at::native::GeluCUDAKernelImpl(at::TensorIteratorBase&, at::native::GeluType)::{lambda()#2}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul> >(int, at::native::GeluCUDAKernelImpl(at::TensorIteratorBase&, at::native::GeluType)::{lambda()#2}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>)",
+    "count": 42,
+    "cpu_us": 0,
+    "device_us": 109.79800000006071,
+    "self_device_us": 109.79800000006071,
+    "flops": 0,
+    "input_shapes": [],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::conv2d",
+    "count": 5,
+    "cpu_us": 433.9040000000132,
+    "device_us": 118.52900000001318,
+    "self_device_us": 0.0,
+    "flops": 143769600,
+    "input_shapes": [
+      [
+        1,
+        32,
+        60,
+        104
+      ],
+      [
+        32,
+        32,
+        3,
+        3
+      ],
+      [
+        32
+      ],
+      [],
+      [],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 998400
+  },
+  {
+    "operator": "aten::convolution",
+    "count": 5,
+    "cpu_us": 412.0639999999912,
+    "device_us": 118.52900000001318,
+    "self_device_us": 0.0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        32,
+        60,
+        104
+      ],
+      [
+        32,
+        32,
+        3,
+        3
+      ],
+      [
+        32
+      ],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 998400
+  },
+  {
+    "operator": "aten::_convolution",
+    "count": 5,
+    "cpu_us": 383.2949999999946,
+    "device_us": 118.52900000001318,
+    "self_device_us": 0.0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        32,
+        60,
+        104
+      ],
+      [
+        32,
+        32,
+        3,
+        3
+      ],
+      [
+        32
+      ],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 998400
+  },
+  {
+    "operator": "aten::cudnn_convolution",
+    "count": 5,
+    "cpu_us": 202.94499999998516,
+    "device_us": 101.69800000001487,
+    "self_device_us": 101.69800000001487,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        32,
+        60,
+        104
+      ],
+      [
+        32,
+        32,
+        3,
+        3
+      ],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 998400
+  },
+  {
+    "operator": "void implicit_convolve_sgemm<float, float, 128, 5, 5, 3, 3, 3, 1, false, false, true>(int, int, int, float const*, int, float*, float const*, kernel_conv_params, unsigned long long, int, float, float, int, float const*, float const*, bool, bool, int, int)",
+    "count": 85,
+    "cpu_us": 0,
+    "device_us": 594.277999999962,
+    "self_device_us": 594.277999999962,
+    "flops": 0,
+    "input_shapes": [],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::add_",
+    "count": 62,
+    "cpu_us": 1101.4390000000567,
+    "device_us": 208.25999999997657,
+    "self_device_us": 208.25999999997657,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        32,
+        30,
+        52
+      ],
+      [
+        1,
+        32,
+        1,
+        1
+      ],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::conv2d",
+    "count": 25,
+    "cpu_us": 1920.908000000025,
+    "device_us": 217.5109999999986,
+    "self_device_us": 0.0,
+    "flops": 79872000,
+    "input_shapes": [
+      [
+        1,
+        32,
+        30,
+        52
+      ],
+      [
+        32,
+        32,
+        1,
+        1
+      ],
+      [
+        32
+      ],
+      [],
+      [],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 4992000
+  },
+  {
+    "operator": "aten::convolution",
+    "count": 25,
+    "cpu_us": 1826.7999999999556,
+    "device_us": 217.5109999999986,
+    "self_device_us": 0.0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        32,
+        30,
+        52
+      ],
+      [
+        32,
+        32,
+        1,
+        1
+      ],
+      [
+        32
+      ],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 4992000
+  },
+  {
+    "operator": "aten::_convolution",
+    "count": 25,
+    "cpu_us": 1700.4909999999727,
+    "device_us": 217.5109999999986,
+    "self_device_us": 0.0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        32,
+        30,
+        52
+      ],
+      [
+        32,
+        32,
+        1,
+        1
+      ],
+      [
+        32
+      ],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 4992000
+  },
+  {
+    "operator": "aten::cudnn_convolution",
+    "count": 25,
+    "cpu_us": 868.9650000000183,
+    "device_us": 133.76200000000244,
+    "self_device_us": 133.76200000000244,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        32,
+        30,
+        52
+      ],
+      [
+        32,
+        32,
+        1,
+        1
+      ],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 4992000
+  },
+  {
+    "operator": "aten::add",
+    "count": 57,
+    "cpu_us": 1177.3810000000449,
+    "device_us": 128.25900000008915,
+    "self_device_us": 128.25900000008915,
+    "flops": 2845440,
+    "input_shapes": [
+      [
+        1,
+        32,
+        30,
+        52
+      ],
+      [
+        1,
+        32,
+        30,
+        52
+      ],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 11381760
+  },
+  {
+    "operator": "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<float>, std::array<char*, 3ul> >(int, at::native::CUDAFunctor_add<float>, std::array<char*, 3ul>)",
+    "count": 66,
+    "cpu_us": 0,
+    "device_us": 139.96900000004462,
+    "self_device_us": 139.96900000004462,
+    "flops": 0,
+    "input_shapes": [],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::conv2d",
+    "count": 23,
+    "cpu_us": 2411.819000000003,
+    "device_us": 167.6170000000384,
+    "self_device_us": 0.0,
+    "flops": 20666880,
+    "input_shapes": [
+      [
+        1,
+        32,
+        30,
+        52
+      ],
+      [
+        32,
+        1,
+        3,
+        3
+      ],
+      [
+        32
+      ],
+      [],
+      [],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 4592640
+  },
+  {
+    "operator": "aten::convolution",
+    "count": 23,
+    "cpu_us": 2321.4609999999884,
+    "device_us": 167.6170000000384,
+    "self_device_us": 0.0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        32,
+        30,
+        52
+      ],
+      [
+        32,
+        1,
+        3,
+        3
+      ],
+      [
+        32
+      ],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 4592640
+  },
+  {
+    "operator": "aten::_convolution",
+    "count": 23,
+    "cpu_us": 2196.361999999972,
+    "device_us": 167.6170000000384,
+    "self_device_us": 0.0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        32,
+        30,
+        52
+      ],
+      [
+        32,
+        1,
+        3,
+        3
+      ],
+      [
+        32
+      ],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 4592640
+  },
+  {
+    "operator": "aten::_conv_depthwise2d",
+    "count": 23,
+    "cpu_us": 1964.4470000000038,
+    "device_us": 167.6170000000384,
+    "self_device_us": 87.80899999999383,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        32,
+        30,
+        52
+      ],
+      [
+        32,
+        1,
+        3,
+        3
+      ],
+      [],
+      [
+        32
+      ],
+      [],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 4592640
+  },
+  {
+    "operator": "aten::fill_",
+    "count": 28,
+    "cpu_us": 112.10899999998219,
+    "device_us": 0,
+    "self_device_us": 0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        0
+      ],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::resize_",
+    "count": 28,
+    "cpu_us": 1442.1800000000294,
+    "device_us": 97.02400000003763,
+    "self_device_us": 0.0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        0
+      ],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 5591040
+  },
+  {
+    "operator": "aten::fill_",
+    "count": 28,
+    "cpu_us": 460.023999999994,
+    "device_us": 47.90399999998772,
+    "self_device_us": 47.90399999998772,
+    "flops": 0,
+    "input_shapes": [
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::set_",
+    "count": 28,
+    "cpu_us": 86.87599999999657,
+    "device_us": 0,
+    "self_device_us": 0,
+    "flops": 0,
+    "input_shapes": [
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": -14336
+  },
+  {
+    "operator": "aten::fill_",
+    "count": 38,
+    "cpu_us": 760.966999999986,
+    "device_us": 49.12000000004991,
+    "self_device_us": 49.12000000004991,
+    "flops": 0,
+    "input_shapes": [
+      [
+        49920
+      ],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "void at::native::(anonymous namespace)::conv_depthwise2d_forward_kernel<3, float, int>(at::GenericPackedTensorAccessor<float const, 4ul, at::DefaultPtrTraits, int>, at::GenericPackedTensorAccessor<float, 4ul, at::DefaultPtrTraits, int>, at::GenericPackedTensorAccessor<float const, 4ul, at::DefaultPtrTraits, int>, at::GenericPackedTensorAccessor<float const, 1ul, at::DefaultPtrTraits, int>, bool, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int)",
+    "count": 23,
+    "cpu_us": 0,
+    "device_us": 87.80899999999383,
+    "self_device_us": 87.80899999999383,
+    "flops": 0,
+    "input_shapes": [],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::conv2d",
+    "count": 28,
+    "cpu_us": 2367.514000000003,
+    "device_us": 259.36000000000786,
+    "self_device_us": 0.0,
+    "flops": 178913280,
+    "input_shapes": [
+      [
+        1,
+        32,
+        30,
+        52
+      ],
+      [
+        64,
+        32,
+        1,
+        1
+      ],
+      [
+        64
+      ],
+      [],
+      [],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 11182080
+  },
+  {
+    "operator": "aten::convolution",
+    "count": 28,
+    "cpu_us": 2269.455000000038,
+    "device_us": 259.36000000000786,
+    "self_device_us": 0.0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        32,
+        30,
+        52
+      ],
+      [
+        64,
+        32,
+        1,
+        1
+      ],
+      [
+        64
+      ],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 11182080
+  },
+  {
+    "operator": "aten::_convolution",
+    "count": 28,
+    "cpu_us": 2129.0750000000335,
+    "device_us": 259.36000000000786,
+    "self_device_us": 0.0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        32,
+        30,
+        52
+      ],
+      [
+        64,
+        32,
+        1,
+        1
+      ],
+      [
+        64
+      ],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 11182080
+  },
+  {
+    "operator": "aten::cudnn_convolution",
+    "count": 28,
+    "cpu_us": 1152.7360000000117,
+    "device_us": 161.34399999999005,
+    "self_device_us": 161.34399999999005,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        32,
+        30,
+        52
+      ],
+      [
+        64,
+        32,
+        1,
+        1
+      ],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 11182080
+  },
+  {
+    "operator": "aten::reshape",
+    "count": 38,
+    "cpu_us": 160.94900000002963,
+    "device_us": 0,
+    "self_device_us": 0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        64
+      ],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::view",
+    "count": 38,
+    "cpu_us": 82.9289999999528,
+    "device_us": 0,
+    "self_device_us": 0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        64
+      ],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::add_",
+    "count": 28,
+    "cpu_us": 519.8839999999727,
+    "device_us": 98.01600000001781,
+    "self_device_us": 98.01600000001781,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        64,
+        30,
+        52
+      ],
+      [
+        1,
+        64,
+        1,
+        1
+      ],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::gelu",
+    "count": 23,
+    "cpu_us": 484.94900000002235,
+    "device_us": 59.362000000026455,
+    "self_device_us": 59.362000000026455,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        64,
+        30,
+        52
+      ],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 9185280
+  },
+  {
+    "operator": "aten::conv2d",
+    "count": 27,
+    "cpu_us": 1919.378999999968,
+    "device_us": 288.513999999941,
+    "self_device_us": 0.0,
+    "flops": 172523520,
+    "input_shapes": [
+      [
+        1,
+        64,
+        30,
+        52
+      ],
+      [
+        32,
+        64,
+        1,
+        1
+      ],
+      [
+        32
+      ],
+      [],
+      [],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 5391360
+  },
+  {
+    "operator": "aten::convolution",
+    "count": 27,
+    "cpu_us": 1818.5,
+    "device_us": 288.513999999941,
+    "self_device_us": 0.0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        64,
+        30,
+        52
+      ],
+      [
+        32,
+        64,
+        1,
+        1
+      ],
+      [
+        32
+      ],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 5391360
+  },
+  {
+    "operator": "aten::_convolution",
+    "count": 27,
+    "cpu_us": 1690.6019999999844,
+    "device_us": 288.513999999941,
+    "self_device_us": 0.0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        64,
+        30,
+        52
+      ],
+      [
+        32,
+        64,
+        1,
+        1
+      ],
+      [
+        32
+      ],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 5391360
+  },
+  {
+    "operator": "aten::cudnn_convolution",
+    "count": 27,
+    "cpu_us": 858.067999999992,
+    "device_us": 197.47399999995469,
+    "self_device_us": 197.47399999995469,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        64,
+        30,
+        52
+      ],
+      [
+        32,
+        64,
+        1,
+        1
+      ],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 5391360
+  },
+  {
+    "operator": "aten::div",
+    "count": 15,
+    "cpu_us": 348.8930000000364,
+    "device_us": 30.01599999998507,
+    "self_device_us": 30.01599999998507,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        32,
+        30,
+        52
+      ],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 2995200
+  },
+  {
+    "operator": "void at::native::vectorized_elementwise_kernel<4, at::native::BUnaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> >, std::array<char*, 2ul> >(int, at::native::BUnaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> >, std::array<char*, 2ul>)",
+    "count": 15,
+    "cpu_us": 0,
+    "device_us": 30.01599999998507,
+    "self_device_us": 30.01599999998507,
+    "flops": 0,
+    "input_shapes": [],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::round",
+    "count": 15,
+    "cpu_us": 333.4280000000108,
+    "device_us": 30.497999999995955,
+    "self_device_us": 30.497999999995955,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        32,
+        30,
+        52
+      ]
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 2995200
+  },
+  {
+    "operator": "void at::native::vectorized_elementwise_kernel<4, at::native::round_kernel_cuda(at::TensorIteratorBase&)::{lambda()#1}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul> >(int, at::native::round_kernel_cuda(at::TensorIteratorBase&)::{lambda()#1}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>)",
+    "count": 15,
+    "cpu_us": 0,
+    "device_us": 30.497999999995955,
+    "self_device_us": 30.497999999995955,
+    "flops": 0,
+    "input_shapes": [],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "codec/prior",
+    "count": 5,
+    "cpu_us": 5815.998000000007,
+    "device_us": 424.32000000003245,
+    "self_device_us": 0.0,
+    "flops": 0,
+    "input_shapes": [],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 1996800
+  },
+  {
+    "operator": "aten::expand_as",
+    "count": 14,
+    "cpu_us": 163.64799999997194,
+    "device_us": 0,
+    "self_device_us": 0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        32,
+        1,
+        1
+      ],
+      [
+        1,
+        32,
+        30,
+        52
+      ]
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::expand",
+    "count": 14,
+    "cpu_us": 108.1600000000144,
+    "device_us": 0,
+    "self_device_us": 0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        32,
+        1,
+        1
+      ],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::as_strided",
+    "count": 14,
+    "cpu_us": 28.10000000002765,
+    "device_us": 0,
+    "self_device_us": 0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        32,
+        1,
+        1
+      ],
+      [],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::conv2d",
+    "count": 5,
+    "cpu_us": 536.0220000000118,
+    "device_us": 88.92799999997442,
+    "self_device_us": 0.0,
+    "flops": 143769600,
+    "input_shapes": [
+      [
+        1,
+        32,
+        30,
+        52
+      ],
+      [
+        32,
+        32,
+        3,
+        3
+      ],
+      [
+        32
+      ],
+      [],
+      [],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 998400
+  },
+  {
+    "operator": "aten::convolution",
+    "count": 5,
+    "cpu_us": 514.9319999999934,
+    "device_us": 88.92799999997442,
+    "self_device_us": 0.0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        32,
+        30,
+        52
+      ],
+      [
+        32,
+        32,
+        3,
+        3
+      ],
+      [
+        32
+      ],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 998400
+  },
+  {
+    "operator": "aten::_convolution",
+    "count": 5,
+    "cpu_us": 485.5519999999924,
+    "device_us": 88.92799999997442,
+    "self_device_us": 0.0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        32,
+        30,
+        52
+      ],
+      [
+        32,
+        32,
+        3,
+        3
+      ],
+      [
+        32
+      ],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 998400
+  },
+  {
+    "operator": "aten::cudnn_convolution",
+    "count": 5,
+    "cpu_us": 285.7250000000131,
+    "device_us": 72.28799999997864,
+    "self_device_us": 72.28799999997864,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        32,
+        30,
+        52
+      ],
+      [
+        32,
+        32,
+        3,
+        3
+      ],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 998400
+  },
+  {
+    "operator": "codec/prior",
+    "count": 5,
+    "cpu_us": 0,
+    "device_us": 5101.181000000011,
+    "self_device_us": 5101.181000000011,
+    "flops": 0,
+    "input_shapes": [],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::gelu",
+    "count": 9,
+    "cpu_us": 190.76199999996606,
+    "device_us": 22.210000000006403,
+    "self_device_us": 22.210000000006403,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        32,
+        30,
+        52
+      ],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 1797120
+  },
+  {
+    "operator": "aten::chunk",
+    "count": 5,
+    "cpu_us": 151.84799999999814,
+    "device_us": 0,
+    "self_device_us": 0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        64,
+        30,
+        52
+      ],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::split",
+    "count": 5,
+    "cpu_us": 130.0480000000207,
+    "device_us": 0,
+    "self_device_us": 0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        64,
+        30,
+        52
+      ],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::narrow",
+    "count": 10,
+    "cpu_us": 86.54800000001705,
+    "device_us": 0,
+    "self_device_us": 0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        64,
+        30,
+        52
+      ],
+      [],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::slice",
+    "count": 10,
+    "cpu_us": 51.20899999996982,
+    "device_us": 0,
+    "self_device_us": 0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        64,
+        30,
+        52
+      ],
+      [],
+      [],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::as_strided",
+    "count": 10,
+    "cpu_us": 11.840000000003783,
+    "device_us": 0,
+    "self_device_us": 0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        64,
+        30,
+        52
+      ],
+      [],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::clamp",
+    "count": 10,
+    "cpu_us": 252.64500000001135,
+    "device_us": 21.95199999999022,
+    "self_device_us": 21.95199999999022,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        32,
+        30,
+        52
+      ],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 1996800
+  },
+  {
+    "operator": "aten::to",
+    "count": 335,
+    "cpu_us": 13901.729999999901,
+    "device_us": 1745.5410000001502,
+    "self_device_us": 0.0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        32,
+        30,
+        52
+      ],
+      [],
+      [],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 64896000
+  },
+  {
+    "operator": "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::launch_clamp_scalar(at::TensorIteratorBase&, c10::Scalar, c10::Scalar, at::native::detail::ClampLimits)::{lambda()#1}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul> >(int, at::native::(anonymous namespace)::launch_clamp_scalar(at::TensorIteratorBase&, c10::Scalar, c10::Scalar, at::native::detail::ClampLimits)::{lambda()#1}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>)",
+    "count": 15,
+    "cpu_us": 0,
+    "device_us": 32.51199999998789,
+    "self_device_us": 32.51199999998789,
+    "flops": 0,
+    "input_shapes": [],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::exp",
+    "count": 5,
+    "cpu_us": 115.99700000002485,
+    "device_us": 11.135999999998603,
+    "self_device_us": 11.135999999998603,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        32,
+        30,
+        52
+      ]
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 998400
+  },
+  {
+    "operator": "void at::native::vectorized_elementwise_kernel<4, at::native::exp_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul> >(int, at::native::exp_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>)",
+    "count": 5,
+    "cpu_us": 0,
+    "device_us": 11.135999999998603,
+    "self_device_us": 11.135999999998603,
+    "flops": 0,
+    "input_shapes": [],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "main_entropy/build_indexes",
+    "count": 5,
+    "cpu_us": 32211.157999999996,
+    "device_us": 3536.201000000372,
+    "self_device_us": 0.0,
+    "flops": 0,
+    "input_shapes": [],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 998400
+  },
+  {
+    "operator": "LowerBoundFunction",
+    "count": 10,
+    "cpu_us": 608.8800000000192,
+    "device_us": 34.62299999999959,
+    "self_device_us": 0.0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        32,
+        30,
+        52
+      ],
+      [
+        1
+      ]
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 1996800
+  },
+  {
+    "operator": "aten::max",
+    "count": 10,
+    "cpu_us": 374.39499999998225,
+    "device_us": 34.62299999999959,
+    "self_device_us": 0.0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        32,
+        30,
+        52
+      ],
+      [
+        1
+      ]
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 1996800
+  },
+  {
+    "operator": "aten::maximum",
+    "count": 10,
+    "cpu_us": 347.7449999999735,
+    "device_us": 34.62299999999959,
+    "self_device_us": 34.62299999999959,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        32,
+        30,
+        52
+      ],
+      [
+        1
+      ]
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 1996800
+  },
+  {
+    "operator": "main_entropy/build_indexes",
+    "count": 5,
+    "cpu_us": 0,
+    "device_us": 31523.475000000006,
+    "self_device_us": 31523.475000000006,
+    "flops": 0,
+    "input_shapes": [],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<float, float, float, at::native::maximum_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#2}::operator()() const::{lambda(float, float)#1}> >(at::TensorIteratorBase&, at::native::BinaryFunctor<float, float, float, at::native::maximum_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#2}::operator()() const::{lambda(float, float)#1}> const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<float, float, float, at::native::maximum_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#2}::operator()() const::{lambda(float, float)#1}> >(at::TensorIteratorBase&, at::native::BinaryFunctor<float, float, float, at::native::maximum_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#2}::operator()() const::{lambda(float, float)#1}> const&)::{lambda(int)#1})",
+    "count": 10,
+    "cpu_us": 0,
+    "device_us": 34.62299999999959,
+    "self_device_us": 34.62299999999959,
+    "flops": 0,
+    "input_shapes": [],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::new_full",
+    "count": 5,
+    "cpu_us": 237.10600000000704,
+    "device_us": 17.535000000003492,
+    "self_device_us": 0.0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        32,
+        30,
+        52
+      ],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 998400
+  },
+  {
+    "operator": "aten::new_empty",
+    "count": 5,
+    "cpu_us": 152.30700000002253,
+    "device_us": 8.89600000000064,
+    "self_device_us": 0.0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        32,
+        30,
+        52
+      ],
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 998400
+  },
+  {
+    "operator": "aten::_to_copy",
+    "count": 325,
+    "cpu_us": 13244.496000000014,
+    "device_us": 1745.5410000001502,
+    "self_device_us": 0.0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        32,
+        30,
+        52
+      ],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 64896000
+  },
+  {
+    "operator": "void at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<int>, std::array<char*, 1ul> >(int, at::native::FillFunctor<int>, std::array<char*, 1ul>)",
+    "count": 325,
+    "cpu_us": 0,
+    "device_us": 566.6880000001838,
+    "self_device_us": 566.6880000001838,
+    "flops": 0,
+    "input_shapes": [],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::copy_",
+    "count": 330,
+    "cpu_us": 4445.8150000001915,
+    "device_us": 1189.924999999981,
+    "self_device_us": 1189.924999999981,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        32,
+        30,
+        52
+      ],
+      [
+        1,
+        32,
+        30,
+        52
+      ],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#3}::operator()() const::{lambda(int)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#3}::operator()() const::{lambda(int)#1}, std::array<char*, 2ul>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1>)",
+    "count": 325,
+    "cpu_us": 0,
+    "device_us": 1178.8529999999664,
+    "self_device_us": 1178.8529999999664,
+    "flops": 0,
+    "input_shapes": [],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::slice",
+    "count": 5,
+    "cpu_us": 52.979000000006636,
+    "device_us": 0,
+    "self_device_us": 0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        64
+      ],
+      [],
+      [],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::as_strided",
+    "count": 5,
+    "cpu_us": 8.610000000007858,
+    "device_us": 0,
+    "self_device_us": 0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        64
+      ],
+      [],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::unbind",
+    "count": 5,
+    "cpu_us": 1459.6280000000042,
+    "device_us": 0,
+    "self_device_us": 0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        63
+      ],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::select",
+    "count": 315,
+    "cpu_us": 931.898000000052,
+    "device_us": 0,
+    "self_device_us": 0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        63
+      ],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::as_strided",
+    "count": 315,
+    "cpu_us": 154.69000000004598,
+    "device_us": 0,
+    "self_device_us": 0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        63
+      ],
+      [],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::le",
+    "count": 315,
+    "cpu_us": 6140.490999999856,
+    "device_us": 1122.084000000119,
+    "self_device_us": 1122.084000000119,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        32,
+        30,
+        52
+      ],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 15805440
+  },
+  {
+    "operator": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::(anonymous namespace)::CompareFunctor<float> >(at::TensorIteratorBase&, at::native::(anonymous namespace)::CompareFunctor<float> const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::(anonymous namespace)::CompareFunctor<float> >(at::TensorIteratorBase&, at::native::(anonymous namespace)::CompareFunctor<float> const&)::{lambda(int)#1})",
+    "count": 315,
+    "cpu_us": 0,
+    "device_us": 1122.084000000119,
+    "self_device_us": 1122.084000000119,
+    "flops": 0,
+    "input_shapes": [],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::sub_",
+    "count": 320,
+    "cpu_us": 4516.707000000119,
+    "device_us": 672.4820000001055,
+    "self_device_us": 672.4820000001055,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        32,
+        30,
+        52
+      ],
+      [
+        1,
+        32,
+        30,
+        52
+      ],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<int>, std::array<char*, 3ul> >(int, at::native::CUDAFunctor_add<int>, std::array<char*, 3ul>)",
+    "count": 315,
+    "cpu_us": 0,
+    "device_us": 661.7940000000963,
+    "self_device_us": 661.7940000000963,
+    "flops": 0,
+    "input_shapes": [],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "main_entropy/compress",
+    "count": 5,
+    "cpu_us": 50355.155000000006,
+    "device_us": 451.685000000085,
+    "self_device_us": 0.0,
+    "flops": 0,
+    "input_shapes": [],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::clone",
+    "count": 5,
+    "cpu_us": 300.3850000000166,
+    "device_us": 19.808000000026368,
+    "self_device_us": 0.0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        32,
+        30,
+        52
+      ],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 998400
+  },
+  {
+    "operator": "main_entropy/compress",
+    "count": 5,
+    "cpu_us": 0,
+    "device_us": 19418.02200000002,
+    "self_device_us": 19418.02200000002,
+    "flops": 0,
+    "input_shapes": [],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "cudaMemcpyAsync",
+    "count": 35,
+    "cpu_us": 1384.2009999999864,
+    "device_us": 0,
+    "self_device_us": 0,
+    "flops": 0,
+    "input_shapes": [],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "Memcpy DtoD (Device -> Device)",
+    "count": 5,
+    "cpu_us": 0,
+    "device_us": 11.072000000014668,
+    "self_device_us": 11.072000000014668,
+    "flops": 0,
+    "input_shapes": [],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::select",
+    "count": 10,
+    "cpu_us": 89.37999999997555,
+    "device_us": 0,
+    "self_device_us": 0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        32,
+        30,
+        52
+      ],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::as_strided",
+    "count": 10,
+    "cpu_us": 15.379999999990105,
+    "device_us": 0,
+    "self_device_us": 0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        32,
+        30,
+        52
+      ],
+      [],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::reshape",
+    "count": 10,
+    "cpu_us": 50.10800000000745,
+    "device_us": 0,
+    "self_device_us": 0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        32,
+        30,
+        52
+      ],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::view",
+    "count": 10,
+    "cpu_us": 30.29999999998836,
+    "device_us": 0,
+    "self_device_us": 0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        32,
+        30,
+        52
+      ],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::to",
+    "count": 10,
+    "cpu_us": 2.040000000022701,
+    "device_us": 0,
+    "self_device_us": 0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        49920
+      ],
+      [],
+      [],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::resolve_conj",
+    "count": 10,
+    "cpu_us": 3.959999999970023,
+    "device_us": 0,
+    "self_device_us": 0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        49920
+      ]
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::resolve_neg",
+    "count": 10,
+    "cpu_us": 2.1200000000171713,
+    "device_us": 0,
+    "self_device_us": 0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        49920
+      ]
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::to",
+    "count": 10,
+    "cpu_us": 1200.6919999999664,
+    "device_us": 154.43200000000797,
+    "self_device_us": 0.0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        49920
+      ],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 1996800,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::_to_copy",
+    "count": 10,
+    "cpu_us": 1179.5119999999952,
+    "device_us": 154.43200000000797,
+    "self_device_us": 0.0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        49920
+      ],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 1996800,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::copy_",
+    "count": 10,
+    "cpu_us": 619.814000000013,
+    "device_us": 154.43200000000797,
+    "self_device_us": 154.43200000000797,
+    "flops": 0,
+    "input_shapes": [
+      [
+        49920
+      ],
+      [
+        49920
+      ],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "Memcpy DtoH (Device -> Pageable)",
+    "count": 25,
+    "cpu_us": 0,
+    "device_us": 382.46600000002945,
+    "self_device_us": 382.46600000002945,
+    "flops": 0,
+    "input_shapes": [],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "cudaStreamSynchronize",
+    "count": 30,
+    "cpu_us": 135.78999999994994,
+    "device_us": 0,
+    "self_device_us": 0,
+    "flops": 0,
+    "input_shapes": [],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::resolve_conj",
+    "count": 5,
+    "cpu_us": 1.0799999999944703,
+    "device_us": 0,
+    "self_device_us": 0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        64,
+        2993
+      ]
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::resolve_neg",
+    "count": 5,
+    "cpu_us": 0.5999999999767169,
+    "device_us": 0,
+    "self_device_us": 0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        64,
+        2993
+      ]
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::to",
+    "count": 5,
+    "cpu_us": 916.6759999999849,
+    "device_us": 209.2489999999816,
+    "self_device_us": 0.0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        64,
+        2993
+      ],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 3831040,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::_to_copy",
+    "count": 5,
+    "cpu_us": 906.846999999987,
+    "device_us": 209.2489999999816,
+    "self_device_us": 0.0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        64,
+        2993
+      ],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 3831040,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::fill_",
+    "count": 5,
+    "cpu_us": 250.4659999999858,
+    "device_us": 0,
+    "self_device_us": 0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        64,
+        2993
+      ],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::copy_",
+    "count": 5,
+    "cpu_us": 608.6310000000012,
+    "device_us": 209.2489999999816,
+    "self_device_us": 209.2489999999816,
+    "flops": 0,
+    "input_shapes": [
+      [
+        64,
+        2993
+      ],
+      [
+        64,
+        2993
+      ],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::to",
+    "count": 10,
+    "cpu_us": 1.599999999983993,
+    "device_us": 0,
+    "self_device_us": 0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        64
+      ],
+      [],
+      [],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::resolve_conj",
+    "count": 10,
+    "cpu_us": 1.8000000000101863,
+    "device_us": 0,
+    "self_device_us": 0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        64
+      ]
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::resolve_neg",
+    "count": 10,
+    "cpu_us": 1.2299999999740976,
+    "device_us": 0,
+    "self_device_us": 0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        64
+      ]
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::to",
+    "count": 10,
+    "cpu_us": 372.93400000002293,
+    "device_us": 18.785000000039872,
+    "self_device_us": 0.0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        64
+      ],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 2560,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::_to_copy",
+    "count": 10,
+    "cpu_us": 355.96399999999994,
+    "device_us": 18.785000000039872,
+    "self_device_us": 0.0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        64
+      ],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 2560,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::fill_",
+    "count": 10,
+    "cpu_us": 14.890000000021246,
+    "device_us": 0,
+    "self_device_us": 0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        64
+      ],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::copy_",
+    "count": 10,
+    "cpu_us": 260.8660000000018,
+    "device_us": 18.785000000039872,
+    "self_device_us": 18.785000000039872,
+    "flops": 0,
+    "input_shapes": [
+      [
+        64
+      ],
+      [
+        64
+      ],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::sub",
+    "count": 10,
+    "cpu_us": 285.19499999996333,
+    "device_us": 20.990999999950873,
+    "self_device_us": 20.990999999950873,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        32,
+        30,
+        52
+      ],
+      [
+        1,
+        32,
+        30,
+        52
+      ],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 1996800
+  },
+  {
+    "operator": "aten::abs",
+    "count": 5,
+    "cpu_us": 431.3240000000078,
+    "device_us": 27.263999999995576,
+    "self_device_us": 0.0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        32,
+        30,
+        52
+      ]
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 998400
+  },
+  {
+    "operator": "aten::abs",
+    "count": 5,
+    "cpu_us": 334.6260000000184,
+    "device_us": 27.263999999995576,
+    "self_device_us": 10.048000000002503,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        32,
+        30,
+        52
+      ],
+      [
+        0
+      ]
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 998400
+  },
+  {
+    "operator": "void at::native::vectorized_elementwise_kernel<4, at::native::AbsFunctor<float>, std::array<char*, 2ul> >(int, at::native::AbsFunctor<float>, std::array<char*, 2ul>)",
+    "count": 5,
+    "cpu_us": 0,
+    "device_us": 10.048000000002503,
+    "self_device_us": 10.048000000002503,
+    "flops": 0,
+    "input_shapes": [],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::rsub",
+    "count": 10,
+    "cpu_us": 279.17600000000675,
+    "device_us": 19.90500000004249,
+    "self_device_us": 0.0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        32,
+        30,
+        52
+      ],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 1996800
+  },
+  {
+    "operator": "aten::sub",
+    "count": 10,
+    "cpu_us": 214.7359999999826,
+    "device_us": 19.90500000004249,
+    "self_device_us": 19.90500000004249,
+    "flops": 0,
+    "input_shapes": [
+      [],
+      [
+        1,
+        32,
+        30,
+        52
+      ],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 1996800
+  },
+  {
+    "operator": "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctorOnOther_add<float>, std::array<char*, 2ul> >(int, at::native::CUDAFunctorOnOther_add<float>, std::array<char*, 2ul>)",
+    "count": 10,
+    "cpu_us": 0,
+    "device_us": 19.90500000004249,
+    "self_device_us": 19.90500000004249,
+    "flops": 0,
+    "input_shapes": [],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::div",
+    "count": 10,
+    "cpu_us": 187.12900000002264,
+    "device_us": 23.935999999979686,
+    "self_device_us": 23.935999999979686,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        32,
+        30,
+        52
+      ],
+      [
+        1,
+        32,
+        30,
+        52
+      ]
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 1996800
+  },
+  {
+    "operator": "void at::native::vectorized_elementwise_kernel<4, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::DivFunctor<float> >, std::array<char*, 3ul> >(int, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::DivFunctor<float> >, std::array<char*, 3ul>)",
+    "count": 10,
+    "cpu_us": 0,
+    "device_us": 23.935999999979686,
+    "self_device_us": 23.935999999979686,
+    "flops": 0,
+    "input_shapes": [],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::mul",
+    "count": 25,
+    "cpu_us": 545.8910000000251,
+    "device_us": 49.75999999994383,
+    "self_device_us": 49.75999999994383,
+    "flops": 1248000,
+    "input_shapes": [
+      [
+        1,
+        32,
+        30,
+        52
+      ],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 4992000
+  },
+  {
+    "operator": "void at::native::vectorized_elementwise_kernel<4, at::native::AUnaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> >, std::array<char*, 2ul> >(int, at::native::AUnaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> >, std::array<char*, 2ul>)",
+    "count": 25,
+    "cpu_us": 0,
+    "device_us": 49.75999999994383,
+    "self_device_us": 49.75999999994383,
+    "flops": 0,
+    "input_shapes": [],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::erfc",
+    "count": 10,
+    "cpu_us": 185.74899999995978,
+    "device_us": 27.26600000000326,
+    "self_device_us": 27.26600000000326,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        32,
+        30,
+        52
+      ]
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 1996800
+  },
+  {
+    "operator": "cuLaunchKernel",
+    "count": 10,
+    "cpu_us": 64.32000000003609,
+    "device_us": 0,
+    "self_device_us": 0,
+    "flops": 0,
+    "input_shapes": [],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "erfc_kernel_vectorized4_kernel",
+    "count": 10,
+    "cpu_us": 0,
+    "device_us": 27.26600000000326,
+    "self_device_us": 27.26600000000326,
+    "flops": 0,
+    "input_shapes": [],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::clamp_min",
+    "count": 5,
+    "cpu_us": 100.99599999999919,
+    "device_us": 10.559999999997672,
+    "self_device_us": 10.559999999997672,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        32,
+        30,
+        52
+      ],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 998400
+  },
+  {
+    "operator": "aten::log2",
+    "count": 5,
+    "cpu_us": 102.65999999997439,
+    "device_us": 12.318999999981315,
+    "self_device_us": 12.318999999981315,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        32,
+        30,
+        52
+      ]
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 998400
+  },
+  {
+    "operator": "void at::native::vectorized_elementwise_kernel<4, at::native::log2_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul> >(int, at::native::log2_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>)",
+    "count": 5,
+    "cpu_us": 0,
+    "device_us": 12.318999999981315,
+    "self_device_us": 12.318999999981315,
+    "flops": 0,
+    "input_shapes": [],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::sum",
+    "count": 5,
+    "cpu_us": 222.6459999999861,
+    "device_us": 50.88000000000466,
+    "self_device_us": 50.88000000000466,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        32,
+        30,
+        52
+      ],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 2560
+  },
+  {
+    "operator": "aten::as_strided",
+    "count": 5,
+    "cpu_us": 10.170000000012806,
+    "device_us": 0,
+    "self_device_us": 0,
+    "flops": 0,
+    "input_shapes": [
+      [],
+      [],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_functor<float, float, float>::operator()(at::TensorIterator&)::{lambda(float, float)#1}>, unsigned int, float, 4, 4> >(at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_functor<float, float, float>::operator()(at::TensorIterator&)::{lambda(float, float)#1}>, unsigned int, float, 4, 4>)",
+    "count": 5,
+    "cpu_us": 0,
+    "device_us": 50.88000000000466,
+    "self_device_us": 50.88000000000466,
+    "flops": 0,
+    "input_shapes": [],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::item",
+    "count": 5,
+    "cpu_us": 189.4979999999996,
+    "device_us": 8.064000000020314,
+    "self_device_us": 0.0,
+    "flops": 0,
+    "input_shapes": [
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::_local_scalar_dense",
+    "count": 5,
+    "cpu_us": 153.3079999999827,
+    "device_us": 8.064000000020314,
+    "self_device_us": 8.064000000020314,
+    "flops": 0,
+    "input_shapes": [
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "Memcpy DtoH (Device -> Pinned)",
+    "count": 5,
+    "cpu_us": 0,
+    "device_us": 8.064000000020314,
+    "self_device_us": 8.064000000020314,
+    "flops": 0,
+    "input_shapes": [],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "codec/synthesis",
+    "count": 5,
+    "cpu_us": 7030.510999999984,
+    "device_us": 1747.8390000002983,
+    "self_device_us": 0.0,
+    "flops": 0,
+    "input_shapes": [],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 2995200
+  },
+  {
+    "operator": "codec/synthesis",
+    "count": 15,
+    "cpu_us": 0,
+    "device_us": 9337.229000000021,
+    "self_device_us": 9337.229000000021,
+    "flops": 0,
+    "input_shapes": [],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::conv_transpose2d",
+    "count": 5,
+    "cpu_us": 2324.101999999999,
+    "device_us": 1365.8450000002558,
+    "self_device_us": 0.0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        32,
+        30,
+        52
+      ],
+      [
+        32,
+        32,
+        4,
+        4
+      ],
+      [
+        32
+      ],
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 3993600
+  },
+  {
+    "operator": "aten::convolution",
+    "count": 5,
+    "cpu_us": 2307.022000000019,
+    "device_us": 1365.8450000002558,
+    "self_device_us": 0.0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        32,
+        30,
+        52
+      ],
+      [
+        32,
+        32,
+        4,
+        4
+      ],
+      [
+        32
+      ],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 3993600
+  },
+  {
+    "operator": "aten::_convolution",
+    "count": 5,
+    "cpu_us": 2283.4519999999975,
+    "device_us": 1365.8450000002558,
+    "self_device_us": 0.0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        32,
+        30,
+        52
+      ],
+      [
+        32,
+        32,
+        4,
+        4
+      ],
+      [
+        32
+      ],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 3993600
+  },
+  {
+    "operator": "aten::cudnn_convolution_transpose",
+    "count": 5,
+    "cpu_us": 2077.368000000024,
+    "device_us": 1347.2530000002516,
+    "self_device_us": 1347.2530000002516,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        32,
+        30,
+        52
+      ],
+      [
+        32,
+        32,
+        4,
+        4
+      ],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 3993600
+  },
+  {
+    "operator": "cudaEventRecord",
+    "count": 50,
+    "cpu_us": 71.57000000000698,
+    "device_us": 0,
+    "self_device_us": 0,
+    "flops": 0,
+    "input_shapes": [],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "cudaStreamWaitEvent",
+    "count": 140,
+    "cpu_us": 108.05899999998655,
+    "device_us": 0,
+    "self_device_us": 0,
+    "flops": 0,
+    "input_shapes": [],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "void fft2d_r2c_32x32<float, false, 1u, false>(float2*, float const*, int, int, int, int, int, int, int, int, int, cudnn::reduced_divisor, bool, int2, int, int)",
+    "count": 5,
+    "cpu_us": 0,
+    "device_us": 47.425999999999476,
+    "self_device_us": 47.425999999999476,
+    "flops": 0,
+    "input_shapes": [],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "void fft2d_r2c_32x32<float, true, 0u, false>(float2*, float const*, int, int, int, int, int, int, int, int, int, cudnn::reduced_divisor, bool, int2, int, int)",
+    "count": 60,
+    "cpu_us": 0,
+    "device_us": 537.2200000000666,
+    "self_device_us": 537.2200000000666,
+    "flops": 0,
+    "input_shapes": [],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "std::enable_if<!(false), void>::type internal::gemvx::kernel<int, int, float2, float2, float2, float2, false, true, false, false, 6, false, cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<float2 const>, cublasGemvTensorStridedBatched<float2 const>, cublasGemvTensorStridedBatched<float2>, float2> >(cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<float2 const>, cublasGemvTensorStridedBatched<float2 const>, cublasGemvTensorStridedBatched<float2>, float2>)",
+    "count": 60,
+    "cpu_us": 0,
+    "device_us": 240.8690000000861,
+    "self_device_us": 240.8690000000861,
+    "flops": 0,
+    "input_shapes": [],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "void fft2d_c2r_32x32<float, false, false, 0u, false, false>(float*, float2 const*, int, int, int, int, int, int, int, int, int, float, float, cudnn::reduced_divisor, bool, float*, float*, int2, cudnnActivationStruct, int, int)",
+    "count": 60,
+    "cpu_us": 0,
+    "device_us": 521.7380000000994,
+    "self_device_us": 521.7380000000994,
+    "flops": 0,
+    "input_shapes": [],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::conv2d",
+    "count": 5,
+    "cpu_us": 451.2230000000054,
+    "device_us": 90.17799999999261,
+    "self_device_us": 0.0,
+    "flops": 287539200,
+    "input_shapes": [
+      [
+        1,
+        32,
+        60,
+        104
+      ],
+      [
+        16,
+        32,
+        3,
+        3
+      ],
+      [
+        16
+      ],
+      [],
+      [],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 1996800
+  },
+  {
+    "operator": "aten::convolution",
+    "count": 5,
+    "cpu_us": 431.8730000000214,
+    "device_us": 90.17799999999261,
+    "self_device_us": 0.0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        32,
+        60,
+        104
+      ],
+      [
+        16,
+        32,
+        3,
+        3
+      ],
+      [
+        16
+      ],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 1996800
+  },
+  {
+    "operator": "aten::_convolution",
+    "count": 5,
+    "cpu_us": 395.44499999999243,
+    "device_us": 90.17799999999261,
+    "self_device_us": 0.0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        32,
+        60,
+        104
+      ],
+      [
+        16,
+        32,
+        3,
+        3
+      ],
+      [
+        16
+      ],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 1996800
+  },
+  {
+    "operator": "aten::cudnn_convolution",
+    "count": 5,
+    "cpu_us": 233.91599999999744,
+    "device_us": 72.67400000000634,
+    "self_device_us": 72.67400000000634,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        32,
+        60,
+        104
+      ],
+      [
+        16,
+        32,
+        3,
+        3
+      ],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 1996800
+  },
+  {
+    "operator": "aten::reshape",
+    "count": 5,
+    "cpu_us": 17.290000000000873,
+    "device_us": 0,
+    "self_device_us": 0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        16
+      ],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::view",
+    "count": 5,
+    "cpu_us": 7.350000000005821,
+    "device_us": 0,
+    "self_device_us": 0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        16
+      ],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::add_",
+    "count": 5,
+    "cpu_us": 84.87899999999354,
+    "device_us": 17.503999999986263,
+    "self_device_us": 17.503999999986263,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        16,
+        60,
+        104
+      ],
+      [
+        1,
+        16,
+        1,
+        1
+      ],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::alias",
+    "count": 5,
+    "cpu_us": 31.909999999996217,
+    "device_us": 0,
+    "self_device_us": 0,
+    "flops": 0,
+    "input_shapes": [
+      [
+        1,
+        16,
+        60,
+        104
+      ]
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "codec/update_state",
+    "count": 5,
+    "cpu_us": 2681.666999999994,
+    "device_us": 249.66700000003038,
+    "self_device_us": 0.0,
+    "flops": 0,
+    "input_shapes": [],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 998400
+  },
+  {
+    "operator": "codec/update_state",
+    "count": 5,
+    "cpu_us": 0,
+    "device_us": 2166.3610000000044,
+    "self_device_us": 2166.3610000000044,
+    "flops": 0,
+    "input_shapes": [],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::mul",
+    "count": 4,
+    "cpu_us": 136.27799999999115,
+    "device_us": 13.792000000030384,
+    "self_device_us": 13.792000000030384,
+    "flops": 128,
+    "input_shapes": [
+      [
+        1,
+        32,
+        1,
+        1
+      ],
+      [
+        1,
+        32,
+        30,
+        52
+      ]
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 798720
+  },
+  {
+    "operator": "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > const&)::{lambda(int)#1})",
+    "count": 4,
+    "cpu_us": 0,
+    "device_us": 13.792000000030384,
+    "self_device_us": 13.792000000030384,
+    "flops": 0,
+    "input_shapes": [],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "aten::add",
+    "count": 4,
+    "cpu_us": 85.09900000000198,
+    "device_us": 12.576000000000931,
+    "self_device_us": 12.576000000000931,
+    "flops": 199680,
+    "input_shapes": [
+      [
+        1,
+        32,
+        30,
+        52
+      ],
+      [
+        1,
+        32,
+        1,
+        1
+      ],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 798720
+  },
+  {
+    "operator": "aten::cat",
+    "count": 5,
+    "cpu_us": 174.3880000000063,
+    "device_us": 20.703000000008615,
+    "self_device_us": 20.703000000008615,
+    "flops": 0,
+    "input_shapes": [
+      [],
+      []
+    ],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 3594240
+  },
+  {
+    "operator": "void at::native::(anonymous namespace)::CatArrayBatchedCopy_aligned16_contig<at::native::(anonymous namespace)::OpaqueType<4u>, unsigned int, 4, 128, 1>(at::native::(anonymous namespace)::OpaqueType<4u>*, at::native::(anonymous namespace)::CatArrInputTensorMetadata<at::native::(anonymous namespace)::OpaqueType<4u>, unsigned int, 128, 1>, at::native::(anonymous namespace)::TensorSizeStride<unsigned int, 4u>, int, unsigned int)",
+    "count": 5,
+    "cpu_us": 0,
+    "device_us": 20.703000000008615,
+    "self_device_us": 20.703000000008615,
+    "flops": 0,
+    "input_shapes": [],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  },
+  {
+    "operator": "cudaDeviceSynchronize",
+    "count": 2,
+    "cpu_us": 15.070000000006985,
+    "device_us": 0,
+    "self_device_us": 0,
+    "flops": 0,
+    "input_shapes": [],
+    "cpu_allocator_bytes": 0,
+    "device_allocator_bytes": 0
+  }
+]

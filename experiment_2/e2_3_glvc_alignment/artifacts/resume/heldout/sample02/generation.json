@@ -1,0 +1,27 @@
+{
+  "index": 2,
+  "category": "low_motion",
+  "prompt": "An ancient bronze key lies on blue velvet inside a quiet museum case, the camera remains still and reflections barely change.",
+  "seed": 2026120302,
+  "frames": 17,
+  "role": "independent_test",
+  "path": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_3_glvc_alignment/artifacts/resume/heldout/sample02/final_latent.pt",
+  "shape": [
+    16,
+    5,
+    60,
+    104
+  ],
+  "sha256": "53239b91dc28cce2250e7f1097c859e1bff911b20e0253038b653e0c14f40ed1",
+  "seconds": 38.03030514717102,
+  "wan_model_dir": "/mnt/data_hdd/models/Wan2.1-T2V-1.3B",
+  "attention_backend": "torch SDPA with explicit padding mask",
+  "sampling_steps": 50,
+  "shift": 5.0,
+  "guide_scale": 5.0,
+  "solver": "unipc",
+  "fps": 16,
+  "source_vae_decode_executed": false,
+  "selection_checkpoint_sha256": "f7c6e5caaec1cf2ad809dda1b8c47bb1772576d48c732ce07b1a61108451a87a",
+  "selection_frozen_unix": 1796271811.1495748
+}

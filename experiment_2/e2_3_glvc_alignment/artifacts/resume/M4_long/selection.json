@@ -1,0 +1,20 @@
+{
+  "candidates": [
+    {
+      "window": 2,
+      "mean_bytes": 23314.88888888889,
+      "checkpoint": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_3_glvc_alignment/artifacts/resume/M4_bptt2/model.pt"
+    },
+    {
+      "window": 5,
+      "mean_bytes": 22752.222222222223,
+      "checkpoint": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_3_glvc_alignment/artifacts/resume/M4_bptt5/model.pt"
+    }
+  ],
+  "selected": {
+    "window": 5,
+    "mean_bytes": 22752.222222222223,
+    "checkpoint": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_3_glvc_alignment/artifacts/resume/M4_bptt5/model.pt"
+  },
+  "criterion": "lowest actual mean bytes at identical frozen reconstruction on development set"
+}

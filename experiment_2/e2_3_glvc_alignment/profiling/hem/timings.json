@@ -1,0 +1,222 @@
+[
+  {
+    "model": "H5",
+    "device": "cpu",
+    "repeat": 0,
+    "encode_seconds": 0.17908080806955695,
+    "decode_seconds": 0.17462982656434178,
+    "actual_bytes": 26617,
+    "spatial_groups_per_slice": 2,
+    "hyper_channels": 8,
+    "scope": "same initialization and 5k joint budget; latency points are not claimed equal-quality"
+  },
+  {
+    "model": "H5",
+    "device": "cpu",
+    "repeat": 1,
+    "encode_seconds": 0.18862625304609537,
+    "decode_seconds": 0.17893436085432768,
+    "actual_bytes": 26617,
+    "spatial_groups_per_slice": 2,
+    "hyper_channels": 8,
+    "scope": "same initialization and 5k joint budget; latency points are not claimed equal-quality"
+  },
+  {
+    "model": "H5",
+    "device": "cpu",
+    "repeat": 2,
+    "encode_seconds": 0.19158127903938293,
+    "decode_seconds": 0.18143025320023298,
+    "actual_bytes": 26617,
+    "spatial_groups_per_slice": 2,
+    "hyper_channels": 8,
+    "scope": "same initialization and 5k joint budget; latency points are not claimed equal-quality"
+  },
+  {
+    "model": "H5",
+    "device": "cpu",
+    "repeat": 3,
+    "encode_seconds": 0.1921521290205419,
+    "decode_seconds": 0.18004170432686806,
+    "actual_bytes": 26617,
+    "spatial_groups_per_slice": 2,
+    "hyper_channels": 8,
+    "scope": "same initialization and 5k joint budget; latency points are not claimed equal-quality"
+  },
+  {
+    "model": "H5",
+    "device": "cpu",
+    "repeat": 4,
+    "encode_seconds": 0.1892957533709705,
+    "decode_seconds": 0.17639315966516733,
+    "actual_bytes": 26617,
+    "spatial_groups_per_slice": 2,
+    "hyper_channels": 8,
+    "scope": "same initialization and 5k joint budget; latency points are not claimed equal-quality"
+  },
+  {
+    "model": "H5",
+    "device": "cuda",
+    "repeat": 0,
+    "encode_seconds": 0.11042971583083272,
+    "decode_seconds": 0.44615768594667315,
+    "actual_bytes": 26707,
+    "spatial_groups_per_slice": 2,
+    "hyper_channels": 8,
+    "scope": "same initialization and 5k joint budget; latency points are not claimed equal-quality"
+  },
+  {
+    "model": "H5",
+    "device": "cuda",
+    "repeat": 1,
+    "encode_seconds": 0.1129970969632268,
+    "decode_seconds": 0.11822762712836266,
+    "actual_bytes": 26707,
+    "spatial_groups_per_slice": 2,
+    "hyper_channels": 8,
+    "scope": "same initialization and 5k joint budget; latency points are not claimed equal-quality"
+  },
+  {
+    "model": "H5",
+    "device": "cuda",
+    "repeat": 2,
+    "encode_seconds": 0.10949268005788326,
+    "decode_seconds": 0.11832825560122728,
+    "actual_bytes": 26707,
+    "spatial_groups_per_slice": 2,
+    "hyper_channels": 8,
+    "scope": "same initialization and 5k joint budget; latency points are not claimed equal-quality"
+  },
+  {
+    "model": "H5",
+    "device": "cuda",
+    "repeat": 3,
+    "encode_seconds": 0.11032280698418617,
+    "decode_seconds": 0.11801182106137276,
+    "actual_bytes": 26707,
+    "spatial_groups_per_slice": 2,
+    "hyper_channels": 8,
+    "scope": "same initialization and 5k joint budget; latency points are not claimed equal-quality"
+  },
+  {
+    "model": "H5",
+    "device": "cuda",
+    "repeat": 4,
+    "encode_seconds": 0.10981092508882284,
+    "decode_seconds": 0.11829598573967814,
+    "actual_bytes": 26707,
+    "spatial_groups_per_slice": 2,
+    "hyper_channels": 8,
+    "scope": "same initialization and 5k joint budget; latency points are not claimed equal-quality"
+  },
+  {
+    "model": "H5_noSpatial",
+    "device": "cpu",
+    "repeat": 0,
+    "encode_seconds": 0.11460053222253919,
+    "decode_seconds": 0.11271193157881498,
+    "actual_bytes": 24292,
+    "spatial_groups_per_slice": 1,
+    "hyper_channels": 8,
+    "scope": "same initialization and 5k joint budget; latency points are not claimed equal-quality"
+  },
+  {
+    "model": "H5_noSpatial",
+    "device": "cpu",
+    "repeat": 1,
+    "encode_seconds": 0.13301741238683462,
+    "decode_seconds": 0.11410182993859053,
+    "actual_bytes": 24292,
+    "spatial_groups_per_slice": 1,
+    "hyper_channels": 8,
+    "scope": "same initialization and 5k joint budget; latency points are not claimed equal-quality"
+  },
+  {
+    "model": "H5_noSpatial",
+    "device": "cpu",
+    "repeat": 2,
+    "encode_seconds": 0.11604700982570648,
+    "decode_seconds": 0.11455338401719928,
+    "actual_bytes": 24292,
+    "spatial_groups_per_slice": 1,
+    "hyper_channels": 8,
+    "scope": "same initialization and 5k joint budget; latency points are not claimed equal-quality"
+  },
+  {
+    "model": "H5_noSpatial",
+    "device": "cpu",
+    "repeat": 3,
+    "encode_seconds": 0.11775791412219405,
+    "decode_seconds": 0.11409275000914931,
+    "actual_bytes": 24292,
+    "spatial_groups_per_slice": 1,
+    "hyper_channels": 8,
+    "scope": "same initialization and 5k joint budget; latency points are not claimed equal-quality"
+  },
+  {
+    "model": "H5_noSpatial",
+    "device": "cpu",
+    "repeat": 4,
+    "encode_seconds": 0.11499260691925883,
+    "decode_seconds": 0.1138946027494967,
+    "actual_bytes": 24292,
+    "spatial_groups_per_slice": 1,
+    "hyper_channels": 8,
+    "scope": "same initialization and 5k joint budget; latency points are not claimed equal-quality"
+  },
+  {
+    "model": "H5_noSpatial",
+    "device": "cuda",
+    "repeat": 0,
+    "encode_seconds": 0.0772611116990447,
+    "decode_seconds": 0.08492392487823963,
+    "actual_bytes": 24382,
+    "spatial_groups_per_slice": 1,
+    "hyper_channels": 8,
+    "scope": "same initialization and 5k joint budget; latency points are not claimed equal-quality"
+  },
+  {
+    "model": "H5_noSpatial",
+    "device": "cuda",
+    "repeat": 1,
+    "encode_seconds": 0.07562582707032561,
+    "decode_seconds": 0.08427074505016208,
+    "actual_bytes": 24382,
+    "spatial_groups_per_slice": 1,
+    "hyper_channels": 8,
+    "scope": "same initialization and 5k joint budget; latency points are not claimed equal-quality"
+  },
+  {
+    "model": "H5_noSpatial",
+    "device": "cuda",
+    "repeat": 2,
+    "encode_seconds": 0.077958510722965,
+    "decode_seconds": 0.08450105180963874,
+    "actual_bytes": 24382,
+    "spatial_groups_per_slice": 1,
+    "hyper_channels": 8,
+    "scope": "same initialization and 5k joint budget; latency points are not claimed equal-quality"
+  },
+  {
+    "model": "H5_noSpatial",
+    "device": "cuda",
+    "repeat": 3,
+    "encode_seconds": 0.07556016789749265,
+    "decode_seconds": 0.08320277091115713,
+    "actual_bytes": 24382,
+    "spatial_groups_per_slice": 1,
+    "hyper_channels": 8,
+    "scope": "same initialization and 5k joint budget; latency points are not claimed equal-quality"
+  },
+  {
+    "model": "H5_noSpatial",
+    "device": "cuda",
+    "repeat": 4,
+    "encode_seconds": 0.07527900161221623,
+    "decode_seconds": 0.08369772415608168,
+    "actual_bytes": 24382,
+    "spatial_groups_per_slice": 1,
+    "hyper_channels": 8,
+    "scope": "same initialization and 5k joint budget; latency points are not claimed equal-quality"
+  }
+]

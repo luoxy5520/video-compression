@@ -1,0 +1,27 @@
+{
+  "index": 0,
+  "category": "low_motion",
+  "prompt": "A locked camera observes a copper compass resting on dark slate beside a single folded linen napkin, soft overcast window light.",
+  "seed": 2026120300,
+  "frames": 17,
+  "role": "independent_test",
+  "path": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_3_glvc_alignment/artifacts/resume/heldout/sample00/final_latent.pt",
+  "shape": [
+    16,
+    5,
+    60,
+    104
+  ],
+  "sha256": "4bf1a67fbee11f93e62a3338e2b0a94d11018e7226e8cefa416b733e12de4dcc",
+  "seconds": 42.36220145225525,
+  "wan_model_dir": "/mnt/data_hdd/models/Wan2.1-T2V-1.3B",
+  "attention_backend": "torch SDPA with explicit padding mask",
+  "sampling_steps": 50,
+  "shift": 5.0,
+  "guide_scale": 5.0,
+  "solver": "unipc",
+  "fps": 16,
+  "source_vae_decode_executed": false,
+  "selection_checkpoint_sha256": "f7c6e5caaec1cf2ad809dda1b8c47bb1772576d48c732ce07b1a61108451a87a",
+  "selection_frozen_unix": 1796271811.1495748
+}

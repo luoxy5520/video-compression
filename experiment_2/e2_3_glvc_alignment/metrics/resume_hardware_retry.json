@@ -1,0 +1,46 @@
+{
+  "state": "complete_available_measurements",
+  "hardware_counters": {
+    "command": [
+      "/usr/local/cuda-12.8/nsight-compute-2025.1.1/ncu",
+      "--target-processes",
+      "all",
+      "--nvtx",
+      "--nvtx-include",
+      "codec_encode/",
+      "--metrics",
+      "dram__bytes_read.sum,dram__bytes_write.sum,lts__t_sector_hit_rate.pct",
+      "--csv",
+      "--log-file",
+      "/home/luoxiangyu/video-compression-e2/experiment_2/e2_3_glvc_alignment/profiling/ncu_raw.csv",
+      "/home/luoxiangyu/video-compression-e2/.venv/bin/python",
+      "/home/luoxiangyu/video-compression-e2/experiment_2/e2_3_glvc_alignment/scripts/resume_profile.py",
+      "raw"
+    ],
+    "returncode": 1,
+    "measured": false,
+    "sampled_dram_rows": 0,
+    "shared_library_resolution": "venv nvidia/*/lib; no privilege changes",
+    "note": "Missing permissions or tool errors preserved. Logical tensor bytes are not HBM traffic."
+  },
+  "nsys": {
+    "command": [
+      "/usr/local/cuda-12.8/nsight-systems-2024.6.2/bin/nsys",
+      "profile",
+      "--trace=cuda,nvtx,osrt",
+      "--sample=none",
+      "--cpuctxsw=none",
+      "--force-overwrite=true",
+      "-o",
+      "/home/luoxiangyu/video-compression-e2/experiment_2/e2_3_glvc_alignment/profiling/nsys_codec_v2",
+      "/home/luoxiangyu/video-compression-e2/.venv/bin/python",
+      "/home/luoxiangyu/video-compression-e2/experiment_2/e2_3_glvc_alignment/scripts/resume_profile.py",
+      "raw"
+    ],
+    "returncode": 0,
+    "trace_available": true,
+    "scope": "global includes initialization; NVTX codec_encode isolates actual range",
+    "raw_qdstrm_from_old_tool_preserved": true,
+    "stats_returncode": 0
+  }
+}

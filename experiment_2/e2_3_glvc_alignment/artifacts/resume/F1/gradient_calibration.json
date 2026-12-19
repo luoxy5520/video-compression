@@ -1,0 +1,16 @@
+{
+  "weights": {
+    "pixel": 14.699293664773826
+  },
+  "gradient_norms": {
+    "pixel": 0.00019633289775811136
+  },
+  "weighted_latent_grad_norm": 0.005771909840404987,
+  "criterion": "initial reconstruction gradient norms: pixel 0.5, LPIPS 0.25, temporal 0.25 relative to latent RD",
+  "vae_parameters_frozen": true,
+  "reference": "same frozen VAE FP32 causal decode of uncompressed latent",
+  "lpips_training_size": [
+    148,
+    256
+  ]
+}

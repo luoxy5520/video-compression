@@ -1,0 +1,28 @@
+{
+  "source": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_3_glvc_alignment/artifacts/resume/F3/model.pt",
+  "source_sha256": "f7c6e5caaec1cf2ad809dda1b8c47bb1772576d48c732ce07b1a61108451a87a",
+  "model": {
+    "base": "/home/luoxiangyu/video-compression-e2/experiment_2/e2_3_glvc_alignment/artifacts/A0_10k_l16/model.pt",
+    "history": "memory",
+    "hyper": 0,
+    "neural": true,
+    "original": false,
+    "dc": true,
+    "switch": true,
+    "conditional": true,
+    "spatial": false
+  },
+  "seed": 20261203,
+  "steps": 2000,
+  "lr": 0.001,
+  "hidden_width": 32,
+  "capacity_init": "same seed, scratch all variants",
+  "a4_init": "Final warm start",
+  "train_count": 42,
+  "dev_count": 18,
+  "quant_step_definition": "analysis / q; synthesis * q; larger q coarser",
+  "rate_definition": "bits per latent element; historical loss=rate+lambda*MSE; larger lambda favors distortion",
+  "server_git_commit": null,
+  "local_checkout_commit": "22b0a70a1d2a758b6691ae4c3157a39a121ada18",
+  "local_commit_matches_server": false
+}
